@@ -123,7 +123,7 @@ function Header() {
       <div className="row">
         <div className="logo">
           <Link to="/">
-            <img src="img/logo.svg" alt="" />
+            <img src="logoscreenshot.png" alt="" />
           </Link>
         </div>
         <div className="frame">
@@ -133,6 +133,18 @@ function Header() {
             </div>
             <div className="menu">
               <ul>
+                <li>
+                  <Link to="/home">Словарь</Link>
+                </li>
+                <li>
+                  <Link to="/thematic-dictionaries">Тематические</Link>
+                </li>
+                <li>
+                  <Link to="/games">Игры</Link>
+                </li>
+                <li>
+                  <Link to="/tests">Тесты</Link>
+                </li>
                 <li>
                   <Link to="/ask">Форум</Link>
                 </li>

@@ -8,6 +8,7 @@ type LikedItem = {
 
 type UserState = {
   id: number | null;
+  name: string | null;
   user_role: string | null;
   likedItems: {
     visualWords:
@@ -40,6 +41,7 @@ type UserState = {
 
 const initialState: UserState = {
   id: null,
+  name: null,
   user_role: null,
   likedItems: {
     visualWords: [],
@@ -53,13 +55,15 @@ const userSlice = createSlice({
   name: "user",
   initialState,
   reducers: {
-    setUser(state, action: PayloadAction<UserState>) {
-      state.id = action.payload.id;
-      state.user_role = action.payload.user_role;
-      state.likedItems = action.payload.likedItems;
+    setUser(state, action: PayloadAction<Partial<UserState> & { likedItems?: UserState["likedItems"] }>) {
+      if (action.payload.id !== undefined) state.id = action.payload.id;
+      if (action.payload.name !== undefined) state.name = action.payload.name;
+      if (action.payload.user_role !== undefined) state.user_role = action.payload.user_role;
+      if (action.payload.likedItems !== undefined) state.likedItems = action.payload.likedItems;
     },
     clearUser(state) {
       state.id = null;
+      state.name = null;
       state.user_role = null;
       state.likedItems = {
         visualWords: [],
@@ -71,8 +75,11 @@ const userSlice = createSlice({
     updateLikedItems(state, action: PayloadAction<UserState["likedItems"]>) {
       state.likedItems = action.payload;
     },
+    updateDisplayName(state, action: PayloadAction<string>) {
+      state.name = action.payload;
+    },
   },
 });
 
-export const { setUser, clearUser, updateLikedItems } = userSlice.actions;
+export const { setUser, clearUser, updateLikedItems, updateDisplayName } = userSlice.actions;
 export default userSlice.reducer;

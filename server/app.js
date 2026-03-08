@@ -709,6 +709,251 @@ app.get("/clickable-dictionaries", (req, res) => {
   });
 });
 
+// ==================== ТЕМАТИЧЕСКИЕ СЛОВАРИ ====================
+
+// --- Аэрокосмический словарь ---
+app.get("/aerospace/categories", (req, res) => {
+  db.query(
+    "SELECT id, name_ru, name_en, name_fa, parent_id, sort_order FROM aerospace_categories ORDER BY sort_order, id",
+    (err, results) => {
+      if (err) {
+        console.error("Aerospace categories error:", err);
+        return res.status(500).json({ error: "Database error" });
+      }
+      res.json(results);
+    }
+  );
+});
+
+app.get("/aerospace/terms", (req, res) => {
+  const { categoryId, search } = req.query;
+  let query = `
+    SELECT t.*, c.name_ru AS category_name
+    FROM aerospace_terms t
+    LEFT JOIN aerospace_categories c ON t.category_id = c.id
+    WHERE 1=1
+  `;
+  const params = [];
+
+  if (categoryId) {
+    query += " AND t.category_id = ?";
+    params.push(categoryId);
+  }
+  if (search) {
+    query += " AND (t.term_ru LIKE ? OR t.term_en LIKE ? OR t.term_fa LIKE ?)";
+    const likeTerm = `%${search}%`;
+    params.push(likeTerm, likeTerm, likeTerm);
+  }
+
+  query += " ORDER BY t.sort_index, t.id";
+
+  db.query(query, params, (err, results) => {
+    if (err) {
+      console.error("Aerospace terms error:", err);
+      return res.status(500).json({ error: "Database error" });
+    }
+    res.json(results);
+  });
+});
+
+app.post("/aerospace/term", (req, res) => {
+  const { term_ru, term_en, term_fa, definition_ru, definition_en, definition_fa, category_id, part_of_speech, phonetic_ru, phonetic_en, examples } = req.body;
+  if (!term_ru) {
+    return res.status(400).json({ error: "term_ru обязателен" });
+  }
+  db.query(
+    "INSERT INTO aerospace_terms (sort_index, term_ru, term_en, term_fa, definition_ru, definition_en, definition_fa, category_id, part_of_speech, phonetic_ru, phonetic_en, examples) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+    [
+      req.body.sort_index || 0,
+      term_ru,
+      term_en || null,
+      term_fa || null,
+      definition_ru || null,
+      definition_en || null,
+      definition_fa || null,
+      category_id || null,
+      part_of_speech || null,
+      phonetic_ru || null,
+      phonetic_en || null,
+      examples || null,
+    ],
+    (err, result) => {
+      if (err) {
+        console.error("Aerospace add term error:", err);
+        return res.status(500).json({ error: "Database error" });
+      }
+      res.status(201).json({ message: "Термин добавлен", id: result.insertId });
+    }
+  );
+});
+
+app.post("/aerospace/category", (req, res) => {
+  const { name_ru, name_en, name_fa, sort_order } = req.body;
+  if (!name_ru) {
+    return res.status(400).json({ error: "name_ru обязателен" });
+  }
+  db.query(
+    "INSERT INTO aerospace_categories (name_ru, name_en, name_fa, sort_order) VALUES (?, ?, ?, ?)",
+    [name_ru, name_en || null, name_fa || null, sort_order || 0],
+    (err, result) => {
+      if (err) {
+        console.error("Aerospace add category error:", err);
+        return res.status(500).json({ error: "Database error" });
+      }
+      res.status(201).json({ message: "Категория добавлена", id: result.insertId });
+    }
+  );
+});
+
+app.get("/aerospace/term/:id", (req, res) => {
+  const id = req.params.id;
+  db.query(
+    "SELECT t.*, c.name_ru AS category_name_ru, c.name_en AS category_name_en, c.name_fa AS category_name_fa FROM aerospace_terms t LEFT JOIN aerospace_categories c ON t.category_id = c.id WHERE t.id = ?",
+    [id],
+    (err, results) => {
+      if (err) {
+        console.error("Aerospace term error:", err);
+        return res.status(500).json({ error: "Database error" });
+      }
+      if (results.length === 0) return res.status(404).json({ error: "Not found" });
+      res.json(results[0]);
+    }
+  );
+});
+
+// --- Исторический словарь ---
+app.post("/historical/term", (req, res) => {
+  const { headword_ru, equivalent_fa, date_gregorian, date_solar, interpretation, short, definition, history, stress, qr_code } = req.body;
+  if (!headword_ru || !equivalent_fa) {
+    return res.status(400).json({ error: "headword_ru и equivalent_fa обязательны" });
+  }
+  db.query(
+    "INSERT INTO historical_terms (sort_index, headword_ru, stress, date_gregorian, date_solar, equivalent_fa, qr_code, interpretation, short, definition, history) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+    [
+      req.body.sort_index || 0,
+      headword_ru,
+      stress || null,
+      date_gregorian || null,
+      date_solar || null,
+      equivalent_fa,
+      qr_code || null,
+      interpretation || null,
+      short || null,
+      definition || null,
+      history || null,
+    ],
+    (err, result) => {
+      if (err) {
+        console.error("Historical add term error:", err);
+        return res.status(500).json({ error: "Database error" });
+      }
+      res.status(201).json({ message: "Термин добавлен", id: result.insertId });
+    }
+  );
+});
+
+app.get("/historical/terms", (req, res) => {
+  const { search, letter } = req.query;
+  let query = "SELECT id, headword_ru, equivalent_fa, date_gregorian AS dates, short, image FROM historical_terms WHERE 1=1";
+  const params = [];
+
+  if (search) {
+    query += " AND (headword_ru LIKE ? OR equivalent_fa LIKE ? OR interpretation LIKE ?)";
+    const likeTerm = `%${search}%`;
+    params.push(likeTerm, likeTerm, likeTerm);
+  }
+  if (letter && letter !== "all") {
+    query += " AND headword_ru LIKE ?";
+    params.push(`${letter}%`);
+  }
+
+  query += " ORDER BY sort_index, headword_ru";
+
+  db.query(query, params, (err, results) => {
+    if (err) {
+      console.error("Historical terms error:", err);
+      return res.status(500).json({ error: "Database error" });
+    }
+    res.json(results);
+  });
+});
+
+app.get("/historical/term/:id", (req, res) => {
+  const id = req.params.id;
+  db.query("SELECT * FROM historical_terms WHERE id = ?", [id], (err, termResults) => {
+    if (err) {
+      console.error("Historical term error:", err);
+      return res.status(500).json({ error: "Database error" });
+    }
+    if (termResults.length === 0) return res.status(404).json({ error: "Not found" });
+
+    const term = termResults[0];
+    term.dates = term.date_gregorian || term.date_solar || "";
+    term.ru = term.headword_ru;
+    term.fa = term.equivalent_fa;
+
+    db.query("SELECT * FROM historical_life_reign WHERE term_id = ?", [id], (err, lifeResults) => {
+      if (!err && lifeResults && lifeResults.length > 0) {
+        term.lifeReign = lifeResults[0];
+        if (term.lifeReign.contemporaries_json) {
+          try {
+            term.lifeReign.contemporaries = { rulers: JSON.parse(term.lifeReign.contemporaries_json) };
+          } catch (e) {
+            term.lifeReign.contemporaries = { rulers: [] };
+          }
+        }
+      }
+
+      db.query("SELECT iran, russia, years FROM historical_sync_table WHERE term_id = ? ORDER BY sort_order", [id], (err, syncResults) => {
+        term.syncTable = syncResults || [];
+
+        db.query(
+          "SELECT node_id, label, x, y, node_type, date, description FROM historical_graph_nodes WHERE term_id = ? ORDER BY sort_order",
+          [id],
+          (err, nodeResults) => {
+            term.connections = nodeResults || [];
+
+            db.query("SELECT from_node, to_node FROM historical_graph_links WHERE term_id = ?", [id], (err, linkResults) => {
+              term.links = (linkResults || []).map((l) => ({ from: l.from_node, to: l.to_node }));
+
+              db.query("SELECT type, label, path FROM historical_media WHERE term_id = ? ORDER BY sort_order", [id], (err, mediaResults) => {
+                term.media = (mediaResults || []).map((m) => `${m.type === "image" ? "🖼️" : m.type === "video" ? "🎬" : "📜"} ${m.label || ""}`.trim());
+                res.json(term);
+              });
+            });
+          }
+        );
+      });
+    });
+  });
+});
+
+app.get("/historical/rulers", (req, res) => {
+  db.query(
+    "SELECT * FROM historical_rulers ORDER BY country, start_year",
+    (err, results) => {
+      if (err) {
+        console.error("Historical rulers error:", err);
+        return res.status(500).json({ error: "Database error" });
+      }
+      res.json(results);
+    }
+  );
+});
+
+app.get("/historical/timeline-periods", (req, res) => {
+  db.query(
+    "SELECT * FROM historical_timeline_periods ORDER BY sort_order",
+    (err, results) => {
+      if (err) {
+        console.error("Historical timeline error:", err);
+        return res.status(500).json({ error: "Database error" });
+      }
+      res.json(results);
+    }
+  );
+});
+
 // Change Password Endpoint
 app.post("/change-password", async (req, res) => {
   const { userId, currentPassword, newPassword } = req.body;
@@ -855,6 +1100,152 @@ function updateUserRole(userId, roleId, res) {
   });
 }
 
+// Update user profile (display name, optional password)
+app.put("/update-profile", async (req, res) => {
+  const { userId, display_name, currentPassword, newPassword } = req.body;
+
+  if (!userId || !display_name) {
+    return res.status(400).json({ error: "userId and display_name are required." });
+  }
+
+  try {
+    if (newPassword) {
+      const query = `SELECT password FROM users WHERE id = ?`;
+      db.query(query, [userId], async (error, results) => {
+        if (error) {
+          console.error("Database query error:", error);
+          return res.status(500).json({ error: "Database error." });
+        }
+        if (results.length === 0) {
+          return res.status(404).json({ error: "User not found." });
+        }
+        const match = await bcrypt.compare(currentPassword, results[0].password);
+        if (!match) {
+          return res.status(400).json({ error: "Current password is incorrect." });
+        }
+        const hashedNewPassword = await bcrypt.hash(newPassword, 10);
+        const updateQuery = `UPDATE users SET display_name = ?, password = ? WHERE id = ?`;
+        db.query(updateQuery, [display_name, hashedNewPassword, userId], (updateErr) => {
+          if (updateErr) {
+            console.error("Error updating profile:", updateErr);
+            return res.status(500).json({ error: "Failed to update profile." });
+          }
+          res.status(200).json({ message: "Profile updated successfully." });
+        });
+      });
+    } else {
+      const updateQuery = `UPDATE users SET display_name = ? WHERE id = ?`;
+      db.query(updateQuery, [display_name, userId], (updateErr) => {
+        if (updateErr) {
+          console.error("Error updating profile:", updateErr);
+          return res.status(500).json({ error: "Failed to update profile." });
+        }
+        res.status(200).json({ message: "Profile updated successfully." });
+      });
+    }
+  } catch (error) {
+    console.error("Error updating profile:", error);
+    res.status(500).json({ error: "Internal server error." });
+  }
+});
+
+// Get user's own questions and questions they replied to (with all replies for building tree)
+app.get("/my-questions", (req, res) => {
+  const userId = req.query.userId;
+  if (!userId) {
+    return res.status(400).json({ error: "userId is required." });
+  }
+
+  const myQuestionsQuery = `
+    SELECT q.id, q.comment, q.parent_id, q.user_id, u.display_name
+    FROM questions q
+    LEFT JOIN users u ON q.user_id = u.id
+    WHERE q.user_id = ? AND q.parent_id IS NULL
+    ORDER BY q.id DESC
+  `;
+
+  const allQuestionsQuery = `
+    SELECT q.id, q.comment, q.parent_id, q.user_id, u.display_name
+    FROM questions q
+    LEFT JOIN users u ON q.user_id = u.id
+    ORDER BY q.id DESC
+  `;
+
+  db.query(myQuestionsQuery, [userId], (err, myQuestions) => {
+    if (err) {
+      console.error("Error fetching my questions:", err);
+      return res.status(500).json({ error: "Failed to fetch questions." });
+    }
+
+    // Get questions user replied to (including nested replies)
+    db.query(
+      "SELECT id, parent_id FROM questions WHERE user_id = ? AND parent_id IS NOT NULL",
+      [userId],
+      (errReplies, userReplies) => {
+        if (errReplies) {
+          console.error("Error fetching user replies:", errReplies);
+          return res.status(500).json({ error: "Failed to fetch questions." });
+        }
+
+        const getRootId = (parentId, callback) => {
+          db.query(
+            "SELECT id, parent_id FROM questions WHERE id = ?",
+            [parentId],
+            (e, rows) => {
+              if (e || !rows.length) return callback(null);
+              const row = rows[0];
+              if (row.parent_id === null) return callback(row.id);
+              getRootId(row.parent_id, callback);
+            }
+          );
+        };
+
+        const rootIds = new Set();
+        let processed = 0;
+        const finish = (repliedQuestions) => {
+          db.query(allQuestionsQuery, [], (errAll, allQuestions) => {
+            res.json({
+              myQuestions,
+              repliedQuestions: errAll ? [] : repliedQuestions,
+              allQuestions: errAll ? [] : allQuestions,
+            });
+          });
+        };
+        if (userReplies.length === 0) {
+          return finish([]);
+        }
+        userReplies.forEach((r) => {
+          getRootId(r.parent_id, (rootId) => {
+            if (rootId) rootIds.add(rootId);
+            processed++;
+            if (processed === userReplies.length) {
+              const ids = [...rootIds];
+              if (ids.length === 0) {
+                return res.json({ myQuestions, repliedQuestions: [] });
+              }
+              const placeholders = ids.map(() => "?").join(",");
+              const repliedQuery = `
+                SELECT q.id, q.comment, q.parent_id, q.user_id, u.display_name
+                FROM questions q
+                LEFT JOIN users u ON q.user_id = u.id
+                WHERE q.parent_id IS NULL AND q.id IN (${placeholders}) AND q.user_id != ?
+                ORDER BY q.id DESC
+              `;
+              db.query(repliedQuery, [...ids, userId], (err2, repliedQuestions) => {
+                if (err2) {
+                  console.error("Error fetching replied questions:", err2);
+                  return res.status(500).json({ error: "Failed to fetch questions." });
+                }
+                finish(repliedQuestions);
+              });
+            }
+          });
+        });
+      }
+    );
+  });
+});
+
 // Add endpoint to fetch all users
 app.get("/users", (req, res) => {
   const query = `SELECT u.id, u.display_name, u.email, u.role, r.name AS user_role FROM users u
@@ -905,9 +1296,106 @@ app.post("/questions", (req, res) => {
   });
 });
 
+// ==================== ТЕСТЫ (грамматика, чтение) ====================
+
+app.get("/tests/grammar/categories", (req, res) => {
+  db.query("SELECT id, name FROM grammer_categories ORDER BY id", (err, results) => {
+    if (err) {
+      console.error("Grammar categories error:", err);
+      return res.status(500).json({ error: "Database error" });
+    }
+    res.json(results);
+  });
+});
+
+app.get("/tests/grammar/questions", (req, res) => {
+  const { categoryId } = req.query;
+  let query = "SELECT id, question, options, correct_answer, category_id FROM grammer_questions WHERE 1=1";
+  const params = [];
+  if (categoryId) {
+    query += " AND category_id = ?";
+    params.push(categoryId);
+  }
+  query += " ORDER BY category_id, id";
+  db.query(query, params, (err, results) => {
+    if (err) {
+      console.error("Grammar questions error:", err);
+      return res.status(500).json({ error: "Database error" });
+    }
+    res.json(results);
+  });
+});
+
+app.post("/tests/grammar/answer", (req, res) => {
+  const { userId, liked_questions, questions, answers, answers_result } = req.body;
+  if (!userId || !questions || !answers || !answers_result) {
+    return res.status(400).json({ error: "userId, questions, answers, answers_result required" });
+  }
+  const now = new Date().toISOString().slice(0, 19).replace("T", " ");
+  db.query(
+    "INSERT INTO grammer_answers (user_id, liked_questions, questions, answers, answers_result, updated_at, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
+    [userId, JSON.stringify(liked_questions || []), JSON.stringify(questions), JSON.stringify(answers), JSON.stringify(answers_result), now, now],
+    (err, result) => {
+      if (err) {
+        console.error("Grammar answer error:", err);
+        return res.status(500).json({ error: "Database error" });
+      }
+      res.status(201).json({ message: "Saved", id: result.insertId });
+    }
+  );
+});
+
+app.get("/tests/reading/texts", (req, res) => {
+  db.query("SELECT id, title, level, image FROM reading_texts ORDER BY id", (err, results) => {
+    if (err) {
+      console.error("Reading texts error:", err);
+      return res.status(500).json({ error: "Database error" });
+    }
+    res.json(results);
+  });
+});
+
+app.get("/tests/reading/text/:id", (req, res) => {
+  const id = req.params.id;
+  db.query("SELECT * FROM reading_texts WHERE id = ?", [id], (err, textResults) => {
+    if (err || !textResults || textResults.length === 0) {
+      return res.status(404).json({ error: "Not found" });
+    }
+    const text = textResults[0];
+    db.query("SELECT id, text, options, correct_answer FROM reading_questions WHERE text_id = ? ORDER BY id", [id], (err, qResults) => {
+      text.questions = err ? [] : qResults;
+      db.query("SELECT id, passage, correct_answers, options FROM reading_interactives WHERE text_id = ? ORDER BY id", [id], (err, iResults) => {
+        text.interactives = err ? [] : iResults;
+        res.json(text);
+      });
+    });
+  });
+});
+
+app.post("/tests/reading/answer", (req, res) => {
+  const { userId, text_id, reading_answers, interactive_answers, liked } = req.body;
+  if (!userId || !text_id) {
+    return res.status(400).json({ error: "userId and text_id required" });
+  }
+  const now = new Date().toISOString().slice(0, 19).replace("T", " ");
+  db.query(
+    "INSERT INTO reading_answers (user_id, text_id, reading_answers, interactive_answers, liked, updated_at, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
+    [userId, text_id, JSON.stringify(reading_answers || []), JSON.stringify(interactive_answers || []), liked ? 1 : 0, now, now],
+    (err, result) => {
+      if (err) {
+        console.error("Reading answer error:", err);
+        return res.status(500).json({ error: "Database error" });
+      }
+      res.status(201).json({ message: "Saved", id: result.insertId });
+    }
+  );
+});
+
 // Start the server
+const seedThematic = require("./seedThematicDictionaries");
 app.listen(port, () => {
-  console.log(`Server running on http://localhost:${port}`); // واسه اینکه بفهمیم سرور استارت شده کنسول لاگ نوشتیم
+  console.log(`Server running on http://localhost:${port}`);
+  seedThematic.run();
 });
 
 //سرور روی پورت داده شده که الان 3000 است اجرا می شود
