@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import axios from "axios";
 import "./Tests.scss";
+import "./ReadingTest.scss";
 
 type ReadingText = {
   id: number;
@@ -86,7 +87,7 @@ function ReadingTest() {
 
   if (!currentText && selectedTextId === null) {
     return (
-      <main className="tests-page">
+      <main className="tests-page test-reading">
         <div className="container">
           <h1 className="page-title">Тест на понимание текста</h1>
           <p className="page-subtitle">

@@ -34,9 +34,10 @@ header > .row .frame {
   right: 20px;
   width: 500px;
   height: 70px;
+  transition: width 0.25s ease;
   border-radius: 2px;
   box-shadow: 4px 8px 16px 0 rgba(0, 0, 0, 0);
-  overflow: hidden;
+  overflow: visible;
   color: #333;
   font-family: "Roboto", Helvetica, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -87,7 +88,13 @@ header > .row .frame .menu {
 header > .row .frame .menu ul {
   width: 500px;
   display: flex;
-  justify-content: space-around;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 0.75rem;
+  padding: 0 0.5rem;
+  margin: 0;
+  list-style: none;
 }
 header > .row .frame .menu ul li {
   font-size: 0.8rem;
@@ -96,8 +103,24 @@ header > .row .frame .menu ul li {
   -webkit-user-select: none;
      -moz-user-select: none;
           user-select: none;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 header > .row .frame .menu ul li a {
   color: #f0763e;
   text-decoration: none;
+}
+header.header-logged-in .row {
+  letter-spacing: 0.05em;
+}
+header.header-logged-in .frame {
+  width: 850px;
+}
+header.header-logged-in .menu,
+header.header-logged-in .menu ul {
+  width: 850px;
+  min-width: 850px;
+}
+header.header-logged-in .menu ul li {
+  font-size: 0.75rem;
 }

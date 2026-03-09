@@ -121,7 +121,7 @@ function Header() {
   ]);
 
   return (
-    <header>
+    <header className={userId ? "header-logged-in" : ""}>
       <div className="row">
         <div className="logo">
           <Link to="/">
@@ -136,11 +136,9 @@ function Header() {
             <div className="menu">
               <ul>
                 <li>
-                  <Link to="/home">Словарь</Link>
+                  <Link to="/home">Словари</Link>
                 </li>
-                <li>
-                  <Link to="/thematic-dictionaries">Тематические</Link>
-                </li>
+              
                 <li>
                   <Link to="/games">Игры</Link>
                 </li>
@@ -148,11 +146,12 @@ function Header() {
                   <Link to="/tests">Тесты</Link>
                 </li>
                 <li>
-                  <Link to="/ask">Форум</Link>
-                </li>
-                <li>
                   <Link to="/articles">Статьи</Link>
                 </li>
+                <li>
+                  <Link to="/ask">Форум</Link>
+                </li>
+                
                 {userId ? (
                   <>
                     {user_role === "admin" &&

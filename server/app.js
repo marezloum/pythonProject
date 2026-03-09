@@ -1392,6 +1392,7 @@ app.post("/tests/reading/answer", (req, res) => {
 });
 
 // ============ Articles API ============
+// Важно: более специфичные маршруты (/articles/filters/*, /articles/featured) должны быть ДО /articles/:id
 app.get("/articles", (req, res) => {
   const { search, category, tag, year, month, author, typeId } = req.query;
   let query = `
@@ -1444,6 +1445,41 @@ app.get("/articles", (req, res) => {
   });
 });
 
+app.get("/articles/filters/categories", (req, res) => {
+  db.query("SELECT id, name FROM article_categories ORDER BY name", (err, results) => {
+    if (err) return res.status(500).json({ error: err.message });
+    res.json(results);
+  });
+});
+
+app.get("/articles/filters/tags", (req, res) => {
+  db.query("SELECT id, name FROM article_tags ORDER BY name", (err, results) => {
+    if (err) return res.status(500).json({ error: err.message });
+    res.json(results);
+  });
+});
+
+app.get("/articles/filters/types", (req, res) => {
+  db.query("SELECT id, name FROM article_types ORDER BY id", (err, results) => {
+    if (err) return res.status(500).json({ error: err.message });
+    res.json(results);
+  });
+});
+
+app.get("/articles/featured", (req, res) => {
+  db.query(
+    `SELECT a.id, a.title, a.summary, a.authors, a.year, at.name AS type_name
+     FROM articles a
+     LEFT JOIN article_types at ON a.type_id = at.id
+     ORDER BY a.views_count DESC, a.id DESC
+     LIMIT 4`,
+    (err, results) => {
+      if (err) return res.status(500).json({ error: err.message });
+      res.json(results);
+    }
+  );
+});
+
 app.get("/articles/:id", (req, res) => {
   const id = parseInt(req.params.id);
   if (!id) return res.status(400).json({ error: "Invalid id" });
@@ -1480,41 +1516,6 @@ app.post("/articles/:id/download", (req, res) => {
     if (err) console.error("Download count error:", err);
     res.json({ ok: true });
   });
-});
-
-app.get("/articles/filters/categories", (req, res) => {
-  db.query("SELECT id, name FROM article_categories ORDER BY name", (err, results) => {
-    if (err) return res.status(500).json({ error: err.message });
-    res.json(results);
-  });
-});
-
-app.get("/articles/filters/tags", (req, res) => {
-  db.query("SELECT id, name FROM article_tags ORDER BY name", (err, results) => {
-    if (err) return res.status(500).json({ error: err.message });
-    res.json(results);
-  });
-});
-
-app.get("/articles/filters/types", (req, res) => {
-  db.query("SELECT id, name FROM article_types ORDER BY id", (err, results) => {
-    if (err) return res.status(500).json({ error: err.message });
-    res.json(results);
-  });
-});
-
-app.get("/articles/featured", (req, res) => {
-  db.query(
-    `SELECT a.id, a.title, a.summary, a.authors, a.year, at.name AS type_name
-     FROM articles a
-     LEFT JOIN article_types at ON a.type_id = at.id
-     ORDER BY a.views_count DESC, a.id DESC
-     LIMIT 4`,
-    (err, results) => {
-      if (err) return res.status(500).json({ error: err.message });
-      res.json(results);
-    }
-  );
 });
 
 // Start the server

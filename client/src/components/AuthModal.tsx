@@ -8,8 +8,6 @@ import "./AuthModal.scss";
 
 const AuthModal: React.FC = () => {
   const ctx = useAuthModal();
-  if (!ctx) return null;
-  const { isOpen, showLogin, closeAuthModal, openAuthModal } = ctx;
   const dispatch = useDispatch();
   const [_, setCookie] = useCookies<"userId", CookieValues>(["userId"]);
 
@@ -20,6 +18,9 @@ const AuthModal: React.FC = () => {
   const [displayName, setDisplayName] = useState("");
   const [signUpMessage, setSignUpMessage] = useState("");
   const [loginMessage, setLoginMessage] = useState("");
+
+  if (!ctx) return null;
+  const { isOpen, showLogin, closeAuthModal, openAuthModal } = ctx;
 
   const handleLogin = async (e: React.FormEvent) => {
     setLoginMessage("");
