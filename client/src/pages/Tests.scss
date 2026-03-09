@@ -1,0 +1,528 @@
+.tests-page {
+  min-height: calc(100vh - 200px);
+  padding: 2rem 1rem;
+  background: #fffaf2;
+
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .page-title {
+    text-align: center;
+    font-size: 2rem;
+    color: #1f2041;
+    margin-bottom: 0.5rem;
+  }
+
+  .page-subtitle {
+    text-align: center;
+    color: #4a5c6c;
+    margin-bottom: 2.5rem;
+    line-height: 1.5;
+  }
+
+  .tests-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .test-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem;
+    border-radius: 16px;
+    text-decoration: none;
+    color: inherit;
+    background: #fff;
+    border: 1px solid #eee;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    transition: transform 0.2s, box-shadow 0.2s;
+
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    }
+
+    .test-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      color: #1f2041;
+      margin-bottom: 0.5rem;
+    }
+
+    p {
+      font-size: 0.9rem;
+      color: #4a5c6c;
+      text-align: center;
+      line-height: 1.5;
+      margin-bottom: 1rem;
+    }
+
+    .test-link {
+      font-weight: 600;
+      color: #119da4;
+    }
+
+    &.test-card-highlight {
+      border-color: #119da4;
+      background: linear-gradient(135deg, #f0fafb 0%, #fff 100%);
+
+      .test-link {
+        color: #19647e;
+      }
+    }
+  }
+
+  .test-placeholder {
+    text-align: center;
+    padding: 3rem 2rem;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+
+    p {
+      color: #4a5c6c;
+      font-size: 1.1rem;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+
+    .back-link {
+      display: inline-block;
+      color: #119da4;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 0.2s;
+
+      &:hover {
+        color: #19647e;
+      }
+    }
+  }
+
+  .loading-text {
+    text-align: center;
+    color: #4a5c6c;
+    margin: 2rem 0;
+  }
+
+  .back-link {
+    display: inline-block;
+    color: #119da4;
+    font-weight: 600;
+    text-decoration: none;
+    margin-top: 1.5rem;
+    transition: color 0.2s;
+
+    &:hover {
+      color: #19647e;
+    }
+
+    &.small {
+      font-size: 0.9rem;
+      margin-top: 0;
+    }
+  }
+
+  .test-category-select {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+    justify-content: center;
+
+    .category-btn {
+      padding: 0.75rem 1.5rem;
+      background: #fff;
+      border: 2px solid #119da4;
+      border-radius: 12px;
+      color: #1f2041;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+
+      &:hover {
+        background: #119da4;
+        color: #fff;
+      }
+    }
+  }
+
+  .test-result {
+    text-align: center;
+    padding: 3rem 2rem;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+
+    .result-score {
+      font-size: 3rem;
+      font-weight: 700;
+      color: #119da4;
+      margin-bottom: 0.5rem;
+    }
+
+    p {
+      color: #4a5c6c;
+      margin-bottom: 1.5rem;
+    }
+
+    .result-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      align-items: center;
+    }
+  }
+
+  .btn-primary {
+    padding: 0.75rem 2rem;
+    background: #119da4;
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+
+    &:hover {
+      background: #19647e;
+    }
+  }
+
+  // .test-quiz {
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .quiz-progress {
+      font-size: 0.95rem;
+      color: #4a5c6c;
+      font-weight: 600;
+    }
+
+    .quiz-card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      padding: 2rem;
+      margin-top: 1rem;
+    }
+
+    .quiz-question {
+      font-size: 1.15rem;
+      color: #1f2041;
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .quiz-option {
+      padding: 1rem 1.25rem;
+      text-align: left;
+      background: #f7f7f7;
+      border: 2px solid #eee;
+      border-radius: 12px;
+      font-size: 1rem;
+      color: #1f2041;
+      cursor: pointer;
+      transition: all 0.2s;
+
+      &:hover:not(:disabled) {
+        border-color: #119da4;
+        background: #f0fafb;
+      }
+
+      &.correct {
+        border-color: #2e7d32;
+        background: #e8f5e9;
+        color: #1b5e20;
+      }
+
+      &.wrong {
+        border-color: #c62828;
+        background: #ffebee;
+        color: #b71c1c;
+      }
+
+      &:disabled {
+        cursor: default;
+      }
+    }
+
+    .quiz-feedback {
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #eee;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      align-items: flex-start;
+
+      .feedback-correct {
+        color: #2e7d32;
+        font-weight: 600;
+      }
+
+      .feedback-wrong {
+        color: #c62828;
+        font-size: 0.95rem;
+      }
+
+      .btn-next {
+        padding: 0.6rem 1.5rem;
+        background: #119da4;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        align-self: flex-end;
+      }
+    }
+  // }
+
+  .test-reading {
+    .reading-header {
+      margin-bottom: 1rem;
+    }
+
+    .text-level-badge {
+      font-size: 0.9rem;
+      color: #4a5c6c;
+      margin-bottom: 1rem;
+    }
+
+    .reading-text-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+
+      .text-card {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 1.5rem;
+        background: #fff;
+        border: 2px solid #eee;
+        border-radius: 12px;
+        cursor: pointer;
+        text-align: left;
+        transition: all 0.2s;
+
+        &:hover {
+          border-color: #119da4;
+          background: #f0fafb;
+        }
+
+        .text-title {
+          font-weight: 600;
+          color: #1f2041;
+        }
+
+        .text-level {
+          font-size: 0.85rem;
+          color: #119da4;
+          background: #e0f7fa;
+          padding: 0.25rem 0.5rem;
+          border-radius: 6px;
+        }
+      }
+    }
+
+    .reading-content {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .reading-passage {
+      p {
+        margin-bottom: 1rem;
+        line-height: 1.7;
+        color: #333;
+      }
+    }
+
+    .reading-translate {
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #eee;
+
+      summary {
+        cursor: pointer;
+        color: #119da4;
+        font-weight: 600;
+      }
+
+      p {
+        margin-top: 0.5rem;
+        color: #4a5c6c;
+        font-size: 0.95rem;
+      }
+    }
+
+    .reading-questions {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+
+      h2 {
+        font-size: 1.2rem;
+        color: #1f2041;
+        margin-bottom: 1.5rem;
+      }
+
+      .question-block {
+        margin-bottom: 1.5rem;
+      }
+
+      .question-text {
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 0.75rem;
+      }
+
+      .question-options {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .quiz-option {
+        padding: 0.75rem 1rem;
+        text-align: left;
+        background: #f7f7f7;
+        border: 2px solid #eee;
+        border-radius: 10px;
+        font-size: 0.95rem;
+        cursor: pointer;
+        transition: all 0.2s;
+
+        &:hover:not(:disabled) {
+          border-color: #119da4;
+          background: #f0fafb;
+        }
+
+        &.correct {
+          border-color: #2e7d32;
+          background: #e8f5e9;
+        }
+
+        &.wrong {
+          border-color: #c62828;
+          background: #ffebee;
+        }
+
+        &:disabled {
+          cursor: default;
+        }
+      }
+    }
+
+    .btn-check {
+      display: block;
+      margin: 0 auto 1rem;
+    }
+
+    .reading-result {
+      text-align: center;
+      padding: 1.5rem;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+
+      .result-text {
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: #1f2041;
+        margin-bottom: 1rem;
+      }
+    }
+  }
+
+  .test-vocabulary {
+    .vocab-match {
+      display: flex;
+      align-items: flex-start;
+      gap: 2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 2rem 0;
+    }
+
+    .match-column {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      min-width: 180px;
+
+      h3 {
+        font-size: 1rem;
+        color: #4a5c6c;
+        margin-bottom: 0.5rem;
+      }
+    }
+
+    .match-btn {
+      padding: 1rem 1.5rem;
+      background: #fff;
+      border: 2px solid #eee;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: left;
+
+      &:hover:not(.matched) {
+        border-color: #119da4;
+        background: #f0fafb;
+      }
+
+      &.selected {
+        border-color: #119da4;
+        background: #e0f7fa;
+      }
+
+      &.matched {
+        border-color: #2e7d32;
+        background: #e8f5e9;
+        color: #1b5e20;
+        cursor: default;
+      }
+    }
+
+    .match-arrow {
+      font-size: 2rem;
+      color: #119da4;
+      align-self: center;
+      margin-top: 2rem;
+    }
+
+    .vocab-progress {
+      text-align: center;
+      color: #4a5c6c;
+      font-size: 0.95rem;
+    }
+  }
+}

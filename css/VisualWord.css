@@ -1,142 +1,97 @@
-.regular-word {
-  padding: 40px;
+.visual-word-page {
+  font-family: "Arial", sans-serif;
+  background: linear-gradient(135deg, #fdfbfb, #ebedee);
+  padding: 20px;
 }
-.regular-word .search-component {
-  width: 50%;
-  justify-self: center;
-  padding: 10px;
-  border-radius: 10px;
-  background-color: #043c5f;
-  margin-bottom: 20px;
+.visual-word-page .search-component {
+  margin-bottom: 30px;
 }
-.regular-word .search-component input {
-  width: 100%;
+.visual-word-page .search-component input {
+  border: 2px solid #043c5f;
+  min-width: 400px;
 }
-.regular-word .search-component .wordList {
-  width: 100%;
-  top: 60px;
-  background-color: #043c5f;
-}
-.regular-word .search-component .wordList ul {
-  background-color: unset;
-}
-.regular-word .search-component .wordList ul a {
-  color: white;
-}
-.regular-word .word-wrapper {
+.visual-word-page .container {
+  max-width: 1200px;
+  justify-content: center;
+  margin: 0 auto;
   display: flex;
-  justify-content: space-between;
+  gap: 20px;
   flex-wrap: wrap;
-  align-items: center;
-  margin-bottom: 50px;
 }
-.regular-word .word-wrapper .word-info {
+.visual-word-page .word-image {
+  flex: 1;
+  max-width: 45%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 400px;
+}
+.visual-word-page .word-image img {
+  max-width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+.visual-word-page .word-info {
+  flex: 1;
+  max-width: 50%;
+  min-width: 400px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  align-self: start;
-  width: 70%;
   gap: 20px;
+  padding: 20px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
-.regular-word .word-wrapper .word-info > div:not(.like) {
-  border-bottom: 2px solid black;
-  padding-bottom: 5px;
-  min-width: 300px;
+.visual-word-page .word-info .title {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #333;
 }
-.regular-word .word-wrapper .word-info .like {
+.visual-word-page .word-info .translate {
+  font-size: 1.5rem;
+  color: #555;
+}
+.visual-word-page .word-info .tags {
+  font-size: 1rem;
+  color: #777;
+  background: #f0f0f0;
   padding: 10px;
-  cursor: pointer;
-  background-color: #043c5f;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 36px;
-  border-radius: 20px;
-  color: white;
-}
-.regular-word .word-wrapper .word-info .like.liked {
-  color: #f0763e;
-}
-.regular-word .word-wrapper .word-info .title {
-  font-size: 20px;
-}
-.regular-word .word-wrapper .word-info .category {
-  font-size: 20px;
-}
-.regular-word .word-wrapper .word-info .translate {
-  font-size: 20px;
-}
-.regular-word .word-wrapper .word-info .tags {
-  font-size: 20px;
-}
-.regular-word .word-wrapper .word-image {
-  max-width: 270px;
-  max-height: 270px;
-}
-.regular-word .word-wrapper .word-image img {
-  width: 100%;
-  height: 100%;
-}
-.regular-word .word-wrapper .word-description {
-  width: 100%;
-  margin-bottom: 10px;
-}
-.regular-word .word-wrapper .word-description h3 {
-  text-align: left;
-}
-.regular-word .word-wrapper .word-examples {
-  width: 100%;
-}
-.regular-word .word-wrapper .word-examples h3 {
-  text-align: left;
-}
-.regular-word .relatedWords-wrapper {
-  position: relative;
-  display: flex;
-  justify-content: center;
-  gap: 30px;
-  align-items: end;
-  padding-bottom: 30px;
-  flex-wrap: wrap;
-  margin-bottom: 40px;
-}
-.regular-word .relatedWords-wrapper::before {
-  content: " ";
-  position: absolute;
-  bottom: 0;
-  background: #1195ad;
-  width: 100%;
-  height: 230px;
-  z-index: 1;
   border-radius: 8px;
 }
-.regular-word .relatedWords-wrapper > .card {
-  max-width: 280px;
-  cursor: pointer;
-  height: 370px;
-  border: 3px solid #002d49;
-  border-radius: 20px;
-  z-index: 1;
-  padding: 20px;
+.visual-word-page .word-info .description {
+  font-size: 1.2rem;
+  color: #444;
+  line-height: 1.6;
+}
+.visual-word-page .word-info .examples {
+  font-size: 1rem;
+  color: #666;
+  background: #f9f9f9;
+  padding: 15px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+.visual-word-page .word-info .like-button {
   display: flex;
+  justify-content: center;
   align-items: center;
-  justify-content: space-between;
-  flex-direction: column;
-  text-align: center;
+  padding: 10px 20px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #fff;
+  background: #f0763e;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease;
 }
-.regular-word .relatedWords-wrapper > .card a {
-  text-decoration: none;
+.visual-word-page .word-info .like-button:hover {
+  background: #ed692c;
 }
-.regular-word .relatedWords-wrapper > .card img {
-  width: 220px;
-  height: 270px;
-  -o-object-fit: cover;
-     object-fit: cover;
-  border-radius: 20px;
+.visual-word-page .word-info .like-button.liked {
+  background: #6cf76c;
 }
-.regular-word .relatedWords-wrapper > .card span {
-  display: block;
-  color: white;
-  font-size: 20px;
-  line-height: 26px;
+.visual-word-page .word-info .like-button.liked:hover {
+  background: #5be55b;
 }

@@ -4,9 +4,8 @@
 
   h1 {
     padding: 10px;
-  }
-  h2 {
-    margin-bottom: 20px;
+
+    margin-bottom: 40px;
     font-size: 2rem;
     color: #333;
   }
@@ -16,8 +15,10 @@
     flex-wrap: wrap;
     justify-content: center;
     align-items: flex-start;
-    gap: 20px;
-    padding: 20px;
+    background: #fcf7ee;
+    border-radius: 20px;
+    box-shadow: 0 4px 12px #e8e3db;
+    padding: 36px 32px 32px 32px;
   }
 
   .image-container {

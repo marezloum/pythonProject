@@ -1,6 +1,7 @@
 import { useDispatch, useSelector } from "react-redux";
 import "./Header.scss";
 import { RootState } from "../store/store";
+import { useAuthModal } from "../context/AuthModalContext";
 import { useCallback, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useCookies } from "react-cookie";
@@ -20,6 +21,7 @@ import {
 } from "../store/clickableDictionariesSlice";
 
 function Header() {
+  const authModal = useAuthModal();
   const { id: userId, user_role } = useSelector(
     (state: RootState) => state.user
   );
@@ -148,6 +150,9 @@ function Header() {
                 <li>
                   <Link to="/ask">Форум</Link>
                 </li>
+                <li>
+                  <Link to="/articles">Статьи</Link>
+                </li>
                 {userId ? (
                   <>
                     {user_role === "admin" &&
@@ -166,7 +171,11 @@ function Header() {
                 ) : (
                   <>
                     <li>
-                      <Link to="/login">Войти</Link>
+                      {authModal ? (
+                        <a href="#" onClick={(e) => { e.preventDefault(); authModal.openAuthModal(true); }}>Войти</a>
+                      ) : (
+                        <Link to="/login">Войти</Link>
+                      )}
                     </li>
                   </>
                 )}

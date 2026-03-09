@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Статьи — Русский язык</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --dark: #1F2041;
+            --dark-purple: #4B3F72;
+            --gold: #FFC857;
+            --teal: #119DA4;
+            --dark-teal: #19647E;
+            --neo-radius: 12px;
+            --panel-cream: #f5f2eb;
+            --article-highlight: #e8e6f5;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            color: var(--dark);
+            background: #fff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: var(--dark-purple);
+            padding: 1.25rem 2rem;
+            margin-bottom: 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(75, 63, 114, 0.4);
+        }
+
+        nav {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        nav a:hover { color: var(--gold); }
+
+        nav a.active {
+            color: var(--gold);
+            border-bottom: 2px solid var(--gold);
+            padding-bottom: 2px;
+        }
+
+        .page-wrap {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 2rem 2rem;
+        }
+
+        /* Top panel — search & filters + book */
+        .search-panel {
+            background: var(--panel-cream);
+            border-radius: 24px;
+            padding: 2rem 2.5rem;
+            margin-bottom: 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            gap: 1.5rem;
+            box-shadow: 6px 6px 20px rgba(0,0,0,0.06), -6px -6px 20px rgba(255,255,255,0.95);
+        }
+
+        .search-filters {
+            flex: 1;
+            min-width: 280px;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .search-row-main {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #fff;
+            border-radius: var(--neo-radius);
+            border: 1px solid #e0ddd6;
+            padding: 0 1rem;
+            box-shadow: inset 2px 2px 6px rgba(0,0,0,0.04);
+        }
+
+        .search-row-main input {
+            flex: 1;
+            border: none;
+            padding: 0.9rem 0;
+            font-family: inherit;
+            font-size: 1rem;
+            background: transparent;
+        }
+
+        .search-row-main input::placeholder { color: #888; }
+        .search-row-main input:focus { outline: none; }
+
+        .search-row-main .icon-search {
+            width: 22px;
+            height: 22px;
+            flex-shrink: 0;
+            color: var(--dark-purple);
+        }
+
+        .filter-rows {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .filter-row {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-row input {
+            padding: 0.7rem 1rem;
+            border-radius: var(--neo-radius);
+            border: 1px solid #e0ddd6;
+            font-family: inherit;
+            font-size: 0.95rem;
+            background: #fff;
+            box-shadow: inset 2px 2px 4px rgba(0,0,0,0.04);
+        }
+
+        .filter-row input:focus {
+            outline: none;
+            border-color: var(--dark-purple);
+        }
+
+        .filter-row .wide { flex: 1; min-width: 120px; }
+        .filter-row .narrow { width: 100px; }
+
+        .search-panel .book-illustration {
+            flex-shrink: 0;
+            width: 160px;
+            height: 160px;
+        }
+
+        .btn-search-main {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.85rem 1.75rem;
+            border-radius: var(--neo-radius);
+            border: none;
+            background: var(--dark-purple);
+            color: #fff;
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 0.25rem;
+            transition: background 0.2s, transform 0.2s;
+            box-shadow: 5px 5px 14px rgba(75, 63, 114, 0.35);
+        }
+
+        .btn-search-main:hover {
+            background: var(--dark);
+            transform: translateY(-1px);
+        }
+
+        .btn-search-main .icon-search {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* Bottom panel — article list */
+        .articles-section {
+            position: relative;
+            background: #fff;
+            border-radius: 24px;
+            padding: 2rem 2.5rem;
+            border: 1px solid #e8e6f0;
+            box-shadow: 6px 6px 20px rgba(0,0,0,0.05), -6px -6px 20px rgba(255,255,255,0.95);
+        }
+
+        .btn-add-article {
+            position: absolute;
+            top: -18px;
+            left: 2rem;
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            border: none;
+            background: #2e7d32;
+            color: #fff;
+            font-size: 1.5rem;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 4px 4px 12px rgba(46, 125, 50, 0.4);
+            transition: background 0.2s, transform 0.2s;
+            text-decoration: none;
+        }
+
+        .btn-add-article:hover {
+            background: #1b5e20;
+            transform: translateY(-2px);
+        }
+
+        .article-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .article-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 1rem 1.25rem;
+            border-radius: var(--neo-radius);
+            transition: background 0.2s;
+        }
+
+        .article-item:hover {
+            background: rgba(232, 230, 245, 0.5);
+        }
+
+        .article-item.highlight {
+            background: var(--article-highlight);
+        }
+
+        .article-item .text {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .article-item .title {
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+            text-decoration: none;
+            display: block;
+        }
+
+        .article-item .title:hover { color: var(--dark-purple); }
+
+        .article-item .actions .btn-icon.view {
+            text-decoration: none;
+        }
+
+        .article-item .meta {
+            font-size: 0.875rem;
+            color: #666;
+        }
+
+        .article-item .actions {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-shrink: 0;
+        }
+
+        .article-item .btn-icon {
+            width: 40px;
+            height: 40px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s, opacity 0.2s;
+            background: transparent;
+        }
+
+        .article-item .btn-icon:hover {
+            transform: scale(1.08);
+            opacity: 0.9;
+        }
+
+        .article-item .btn-icon.download {
+            color: var(--dark-purple);
+        }
+
+        .article-item .btn-icon.view {
+            color: var(--gold);
+        }
+
+        .article-item .btn-icon svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        @media (max-width: 768px) {
+            .search-panel { flex-direction: column; }
+            .search-panel .book-illustration { align-self: center; }
+            .btn-add-article { left: 50%; transform: translateX(-50%); }
+            .article-item { flex-wrap: wrap; }
+            .article-item .actions { width: 100%; justify-content: flex-end; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="dictionaries.html">Словари</a>
+            <a href="home-dictionary.html">Лексический словарь</a>
+            <a href="tests.html">Тестирование</a>
+            <a href="index.html#games">Языковые игры</a>
+            <a href="index.html#courses">Курсы</a>
+            <a href="articles.html" class="active">Статьи</a>
+            <a href="ask.html">Форум</a>
+            <a href="index.html#about">О проекте</a>
+            <a href="login.html">Войти</a>
+        </nav>
+    </header>
+
+    <div class="page-wrap">
+        <!-- Верхняя панель: поиск, фильтры, книга -->
+        <section class="search-panel">
+            <div class="search-filters">
+                <div class="search-row-main">
+                    <input type="text" placeholder="Поиск по статьям..." aria-label="Поиск">
+                    <svg class="icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+                    </svg>
+                </div>
+                <div class="filter-rows">
+                    <div class="filter-row">
+                        <input type="text" class="wide" placeholder="Категория">
+                        <input type="text" class="wide" placeholder="Тег">
+                        <input type="text" class="narrow" placeholder="Год">
+                    </div>
+                    <div class="filter-row">
+                        <input type="text" class="wide" placeholder="Автор">
+                        <input type="text" class="wide" placeholder="Тема">
+                        <input type="text" class="narrow" placeholder="Месяц">
+                    </div>
+                </div>
+                <button type="button" class="btn-search-main">
+                    <svg class="icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+                    </svg>
+                    Поиск
+                </button>
+            </div>
+            <div class="book-illustration" aria-hidden="true">
+                <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="bookCover" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#5c6bc0"/>
+                            <stop offset="100%" style="stop-color:#7e57c2"/>
+                        </linearGradient>
+                        <linearGradient id="bookSpine" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" style="stop-color:#c9a227"/>
+                            <stop offset="100%" style="stop-color:#ffc857"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- Корешок -->
+                    <path d="M 52 20 L 52 140 Q 80 145 108 140 L 108 20 Q 80 25 52 20 Z" fill="url(#bookSpine)"/>
+                    <!-- Обложка книги -->
+                    <path d="M 108 20 L 108 140 L 148 135 L 148 15 Z" fill="url(#bookCover)"/>
+                    <path d="M 52 20 L 52 140 L 12 135 L 12 15 Z" fill="url(#bookCover)"/>
+                    <!-- Закладка -->
+                    <rect x="75" y="8" width="12" height="28" rx="2" fill="#FFC857"/>
+                </svg>
+            </div>
+        </section>
+
+        <!-- Нижняя панель: список статей -->
+        <section class="articles-section">
+            <a href="#" class="btn-add-article" title="Добавить статью" aria-label="Добавить статью">+</a>
+
+            <ul class="article-list">
+                <li class="article-item highlight">
+                    <div class="text">
+                        <a href="article.html" class="title">Грамматика русского языка: вид глагола и персидские эквиваленты</a>
+                        <div class="meta">Автор: Иванова М.И. · 2024 · Статья</div>
+                    </div>
+                    <div class="actions">
+                        <button type="button" class="btn-icon download" title="Скачать">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+                            </svg>
+                        </button>
+                        <a href="article.html" class="btn-icon view" title="Просмотр">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+                            </svg>
+                        </a>
+                    </div>
+                </li>
+                <li class="article-item">
+                    <div class="text">
+                        <a href="article.html" class="title">Лексика делового общения: русско-персидские соответствия</a>
+                        <div class="meta">Автор: Петров А.В. · 2024 · Обзор</div>
+                    </div>
+                    <div class="actions">
+                        <button type="button" class="btn-icon download" title="Скачать">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+                            </svg>
+                        </button>
+                        <a href="article.html" class="btn-icon view" title="Просмотр">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+                            </svg>
+                        </a>
+                    </div>
+                </li>
+                <li class="article-item">
+                    <div class="text">
+                        <a href="article.html" class="title">Фразеологизмы в русском и персидском: сопоставительный анализ</a>
+                        <div class="meta">Автор: Сидорова Е.Н. · 2023 · Исследование</div>
+                    </div>
+                    <div class="actions">
+                        <button type="button" class="btn-icon download" title="Скачать">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+                            </svg>
+                        </button>
+                        <a href="article.html" class="btn-icon view" title="Просмотр">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+                            </svg>
+                        </a>
+                    </div>
+                </li>
+                <li class="article-item">
+                    <div class="text">
+                        <a href="article.html" class="title">Типичные ошибки персоязычных учащихся в русской пунктуации</a>
+                        <div class="meta">Автор: Козлова О.П. · 2023 · Методика</div>
+                    </div>
+                    <div class="actions">
+                        <button type="button" class="btn-icon download" title="Скачать">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+                            </svg>
+                        </button>
+                        <a href="article.html" class="btn-icon view" title="Просмотр">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+                            </svg>
+                        </a>
+                    </div>
+                </li>
+            </ul>
+        </section>
+    </div>
+
+    <script>
+        (function () {
+            var btnSearch = document.querySelector('.btn-search-main');
+            var searchInput = document.querySelector('.search-row-main input');
+            if (btnSearch) {
+                btnSearch.addEventListener('click', function () {
+                    var q = searchInput ? searchInput.value.trim() : '';
+                    console.log('Поиск:', q || '(все статьи)');
+                    // Здесь: фильтрация списка или запрос к API
+                });
+            }
+            document.querySelectorAll('.article-item .btn-icon.download').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var title = this.closest('.article-item').querySelector('.title');
+                    console.log('Скачать:', title ? title.textContent : '');
+                });
+            });
+            document.querySelectorAll('.article-item .btn-icon.view').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var title = this.closest('.article-item').querySelector('.title');
+                    console.log('Просмотр:', title ? title.textContent : '');
+                });
+            });
+        })();
+    </script>
+</body>
+</html>

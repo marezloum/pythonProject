@@ -1,90 +1,127 @@
 .container.interactive-dictionary {
-  padding: 20px 5%;
-  text-align: center;
+  font-family: "Arial", sans-serif;
+  background: linear-gradient(135deg, #fdfbfb, #ebedee);
+  padding: 20px;
 }
 .container.interactive-dictionary > .title {
-  font-size: 30px;
-  font-weight: bold;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   margin-bottom: 20px;
 }
 .container.interactive-dictionary > .title h2 {
-  display: inline;
+  font-size: 2.5rem;
+  color: #333;
 }
 .container.interactive-dictionary > .title .like {
-  padding: 10px;
+  font-size: 1.5rem;
   cursor: pointer;
-  background-color: #043c5f;
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  width: 46px;
-  margin-left: 10px;
-  border-radius: 20px;
-  color: white;
+  color: #f76c6c;
+  transition: transform 0.3s ease;
+}
+.container.interactive-dictionary > .title .like:hover {
+  transform: scale(1.2);
 }
 .container.interactive-dictionary > .title .like.liked {
-  color: #f0763e;
+  color: #6cf76c;
 }
 .container.interactive-dictionary .content {
   display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 2%;
+  gap: 20px;
+  background: #fcf7ee;
+  border-radius: 20px;
+  box-shadow: 0 4px 12px #e8e3db;
+  padding: 36px 32px 32px 32px;
 }
 .container.interactive-dictionary .content .images {
+  flex: 1;
   display: grid;
-  width: 49%;
-  grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
-  gap: 0.5%;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
   height: -moz-fit-content;
   height: fit-content;
 }
 .container.interactive-dictionary .content .images .image-wrapper {
+  height: -moz-fit-content;
+  height: fit-content;
+  position: relative;
   cursor: pointer;
-  transition: transform 0.3s;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.container.interactive-dictionary .content .images .image-wrapper:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
 }
 .container.interactive-dictionary .content .images .image-wrapper img {
   width: 100%;
-  height: auto;
-  border-radius: 0.5rem;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
-}
-.container.interactive-dictionary .content .images .image-wrapper:hover {
-  transform: scale(1.05);
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 .container.interactive-dictionary .content .names {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  width: 49%;
-  height: inherit;
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 15px;
 }
 .container.interactive-dictionary .content .names .word {
-  width: 45%;
-  margin-bottom: 10px;
-  border: 2px solid #00a19a;
-  border-radius: 8px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  background: #ffffff;
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
-.container.interactive-dictionary .content .names .word span {
-  display: flex;
-  justify-content: space-between;
-  flex-direction: column;
-  gap: 10px;
-  align-items: center;
-  width: 100%;
-  padding: 12px;
-  color: black;
+.container.interactive-dictionary .content .names .word:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
 }
-.container.interactive-dictionary .content .names .word span.active {
-  color: #007bff;
+.container.interactive-dictionary .content .names .word .active {
+  font-weight: bold;
+  color: #f76c6c;
 }
-.container.interactive-dictionary .content .names .word span > div {
+.container.interactive-dictionary .content .names .word .title {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 15px;
+  font-size: 1.5rem;
+  color: #333;
+}
+.container.interactive-dictionary .content .names .word .title button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.2rem;
+  color: #555;
+  transition: color 0.3s ease;
+}
+.container.interactive-dictionary .content .names .word .title button:hover {
+  color: #f76c6c;
+}
+.container.interactive-dictionary .content .names .word .transalte {
+  font-size: 1.2rem;
+  color: #555;
+  margin-top: 5px;
+}
+.container.interactive-dictionary .content .names .word .like {
+  font-size: 26px;
+  cursor: pointer;
+  color: #f76c6c;
+  transition: transform 0.3s ease;
+  text-align: right;
+  position: relative;
+  width: -moz-fit-content;
+  width: fit-content;
+  justify-self: end;
+}
+.container.interactive-dictionary .content .names .word .like:hover {
+  transform: scale(1.2);
+}
+.container.interactive-dictionary .content .names .word .like.liked {
+  color: #6cf76c;
+}
+.container.interactive-dictionary .content .names .word .like .likes-count {
+  position: absolute;
+  right: 9px;
+  color: #043c5f;
+  font-size: 15px;
+  top: 7px;
 }

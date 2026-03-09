@@ -1,3 +1,6 @@
+.auth-component {
+  margin-top: 40px;
+}
 .auth-component button {
   display: block;
   margin: 0 auto;
@@ -5,14 +8,19 @@
   height: 36px;
   border-radius: 30px;
   color: #fff;
-  font-size: 15px;
+  font-size: 13px;
   cursor: pointer;
   margin-top: 10px;
+  background: #f0763e;
 }
 .auth-component h2 {
   width: 100%;
-  font-size: 26px;
+  font-size: 22px;
   text-align: center;
+}
+.auth-component form button {
+  margin-top: 24px;
+  background: #f0763e;
 }
 .auth-component label {
   display: block;
@@ -21,7 +29,7 @@
   text-align: center;
 }
 .auth-component label span {
-  font-size: 12px;
+  font-size: 10px;
   color: #cfcfcf;
   text-transform: uppercase;
 }
@@ -30,14 +38,14 @@
   width: 100%;
   margin-top: 5px;
   padding-bottom: 5px;
-  font-size: 16px;
+  font-size: 12px;
   border: none;
   border-bottom: 1px solid rgba(0, 0, 0, 0.4);
   text-align: center;
 }
 
 .tip {
-  font-size: 20px;
+  font-size: 13px;
   margin: 40px auto 50px;
   text-align: center;
 }
@@ -59,7 +67,7 @@
   top: 0;
   width: 900px;
   height: 100%;
-  background-image: url("https://www.westoncompliance.co.uk/wp-content/uploads/2019/11/bg-for-sign-up-mock-2.jpg");
+  background-image: url("../../public/img/Online.gif");
   background-size: cover;
   transition: transform 1.2s ease-in-out;
 }
@@ -89,9 +97,10 @@
 .img__text h2 {
   margin-bottom: 10px;
   font-weight: normal;
+  font-size: 22px;
 }
 .img__text p {
-  font-size: 14px;
+  font-size: 18px;
   line-height: 1.5;
 }
 .auth-container.signup-form .img__text.signup {
@@ -107,13 +116,12 @@
   overflow: hidden;
   z-index: 2;
   position: relative;
-  width: 100px;
-  height: 36px;
+  width: 140px;
+  height: 44px;
   margin: 0 auto;
   background: transparent;
   color: #fff;
-  text-transform: uppercase;
-  font-size: 15px;
+  font-size: 16px;
   cursor: pointer;
 }
 .img__btn:after {
@@ -151,15 +159,16 @@
 .forgot-pass {
   margin-top: 15px;
   text-align: center;
-  font-size: 12px;
+  font-size: 9px;
   color: #cfcfcf;
 }
 
 .submit {
   margin-top: 40px;
   margin-bottom: 20px;
-  background: #1068c9;
+  background: #f0763e;
   text-transform: uppercase;
+  font-size: 13px;
 }
 
 .auth-container {

@@ -1391,6 +1391,132 @@ app.post("/tests/reading/answer", (req, res) => {
   );
 });
 
+// ============ Articles API ============
+app.get("/articles", (req, res) => {
+  const { search, category, tag, year, month, author, typeId } = req.query;
+  let query = `
+    SELECT a.id, a.title, a.summary, a.authors, a.year, a.views_count, a.downloads_count,
+           at.name AS type_name
+    FROM articles a
+    LEFT JOIN article_types at ON a.type_id = at.id
+    WHERE 1=1
+  `;
+  const params = [];
+
+  if (search && search.trim()) {
+    query += ` AND (a.title LIKE ? OR a.summary LIKE ? OR a.abstract LIKE ? OR a.keywords LIKE ? OR a.authors LIKE ?)`;
+    const term = `%${search.trim()}%`;
+    params.push(term, term, term, term, term);
+  }
+  if (year) {
+    query += ` AND a.year = ?`;
+    params.push(parseInt(year));
+  }
+  if (month) {
+    query += ` AND a.month = ?`;
+    params.push(parseInt(month));
+  }
+  if (author && author.trim()) {
+    query += ` AND a.authors LIKE ?`;
+    params.push(`%${author.trim()}%`);
+  }
+  if (typeId) {
+    query += ` AND a.type_id = ?`;
+    params.push(parseInt(typeId));
+  }
+  if (category) {
+    query += ` AND EXISTS (SELECT 1 FROM article_category_link acl WHERE acl.article_id = a.id AND acl.category_id = ?)`;
+    params.push(parseInt(category));
+  }
+  if (tag) {
+    query += ` AND EXISTS (SELECT 1 FROM article_tag_link atl WHERE atl.article_id = a.id AND atl.tag_id = ?)`;
+    params.push(parseInt(tag));
+  }
+
+  query += ` ORDER BY a.year DESC, a.id DESC`;
+
+  db.query(query, params, (err, results) => {
+    if (err) {
+      console.error("Articles list error:", err);
+      return res.status(500).json({ error: err.message });
+    }
+    res.json(results);
+  });
+});
+
+app.get("/articles/:id", (req, res) => {
+  const id = parseInt(req.params.id);
+  if (!id) return res.status(400).json({ error: "Invalid id" });
+
+  db.query(
+    `SELECT a.*, at.name AS type_name FROM articles a
+     LEFT JOIN article_types at ON a.type_id = at.id
+     WHERE a.id = ?`,
+    [id],
+    (err, results) => {
+      if (err) {
+        console.error("Article fetch error:", err);
+        return res.status(500).json({ error: err.message });
+      }
+      if (!results.length) return res.status(404).json({ error: "Article not found" });
+      res.json(results[0]);
+    }
+  );
+});
+
+app.post("/articles/:id/view", (req, res) => {
+  const id = parseInt(req.params.id);
+  if (!id) return res.status(400).json({ error: "Invalid id" });
+  db.query("UPDATE articles SET views_count = views_count + 1 WHERE id = ?", [id], (err) => {
+    if (err) console.error("View count error:", err);
+    res.json({ ok: true });
+  });
+});
+
+app.post("/articles/:id/download", (req, res) => {
+  const id = parseInt(req.params.id);
+  if (!id) return res.status(400).json({ error: "Invalid id" });
+  db.query("UPDATE articles SET downloads_count = downloads_count + 1 WHERE id = ?", [id], (err) => {
+    if (err) console.error("Download count error:", err);
+    res.json({ ok: true });
+  });
+});
+
+app.get("/articles/filters/categories", (req, res) => {
+  db.query("SELECT id, name FROM article_categories ORDER BY name", (err, results) => {
+    if (err) return res.status(500).json({ error: err.message });
+    res.json(results);
+  });
+});
+
+app.get("/articles/filters/tags", (req, res) => {
+  db.query("SELECT id, name FROM article_tags ORDER BY name", (err, results) => {
+    if (err) return res.status(500).json({ error: err.message });
+    res.json(results);
+  });
+});
+
+app.get("/articles/filters/types", (req, res) => {
+  db.query("SELECT id, name FROM article_types ORDER BY id", (err, results) => {
+    if (err) return res.status(500).json({ error: err.message });
+    res.json(results);
+  });
+});
+
+app.get("/articles/featured", (req, res) => {
+  db.query(
+    `SELECT a.id, a.title, a.summary, a.authors, a.year, at.name AS type_name
+     FROM articles a
+     LEFT JOIN article_types at ON a.type_id = at.id
+     ORDER BY a.views_count DESC, a.id DESC
+     LIMIT 4`,
+    (err, results) => {
+      if (err) return res.status(500).json({ error: err.message });
+      res.json(results);
+    }
+  );
+});
+
 // Start the server
 const seedThematic = require("./seedThematicDictionaries");
 app.listen(port, () => {

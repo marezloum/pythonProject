@@ -6,6 +6,8 @@ import Landing from "./pages/Landing";
 import Login from "./pages/Login";
 import { Provider } from "react-redux";
 import store from "./store/store";
+import { AuthModalProvider } from "./context/AuthModalContext";
+import AuthModal from "./components/AuthModal";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import VisualWord from "./pages/VisualWord";
@@ -28,12 +30,16 @@ import VocabularyTest from "./pages/VocabularyTest";
 import HangmanGame from "./pages/HangmanGame";
 import MatchGame from "./pages/MatchGame";
 import InteractiveFable from "./pages/InteractiveFable";
+import Articles from "./pages/Articles";
+import Article from "./pages/Article";
 
 function App() {
   return (
     <Provider store={store}>
-      <Router>
-        <Header />
+      <AuthModalProvider>
+        <Router>
+          <Header />
+          <AuthModal />
         <VerticalMenu />
         <Routes>
           <Route path="/" element={<Landing />} />
@@ -63,10 +69,13 @@ function App() {
           <Route path="/games/hangman" element={<HangmanGame />} />
           <Route path="/games/match-pairs" element={<MatchGame />} />
           <Route path="/games/fable" element={<InteractiveFable />} />
+          <Route path="/articles" element={<Articles />} />
+          <Route path="/articles/:id" element={<Article />} />
           <Route path="*" element={<NotFoundPage/>}/>
         </Routes>
         <Footer />
-      </Router>
+        </Router>
+      </AuthModalProvider>
     </Provider>
   );
 }

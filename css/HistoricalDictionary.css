@@ -1,0 +1,212 @@
+.historical-dictionary-page {
+  min-height: calc(100vh - 200px);
+  padding: 2rem 1rem;
+  background: #fffaf2;
+}
+.historical-dictionary-page .container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+.historical-dictionary-page .header {
+  margin-bottom: 2rem;
+}
+.historical-dictionary-page .header .back-link {
+  display: inline-block;
+  color: #119da4;
+  text-decoration: none;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+}
+.historical-dictionary-page .header .back-link:hover {
+  color: #19647e;
+}
+.historical-dictionary-page .header h1 {
+  font-size: 1.75rem;
+  color: #1f2041;
+  margin-bottom: 0.25rem;
+}
+.historical-dictionary-page .header p {
+  color: #4a5c6c;
+  font-size: 0.95rem;
+}
+.historical-dictionary-page .content {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+.historical-dictionary-page .sidebar {
+  flex: 0 0 220px;
+  width: 220px;
+}
+.historical-dictionary-page .sidebar .search-box {
+  margin-bottom: 1rem;
+}
+.historical-dictionary-page .sidebar .search-box input {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+.historical-dictionary-page .sidebar .letter-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.historical-dictionary-page .sidebar .letter-filter button {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid #eee;
+  background: #fff;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: background 0.2s;
+}
+.historical-dictionary-page .sidebar .letter-filter button:hover {
+  background: #f0f7fa;
+}
+.historical-dictionary-page .sidebar .letter-filter button.active {
+  background: #4b3f72;
+  color: #fff;
+  border-color: #4b3f72;
+}
+.historical-dictionary-page .sidebar .letter-filter button:first-child {
+  width: auto;
+  padding: 0 0.5rem;
+}
+.historical-dictionary-page .main-area {
+  flex: 1;
+  min-width: 280px;
+}
+.historical-dictionary-page .terms-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+}
+.historical-dictionary-page .term-card {
+  padding: 1rem;
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid #eee;
+  cursor: pointer;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.historical-dictionary-page .term-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+}
+.historical-dictionary-page .term-card .term-ru {
+  font-weight: 600;
+  color: #1f2041;
+  margin-bottom: 0.25rem;
+}
+.historical-dictionary-page .term-card .term-fa {
+  font-size: 0.95rem;
+  color: #4b3f72;
+  direction: rtl;
+}
+.historical-dictionary-page .term-card .term-dates {
+  font-size: 0.8rem;
+  color: #4a5c6c;
+  margin-top: 0.25rem;
+}
+.historical-dictionary-page .term-detail {
+  padding: 2rem;
+  background: #fff;
+  border-radius: 16px;
+  border: 1px solid #eee;
+  position: relative;
+}
+.historical-dictionary-page .term-detail .close-detail {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #999;
+}
+.historical-dictionary-page .term-detail .close-detail:hover {
+  color: #333;
+}
+.historical-dictionary-page .term-detail h2 {
+  font-size: 1.5rem;
+  color: #1f2041;
+  margin-bottom: 0.5rem;
+}
+.historical-dictionary-page .term-detail .term-fa {
+  font-size: 1.1rem;
+  color: #4b3f72;
+  direction: rtl;
+  margin-bottom: 0.5rem;
+}
+.historical-dictionary-page .term-detail .term-dates {
+  font-size: 0.9rem;
+  color: #19647e;
+  margin-bottom: 0.5rem;
+}
+.historical-dictionary-page .term-detail .term-short {
+  font-size: 0.95rem;
+  color: #4a5c6c;
+  margin-bottom: 1rem;
+  font-style: italic;
+}
+.historical-dictionary-page .term-detail .definition,
+.historical-dictionary-page .term-detail .history {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #eee;
+}
+.historical-dictionary-page .term-detail .definition h3,
+.historical-dictionary-page .term-detail .history h3 {
+  font-size: 1rem;
+  color: #4a5c6c;
+  margin-bottom: 0.5rem;
+}
+.historical-dictionary-page .term-detail .definition p,
+.historical-dictionary-page .term-detail .history p {
+  line-height: 1.7;
+  color: #333;
+}
+.historical-dictionary-page .term-detail .sync-table {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid #eee;
+}
+.historical-dictionary-page .term-detail .sync-table h3 {
+  font-size: 1rem;
+  color: #4a5c6c;
+  margin-bottom: 0.75rem;
+}
+.historical-dictionary-page .term-detail .sync-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+.historical-dictionary-page .term-detail .sync-table table th,
+.historical-dictionary-page .term-detail .sync-table table td {
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+.historical-dictionary-page .term-detail .sync-table table th {
+  background: #f0f7fa;
+  color: #1f2041;
+  font-weight: 600;
+}
+.historical-dictionary-page .no-results {
+  color: #4a5c6c;
+  margin-top: 2rem;
+}
+@media (max-width: 768px) {
+  .historical-dictionary-page .content {
+    flex-direction: column;
+  }
+  .historical-dictionary-page .sidebar {
+    flex: none;
+    width: 100%;
+  }
+}

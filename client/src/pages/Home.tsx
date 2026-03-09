@@ -37,8 +37,8 @@ function Home() {
           <div className="search_area-wrapper">
             <div className="search_area">
               <div className="selectors">
-                <span onClick={() => handleShowSearch()}>поиск</span>
-                <span onClick={() => handleShowFilter()}>фильтр</span>
+                <span onClick={() => handleShowSearch()}>Поиск</span>
+                <span onClick={() => handleShowFilter()}>Фильтр</span>
               </div>
               <div className="search_filter">
                 <SearchComponent show={showSearch} />
@@ -130,7 +130,7 @@ function Home() {
                       key={`regular-category-${allCategories[3].id}`}
                     >
                       <Link
-                        to="/category"
+                        to="/category111"
                         state={{
                           categoryId: allCategories[3].id,
                         }}
@@ -287,9 +287,9 @@ function Home() {
             className="team-section__img"
           />
           <div className="team-section__content">
-            <h2>Мы</h2>
+            <h2>О нас</h2>
             <p>
-              команда лингвистов с сердцем и мышлением разработчиков.
+              Мы команда лингвистов с сердцем и мышлением разработчиков.
               Мы знаем, как устроен язык, и умеем превращать лингвистические идеи в современные цифровые решения.
               Впервые проекты создаются не просто айтишниками — а теми, кто сам дышит языком, понимает потребности студентов и учёных.
               Мы объединяем лингвистику, дизайн и технологии, чтобы сделать обучение языкам глубоким, наглядным и по-настоящему удобным.

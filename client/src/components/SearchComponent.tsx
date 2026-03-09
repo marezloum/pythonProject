@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import axios from "axios";
 import "./SearchComponent.scss";
 import { Link, useLocation } from "react-router-dom";
@@ -15,17 +15,28 @@ interface ResultItem {
 const SearchComponent: React.FC<{ show: boolean }> = ({ show }) => {
   const [searchTerm, setSearchTerm] = useState<string>("");
   const [results, setResults] = useState<ResultItem[]>([]);
+  const [showDropdown, setShowDropdown] = useState<boolean>(true);
+  const containerRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
 
+  // Click outside to close dropdown
   useEffect(() => {
-    const script = document.createElement("script");
-    script.src = "/js/search.js";
-    script.async = true;
-    document.body.appendChild(script);
-    return () => {
-      document.body.removeChild(script);
-    };
-  }, []);
+    function handleClickOutside(e: MouseEvent) {
+      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
+        setShowDropdown(false);
+      }
+    }
+    if (results.length > 0) {
+      setShowDropdown(true);
+      document.addEventListener("mouseup", handleClickOutside);
+    }
+    return () => document.removeEventListener("mouseup", handleClickOutside);
+  }, [results.length]);
+
+  // Show dropdown when user focuses input and has results
+  const handleInputFocus = () => {
+    if (results.length > 0) setShowDropdown(true);
+  };
 
   // Обработчик события нажатия клавиши в поле поиска
   const handleKeyUp = async (event: React.KeyboardEvent<HTMLInputElement>) => {
@@ -36,9 +47,6 @@ const SearchComponent: React.FC<{ show: boolean }> = ({ show }) => {
           `http://localhost:3008/search?term=${term}`
         );
         setResults(response.data);
-        if (response.data.length > 0) {
-          global.hasSearchResult = true;
-        }
       } catch (error) {
         console.error("Ошибка при получении данных:", error);
       }
@@ -48,7 +56,7 @@ const SearchComponent: React.FC<{ show: boolean }> = ({ show }) => {
   };
 
   return (
-    <div className={`search-component ${show ? "show" : ""}`}>
+    <div ref={containerRef} className={`search-component ${show ? "show" : ""}`}>
       <input
         type="text"
         placeholder="Поиск"
@@ -56,8 +64,9 @@ const SearchComponent: React.FC<{ show: boolean }> = ({ show }) => {
         value={searchTerm}
         onChange={(event) => setSearchTerm(event.target.value)}
         onKeyUp={handleKeyUp}
+        onFocus={handleInputFocus}
       />
-      {results.length > 0 && (
+      {results.length > 0 && showDropdown && (
         <div className="wordList" id="wordList">
           <ul className="nameList">
             {results.map((result) => (

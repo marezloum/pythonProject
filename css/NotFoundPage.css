@@ -1,0 +1,24 @@
+.not-found .content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  background: #fcf7ee;
+  border-radius: 20px;
+  box-shadow: 0 4px 12px #e8e3db;
+  padding: 36px 32px 32px 32px;
+}
+.not-found button {
+  cursor: pointer;
+  width: 100px;
+  height: 30px;
+  display: flex;
+  border-radius: 4px;
+  align-items: center;
+  background-color: #f0763e;
+  justify-content: center;
+  margin: 0 auto 40px;
+}
+.not-found button a {
+  text-decoration: none;
+}

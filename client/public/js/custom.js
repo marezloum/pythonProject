@@ -1,73 +1,52 @@
+(function () {
+  function applyOpenStyles() {
+    var line = document.querySelector(".line");
+    var lineOne = document.querySelector(".line-one");
+    var lineTwo = document.querySelector(".line-two");
+    var menu = document.querySelector(".menu");
+    if (line) line.style.cssText = "width: 500px; transition: width .5s, transform .2s linear .5s; cursor: default;";
+    if (lineOne) lineOne.style.cssText = "transform: translatey(15px); transition: width .5s, transform .2s linear .5s;";
+    if (lineTwo) lineTwo.style.cssText = "transform: translatey(-20px); transition: width .5s, transform .2s linear .5s;";
+    if (menu) menu.style.cssText = "visibility: visible; opacity: 1; transition: visibility .5s linear .6s, opacity .5s;";
+  }
 
-$(".line").click(function () {
-  $(".line").css({
-    width: "500px",
-    transition: "width .5s, transform .2s linear .5s",
-    cursor: "default",
-  });
-  $(".line-one").css({
-    transform: "translatey(15px)",
-    transition: "width .5s, transform .2s linear .5s",
-  });
-  $(".line-two").css({
-    transform: "translatey(-20px)",
-    transition: "width .5s, transform .2s linear .5s",
-  });
-  $(".menu").css({
-    visibility: "visible",
-    opacity: "1",
-    transition: "visibility .5s linear .6s, opacity .5s",
-  });
-});
+  function applyClosedStyles() {
+    var line = document.querySelector(".line");
+    var lineOne = document.querySelector(".line-one");
+    var lineTwo = document.querySelector(".line-two");
+    var menu = document.querySelector(".menu");
+    if (line) line.style.cssText = "width: 50px; transition: transform .3s linear .5s, width .5s; cursor: pointer;";
+    if (lineOne) lineOne.style.cssText = "transform: translatey(35px); transition: transform .3s linear .5s, width .5s;";
+    if (lineTwo) lineTwo.style.cssText = "transform: translatey(-35px); transition: transform .3s linear .5s, width .5s;";
+    if (menu) menu.style.cssText = "visibility: hidden; opacity: 0; transition: visibility .2s, opacity .5s;";
+  }
 
-$(".menu").click(function () {
-  $(".line").css({
-    width: "50px",
-    transition: "transform .3s linear .5s, width .5s",
-    cursor: "pointer",
-  });
-  $(".line-one").css({
-    transform: "translatey(35px)",
-    transition: "transform .3s linear .5s, width .5s",
-  });
-  $(".line-two").css({
-    transform: "translatey(-35px)",
-    transition: "transform .3s linear .5s, width .5s",
-  });
-  $(".menu").css({
-    visibility: "hidden",
-    opacity: "0",
-    transition: "visibility .2s, opacity .5s",
-  });
-});
-$(document).mouseup(function (e) {
-  const menu = $(".menu");
-  const line = $(".line");
+  function init() {
+    var lines = document.querySelectorAll(".line");
+    var menu = document.querySelector(".menu");
+    if (!lines.length || !menu) return;
 
-  // if the target of the click isn't the container nor a descendant of the container
-  if (
-    !menu.is(e.target) &&
-    menu.has(e.target).length === 0 &&
-    !line.is(e.target) &&
-    line.has(e.target).length === 0
-  ) {
-    $(".line").css({
-      width: "50px",
-      transition: "transform .3s linear .5s, width .5s",
-      cursor: "pointer",
+    lines.forEach(function (line) {
+      line.addEventListener("click", function () {
+        applyOpenStyles();
+      });
     });
-    $(".line-one").css({
-      transform: "translatey(35px)",
-      transition: "transform .3s linear .5s, width .5s",
+
+    menu.addEventListener("click", function () {
+      applyClosedStyles();
     });
-    $(".line-two").css({
-      transform: "translatey(-35px)",
-      transition: "transform .3s linear .5s, width .5s",
-    });
-    $(".menu").css({
-      visibility: "hidden",
-      opacity: "0",
-      transition: "visibility .2s, opacity .5s",
+
+    var center = document.querySelector(".center");
+    document.addEventListener("mouseup", function (e) {
+      if (center && !center.contains(e.target)) {
+        applyClosedStyles();
+      }
     });
   }
-});
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();

@@ -1,0 +1,250 @@
+.historical-dictionary-page {
+  min-height: calc(100vh - 200px);
+  padding: 2rem 1rem;
+  background: #fffaf2;
+
+  .container {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .header {
+    margin-bottom: 2rem;
+
+    .back-link {
+      display: inline-block;
+      color: #119da4;
+      text-decoration: none;
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+
+      &:hover {
+        color: #19647e;
+      }
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      color: #1f2041;
+      margin-bottom: 0.25rem;
+    }
+
+    p {
+      color: #4a5c6c;
+      font-size: 0.95rem;
+    }
+  }
+
+  .content {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .sidebar {
+    flex: 0 0 220px;
+    width: 220px;
+
+    .search-box {
+      margin-bottom: 1rem;
+
+      input {
+        width: 100%;
+        padding: 0.5rem 0.75rem;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-size: 0.95rem;
+      }
+    }
+
+    .letter-filter {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+
+      button {
+        width: 36px;
+        height: 36px;
+        padding: 0;
+        border: 1px solid #eee;
+        background: #fff;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 0.85rem;
+        transition: background 0.2s;
+
+        &:hover {
+          background: #f0f7fa;
+        }
+
+        &.active {
+          background: #4b3f72;
+          color: #fff;
+          border-color: #4b3f72;
+        }
+
+        &:first-child {
+          width: auto;
+          padding: 0 0.5rem;
+        }
+      }
+    }
+  }
+
+  .main-area {
+    flex: 1;
+    min-width: 280px;
+  }
+
+  .terms-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+
+  .term-card {
+    padding: 1rem;
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid #eee;
+    cursor: pointer;
+    transition: box-shadow 0.2s, transform 0.2s;
+
+    &:hover {
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .term-ru {
+      font-weight: 600;
+      color: #1f2041;
+      margin-bottom: 0.25rem;
+    }
+
+    .term-fa {
+      font-size: 0.95rem;
+      color: #4b3f72;
+      direction: rtl;
+    }
+
+    .term-dates {
+      font-size: 0.8rem;
+      color: #4a5c6c;
+      margin-top: 0.25rem;
+    }
+  }
+
+  .term-detail {
+    padding: 2rem;
+    background: #fff;
+    border-radius: 16px;
+    border: 1px solid #eee;
+    position: relative;
+
+    .close-detail {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #999;
+
+      &:hover {
+        color: #333;
+      }
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      color: #1f2041;
+      margin-bottom: 0.5rem;
+    }
+
+    .term-fa {
+      font-size: 1.1rem;
+      color: #4b3f72;
+      direction: rtl;
+      margin-bottom: 0.5rem;
+    }
+
+    .term-dates {
+      font-size: 0.9rem;
+      color: #19647e;
+      margin-bottom: 0.5rem;
+    }
+
+    .term-short {
+      font-size: 0.95rem;
+      color: #4a5c6c;
+      margin-bottom: 1rem;
+      font-style: italic;
+    }
+
+    .definition,
+    .history {
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid #eee;
+
+      h3 {
+        font-size: 1rem;
+        color: #4a5c6c;
+        margin-bottom: 0.5rem;
+      }
+
+      p {
+        line-height: 1.7;
+        color: #333;
+      }
+    }
+
+    .sync-table {
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid #eee;
+
+      h3 {
+        font-size: 1rem;
+        color: #4a5c6c;
+        margin-bottom: 0.75rem;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9rem;
+
+        th,
+        td {
+          padding: 0.5rem 0.75rem;
+          text-align: left;
+          border-bottom: 1px solid #eee;
+        }
+
+        th {
+          background: #f0f7fa;
+          color: #1f2041;
+          font-weight: 600;
+        }
+      }
+    }
+  }
+
+  .no-results {
+    color: #4a5c6c;
+    margin-top: 2rem;
+  }
+
+  @media (max-width: 768px) {
+    .content {
+      flex-direction: column;
+    }
+
+    .sidebar {
+      flex: none;
+      width: 100%;
+    }
+  }
+}

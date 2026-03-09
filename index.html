@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Русский язык — курсы, словари, игры и тесты</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --dark: #1F2041;
+            --dark-purple: #4B3F72;
+            --gold: #FFC857;
+            --teal: #119DA4;
+            --dark-teal: #19647E;
+            /* Neomorphism */
+            --neo-shadow-out: 6px 6px 14px rgba(163, 177, 198, 0.5), -6px -6px 14px rgba(255, 255, 255, 0.9);
+            --neo-shadow-in: inset 4px 4px 8px rgba(163, 177, 198, 0.35), inset -4px -4px 8px rgba(255, 255, 255, 0.9);
+            --neo-radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            color: var(--dark);
+            background: #fff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            background: var(--dark-purple);
+            padding: 2rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            margin-bottom: 4rem;
+            box-shadow: 0 2px 20px rgba(31, 32, 65, 0.2);
+
+        }
+
+        nav {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--gold);
+        }
+
+        nav a.active {
+            color: var(--gold);
+            border-bottom: 2px solid var(--gold);
+            padding-bottom: 2px;
+        }
+
+        /* Hero */
+        .hero-wrap {
+            padding: 3rem 2rem 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero {
+            background: var(--gold);
+            border-radius: 24px;
+            padding: 3rem 3rem 3rem 4rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 3rem;
+            position: relative;
+            min-height: 320px;
+            /* box-shadow: 0 20px 60px rgba(255, 200, 87, 0.35); */
+        }
+
+        .hero-content {
+            max-width: 520px;
+        }
+
+        .hero-content p {
+            color: var(--dark);
+            font-size: 1.15rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero .btn {
+            display: inline-block;
+            background: #9fd4d6;
+            color: var(--dark-teal);
+            padding: 0.9rem 2rem;
+            border-radius: var(--neo-radius);
+            border: none;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            box-shadow: 6px 6px 14px rgba(25, 100, 126, 0.25), -6px -6px 14px rgba(255, 255, 255, 0.7);
+            transition: box-shadow 0.25s ease, transform 0.2s ease;
+        }
+
+        .hero .btn:hover {
+            box-shadow: var(--neo-shadow-in), 0 0 0 1px rgba(25, 100, 126, 0.1);
+            transform: translateY(1px);
+        }
+
+        .btn-arrow {
+            display: inline-block;
+            margin-left: 0.4em;
+            transition: transform 0.2s ease;
+        }
+
+        .btn:hover .btn-arrow {
+            transform: translateX(4px);
+        }
+
+        .hero-visual {
+            flex-shrink: 0;
+            width: 280px;
+            /* height: 280px; */
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255,255,255,0.5);
+            font-size: 0.9rem;
+        }
+
+        /* Section common */
+        section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .section-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--dark);
+            text-align: center;
+            margin-bottom: 2.5rem;
+            line-height: 1.3;
+        }
+
+        /* Dictionary */
+        .dictionary-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .dict-card {
+            background: #fafafa;
+            border: 1px solid #eee;
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            transition: box-shadow 0.2s, transform 0.2s;
+        }
+
+        .dict-card:hover {
+            box-shadow: 0 12px 32px rgba(0,0,0,0.08);
+            transform: translateY(-4px);
+        }
+
+        .dict-card .book-icon {
+            width: 64px;
+            height: 80px;
+            margin: 0 auto 1rem;
+            background: var(--dark-teal);
+            border-radius: 8px;
+            position: relative;
+        }
+
+        .dict-card .book-icon::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 8px;
+            width: 16px;
+            height: 24px;
+            background: var(--gold);
+            border-radius: 0 4px 4px 0;
+        }
+
+        .dict-card h3 {
+            font-size: 1.1rem;
+            color: var(--dark);
+            margin-bottom: 0.25rem;
+        }
+
+        .dict-card a {
+            color: var(--teal);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .dict-card a:hover {
+            color: var(--dark-teal);
+        }
+
+        /* Wave divider */
+        .wave-top {
+            margin-top: -1px;
+            height: 60px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath fill='%23f0f7fa' d='M0 60V20Q360 50 720 30t720-10V60Z'/%3E%3C/svg%3E") no-repeat center bottom;
+            background-size: 100% 100%;
+        }
+
+        /* Philologist */
+        .philologist {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            flex-wrap: wrap;
+        }
+
+        .philologist-image {
+            flex: 0 0 380px;
+            height: 280px;
+            background: linear-gradient(135deg, #e8f4f8, #d4e8ed);
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .philologist-image::before {
+            content: '';
+            position: absolute;
+            top: -20%;
+            right: -10%;
+            width: 60%;
+            height: 140%;
+            background: rgba(17, 157, 164, 0.12);
+            border-radius: 50%;
+        }
+
+        .philologist-text {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .philologist-text h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        .philologist-text p {
+            color: #444;
+            margin-bottom: 1rem;
+        }
+
+        .philologist .btn {
+            display: inline-block;
+            background: #ecf0f3;
+            color: var(--dark);
+            padding: 0.9rem 2rem;
+            border-radius: var(--neo-radius);
+            border: none;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: var(--neo-shadow-out);
+            transition: box-shadow 0.25s ease, transform 0.2s ease;
+        }
+
+        .philologist .btn:hover {
+            box-shadow: var(--neo-shadow-in);
+            transform: translateY(1px);
+        }
+
+        /* Games */
+        .games-section {
+            background: linear-gradient(180deg, #f0f7fa 0%, #e8f2f5 100%);
+            padding: 4rem 2rem;
+            position: relative;
+        }
+
+        .games-section .section-title {
+            position: relative;
+        }
+
+        .games-icon {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 1rem;
+            background: linear-gradient(135deg, var(--dark-purple), var(--dark-teal));
+            border-radius: 12px;
+        }
+
+        .games-content {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+        }
+
+        .games-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .games-text h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        .games-text p {
+            color: #444;
+            margin-bottom: 1.5rem;
+        }
+
+        .games-text .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #dce8ec;
+            color: var(--dark);
+            padding: 0.9rem 2rem;
+            border-radius: var(--neo-radius);
+            border: none;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: 6px 6px 14px rgba(180, 200, 210, 0.6), -6px -6px 14px rgba(255, 255, 255, 0.9);
+            transition: box-shadow 0.25s ease, transform 0.2s ease;
+        }
+
+        .games-text .btn:hover {
+            box-shadow: inset 4px 4px 8px rgba(180, 200, 210, 0.4), inset -4px -4px 8px rgba(255, 255, 255, 0.9);
+            transform: translateY(1px);
+        }
+
+        .games-placeholders {
+            display: grid;
+            grid-template-columns: 1fr;
+            grid-template-rows: 140px 80px 80px;
+            gap: 0.75rem;
+            flex: 0 0 320px;
+        }
+
+        .games-placeholders .big {
+            grid-column: 1;
+            border: 2px solid rgba(17, 157, 164, 0.3);
+            border-radius: 12px;
+            background: rgba(255,255,255,0.6);
+        }
+
+        .games-placeholders .small {
+            border: 2px solid rgba(17, 157, 164, 0.3);
+            border-radius: 12px;
+            background: rgba(255,255,255,0.6);
+        }
+
+        /* Tests */
+        .tests-section {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            flex-wrap: wrap;
+        }
+
+        .tests-circle {
+            flex: 0 0 200px;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: conic-gradient(var(--teal) 0% 80%, #e0e0e0 80% 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .tests-circle-inner {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .tests-text {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .tests-text h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        .tests-text p {
+            color: #444;
+            margin-bottom: 1.5rem;
+        }
+
+        .tests-text .btn {
+            display: inline-block;
+            background: #b8e0e2;
+            color: var(--dark-teal);
+            padding: 0.9rem 2rem;
+            border-radius: var(--neo-radius);
+            border: none;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: 6px 6px 14px rgba(25, 100, 126, 0.2), -6px -6px 14px rgba(255, 255, 255, 0.9);
+            transition: box-shadow 0.25s ease, transform 0.2s ease;
+        }
+
+        .tests-text .btn:hover {
+            box-shadow: var(--neo-shadow-in), 0 0 0 1px rgba(25, 100, 126, 0.08);
+            transform: translateY(1px);
+        }
+
+        /* Carousel */
+        .carousel-section {
+            background: #e8e6f0;
+            padding: 4rem 2rem;
+        }
+
+        .carousel-section .section-title {
+            text-align: left;
+            margin-bottom: 1.5rem;
+        }
+
+        .carousel-wrap {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .carousel {
+            display: flex;
+            gap: 1rem;
+            overflow-x: auto;
+            padding: 1rem 0;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none;
+        }
+
+        .carousel::-webkit-scrollbar {
+            display: none;
+        }
+
+        .carousel-card {
+            flex: 0 0 320px;
+            height: 200px;
+            background: #fff;
+            border-radius: 16px;
+            border: 1px solid #ddd;
+            scroll-snap-align: start;
+        }
+
+        .carousel-nav {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .carousel-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            border: none;
+            background: #ddd6e8;
+            color: var(--dark-purple);
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 5px 5px 12px rgba(75, 63, 114, 0.2), -5px -5px 12px rgba(255, 255, 255, 0.9);
+            transition: box-shadow 0.25s ease, transform 0.2s ease;
+        }
+
+        .carousel-btn:hover {
+            box-shadow: inset 3px 3px 6px rgba(75, 63, 114, 0.2), inset -3px -3px 6px rgba(255, 255, 255, 0.9);
+            transform: translateY(1px);
+        }
+
+        .carousel-dots {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .carousel-dots span {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #ccc;
+            cursor: pointer;
+        }
+
+        .carousel-dots span.active {
+            background: var(--dark);
+        }
+
+        @media (max-width: 900px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding: 2rem;
+            }
+
+            .hero-content {
+                max-width: 100%;
+            }
+
+            .dictionary-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .philologist {
+                flex-direction: column;
+            }
+
+            .philologist-image {
+                flex: none;
+                width: 100%;
+                max-width: 380px;
+            }
+
+            .games-content {
+                flex-direction: column;
+            }
+
+            .tests-section {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="dictionaries.html">Словари</a>
+            <a href="home-dictionary.html">Лексический словарь</a>
+            <a href="tests.html">Тестирование</a>
+            <a href="#games">Языковые игры</a>
+            <a href="#courses">Курсы</a>
+            <a href="articles.html">Статьи</a>
+            <a href="ask.html">Форум</a>
+            <a href="#about" class="active">О проекте</a>
+            <a href="login.html">Войти</a>
+        </nav>
+    </header>
+
+    <div class="hero-wrap">
+        <section class="hero">
+            <div class="hero-content">
+                <p>Интерактивные курсы, умные словари, языковые игры и тесты — всё в одном месте, с учётом особенностей персидского мышления.</p>
+                <a href="#courses" class="btn">Начать Сегодня <span class="btn-arrow">→</span></a>
+            </div>
+            <div class="hero-visual">
+                <img src="img/imgHeroMainpg.png" alt="Hero Visual">
+            </div>
+        </section>
+    </div>
+
+    <section id="dictionaries">
+        <h2 class="section-title">Твой персональный словарь — от простого к сложному</h2>
+        <div class="dictionary-cards">
+            <div class="dict-card">
+                <div class="book-icon"></div>
+                <h3>Общие</h3>
+                <a href="#">словари →</a>
+            </div>
+            <div class="dict-card">
+                <div class="book-icon"></div>
+                <h3>Тематические</h3>
+                <a href="#">словари →</a>
+            </div>
+            <div class="dict-card">
+                <div class="book-icon"></div>
+                <h3>Иллюстративные</h3>
+                <a href="#">словари →</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="wave-top"></div>
+
+    <section id="about">
+        <div class="philologist">
+            <div class="philologist-image"></div>
+            <div class="philologist-text">
+                <h2>Создано филологом. Для изучающих русский.</h2>
+                <p>Платформа создана специалистами-филологами с глубоким пониманием трудностей, с которыми сталкиваются персоязычные ученики. Материалы подобраны и структурированы так, чтобы русский язык становился ближе и понятнее.</p>
+                <a href="#" class="btn">Подробнее <span class="btn-arrow">→</span></a>
+            </div>
+        </div>
+    </section>
+
+    <section class="games-section" id="games">
+        <div style="text-align: center;">
+            <div class="games-icon"></div>
+        </div>
+        <h2 class="section-title">Учись, играя — русский станет твоей игрой</h2>
+        <div class="games-content">
+            <div class="games-text">
+                <p>Слова, грамматика и фразы через квизы, головоломки и диалоги. Обучение становится увлекательным и эффективным.</p>
+                <a href="#" class="btn">Играть <span class="btn-arrow">→</span></a>
+            </div>
+            <div class="games-placeholders">
+                <div class="big"></div>
+                <div class="small"></div>
+                <div class="small"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tests">
+        <h2 class="section-title">Тесты, которые ведут к успеху</h2>
+        <div class="tests-section">
+            <div class="tests-circle">
+                <div class="tests-circle-inner">80%</div>
+            </div>
+            <div class="tests-text">
+                <p>Определи свой уровень, проверь знания и готовься к экзаменам. Тесты дают персональные рекомендации для развития.</p>
+                <a href="#" class="btn">Пройти тест <span class="btn-arrow">→</span></a>
+            </div>
+        </div>
+    </section>
+
+    <section class="carousel-section">
+        <div class="carousel-wrap">
+            <h2 class="section-title">Тесты, которые ведут к успеху</h2>
+            <div class="carousel">
+                <div class="carousel-card"></div>
+                <div class="carousel-card"></div>
+                <div class="carousel-card"></div>
+            </div>
+            <div class="carousel-nav">
+                <button class="carousel-btn" type="button" aria-label="Назад">‹</button>
+                <button class="carousel-btn" type="button" aria-label="Вперёд">›</button>
+                <div class="carousel-dots">
+                    <span></span>
+                    <span class="active"></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        (function() {
+            var carousel = document.querySelector('.carousel');
+            var prev = document.querySelector('.carousel-btn[aria-label="Назад"]');
+            var next = document.querySelector('.carousel-btn[aria-label="Вперёд"]');
+            var dots = document.querySelectorAll('.carousel-dots span');
+            if (!carousel || !prev || !next) return;
+            prev.addEventListener('click', function() {
+                carousel.scrollBy({ left: -340, behavior: 'smooth' });
+            });
+            next.addEventListener('click', function() {
+                carousel.scrollBy({ left: 340, behavior: 'smooth' });
+            });
+            dots.forEach(function(dot, i) {
+                dot.addEventListener('click', function() {
+                    dots.forEach(function(d) { d.classList.remove('active'); });
+                    dot.classList.add('active');
+                    carousel.scrollTo({ left: i * 340, behavior: 'smooth' });
+                });
+            });
+        })();
+    </script>
+</body>
+</html>

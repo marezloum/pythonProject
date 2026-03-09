@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Статья — Русский язык</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --dark: #1F2041;
+            --dark-purple: #4B3F72;
+            --gold: #FFC857;
+            --teal: #119DA4;
+            --dark-teal: #19647E;
+            --neo-radius: 12px;
+            --panel-cream: #f5f2eb;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            color: var(--dark);
+            background: #fff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: var(--dark-purple);
+            padding: 1rem 2rem;
+            margin-bottom: 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(75, 63, 114, 0.4);
+        }
+
+        .header-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        nav a:hover { color: var(--gold); }
+
+        nav a.active { color: var(--gold); border-bottom: 2px solid var(--gold); padding-bottom: 2px; }
+
+        .header-search {
+            display: flex;
+            align-items: center;
+            background: rgba(255,255,255,0.15);
+            border-radius: var(--neo-radius);
+            padding: 0.5rem 1rem;
+            min-width: 200px;
+        }
+
+        .header-search input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            color: #fff;
+            font-family: inherit;
+            font-size: 0.9rem;
+        }
+
+        .header-search input::placeholder { color: rgba(255,255,255,0.7); }
+        .header-search input:focus { outline: none; }
+
+        .header-search .icon-search {
+            width: 18px;
+            height: 18px;
+            color: var(--gold);
+            flex-shrink: 0;
+        }
+
+        .page-wrap {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 2rem 2rem;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--dark-purple);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .back-link:hover { color: var(--dark); text-decoration: underline; }
+
+        /* Article card — top block */
+        .article-card {
+            background: var(--panel-cream);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            box-shadow: 6px 6px 20px rgba(0,0,0,0.06), -6px -6px 20px rgba(255,255,255,0.95);
+        }
+
+        .article-card-visual {
+            position: relative;
+            flex-shrink: 0;
+            width: 220px;
+            height: 220px;
+            background: #c4bfb5;
+            border-radius: var(--neo-radius);
+        }
+
+        .article-card-visual .btn-bookmark {
+            position: absolute;
+            top: -8px;
+            left: -8px;
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            border: none;
+            background: #2e7d32;
+            color: #fff;
+            font-size: 1.4rem;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 3px 3px 10px rgba(46, 125, 50, 0.4);
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .article-card-visual .btn-bookmark:hover {
+            background: #1b5e20;
+            transform: scale(1.05);
+        }
+
+        .article-card-body {
+            flex: 1;
+            min-width: 260px;
+        }
+
+        .article-card-body .title {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 0.75rem;
+            line-height: 1.3;
+        }
+
+        .article-card-body .summary {
+            color: #555;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .article-card-body .summary p { margin-bottom: 0.5rem; }
+
+        .article-card-stats {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.25rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .article-card-stats .cc-by {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .article-card-stats .stat {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .article-card-stats .stat svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+        .article-card-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .article-card-actions .btn-icon {
+            width: 44px;
+            height: 44px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s, opacity 0.2s;
+            background: rgba(255,255,255,0.8);
+            box-shadow: 2px 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .article-card-actions .btn-icon:hover {
+            transform: scale(1.06);
+            opacity: 0.95;
+        }
+
+        .article-card-actions .btn-icon.like,
+        .article-card-actions .btn-icon.dislike,
+        .article-card-actions .btn-icon.download { color: #c9a227; }
+        .article-card-actions .btn-icon.quote { color: #666; }
+        .article-card-actions .btn-icon.share { color: #1976d2; }
+
+        .article-card-actions .btn-icon svg { width: 22px; height: 22px; }
+
+        /* Full article content */
+        .article-full {
+            background: #fff;
+            border: 1px solid #e8e6f0;
+            border-radius: 20px;
+            padding: 2.5rem 3rem;
+            box-shadow: 6px 6px 20px rgba(0,0,0,0.04);
+        }
+
+        .article-full .journal-meta {
+            text-align: right;
+            font-size: 0.9rem;
+            color: #555;
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+        }
+
+        .article-full .journal-meta .issn { margin-top: 0.25rem; }
+
+        .article-full h1 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 1rem;
+            line-height: 1.35;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+
+        .article-full .authors {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 0.25rem;
+        }
+
+        .article-full .affiliation {
+            font-size: 0.9rem;
+            color: #555;
+            margin-bottom: 1.25rem;
+        }
+
+        .article-info-block {
+            background: #f8f7f5;
+            border-radius: var(--neo-radius);
+            padding: 1rem 1.25rem;
+            margin-bottom: 1.25rem;
+            font-size: 0.9rem;
+        }
+
+        .article-info-block h3 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .article-info-block .row { margin-bottom: 0.25rem; }
+        .article-info-block .row:last-child { margin-bottom: 0; }
+
+        .article-full .keywords {
+            margin-bottom: 1.25rem;
+        }
+
+        .article-full .keywords-label {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--dark);
+            margin-bottom: 0.35rem;
+        }
+
+        .article-full .keywords-text {
+            font-size: 0.95rem;
+            color: #444;
+        }
+
+        .article-full .abstract {
+            margin-bottom: 2rem;
+        }
+
+        .article-full .abstract-label {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .article-full .abstract-text {
+            font-size: 0.95rem;
+            color: #333;
+            line-height: 1.7;
+        }
+
+        .article-full .abstract-text p { margin-bottom: 0.75rem; }
+        .article-full .abstract-text p:last-child { margin-bottom: 0; }
+
+        .article-full .lang-block {
+            padding-top: 1.5rem;
+            border-top: 1px solid #e8e6f0;
+            margin-top: 1.5rem;
+        }
+
+        .article-full .lang-block h2 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--dark-purple);
+            margin-bottom: 1rem;
+        }
+
+        .article-full .article-footer {
+            margin-top: 2rem;
+            padding-top: 1rem;
+            font-size: 0.85rem;
+            color: #666;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .header-inner { flex-direction: column; align-items: flex-start; }
+            .article-card { flex-direction: column; }
+            .article-card-visual { width: 100%; max-width: 220px; height: 180px; }
+            .article-full { padding: 1.5rem 1.25rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <nav>
+                <a href="dictionaries.html">Словари</a>
+                <a href="home-dictionary.html">Лексический словарь</a>
+                <a href="tests.html">Тестирование</a>
+                <a href="index.html#games">Языковые игры</a>
+                <a href="index.html#courses">Курсы</a>
+                <a href="articles.html" class="active">Статьи</a>
+                <a href="ask.html">Форум</a>
+                <a href="index.html#about">О проекте</a>
+                <a href="login.html">Войти</a>
+            </nav>
+            <div class="header-search">
+                <input type="text" placeholder="Поиск..." aria-label="Поиск">
+                <svg class="icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+                </svg>
+            </div>
+        </div>
+    </header>
+
+    <div class="page-wrap">
+        <a href="articles.html" class="back-link">← К списку статей</a>
+
+        <!-- Карточка статьи: превью, заголовок, статистика, кнопки -->
+        <article class="article-card">
+            <div class="article-card-visual">
+                <button type="button" class="btn-bookmark" title="В избранное" aria-label="В избранное">+</button>
+            </div>
+            <div class="article-card-body">
+                <h1 class="title">Грамматика русского языка: вид глагола и персидские эквиваленты</h1>
+                <div class="summary">
+                    <p>В статье рассматриваются соответствия между категорией вида в русском языке и способами её передачи в персидском. Анализируются типичные ошибки персоязычных учащихся.</p>
+                    <p>Приводятся рекомендации по подаче материала в учебных целях.</p>
+                </div>
+                <div class="article-card-stats">
+                    <span class="cc-by" title="Creative Commons Attribution">CC BY</span>
+                    <span class="stat">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+                        </svg>
+                        667 785
+                    </span>
+                    <span class="stat">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+                        </svg>
+                        4 346
+                    </span>
+                </div>
+                <div class="article-card-actions">
+                    <button type="button" class="btn-icon like" title="Нравится" aria-label="Нравится">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
+                    </button>
+                    <button type="button" class="btn-icon dislike" title="Не нравится" aria-label="Не нравится">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg>
+                    </button>
+                    <button type="button" class="btn-icon quote" title="Цитировать" aria-label="Цитировать">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2v1c0 1.25.75 2 2 2zm14 0c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2v1c0 1.25.75 2 2 2z"/></svg>
+                    </button>
+                    <button type="button" class="btn-icon download" title="Скачать" aria-label="Скачать">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+                        </svg>
+                    </button>
+                    <button type="button" class="btn-icon share" title="Поделиться" aria-label="Поделиться">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </article>
+
+        <!-- Полный текст статьи: метаданные, аннотация, блок на англ. -->
+        <div class="article-full">
+            <div class="journal-meta">
+                Вестник образования и науки. Русский язык как иностранный. 2021. Т. 15, № 1. С. 133–143.<br>
+                <span class="issn">ISSN 2500-4255. UDC 372.881.1. DOI 10.17150/2500-4255.2021.15(1).133-143.</span>
+            </div>
+
+            <h1>Грамматика русского языка: вид глагола и персидские эквиваленты</h1>
+            <p class="authors">И.В. Павленко, В.С. Егорова</p>
+            <p class="affiliation">Национальный исследовательский университет «Высшая школа экономики», г. Москва, Россия</p>
+
+            <div class="article-info-block">
+                <h3>Информация о статье</h3>
+                <div class="row"><strong>Дата поступления:</strong> 31 октября 2019 г.</div>
+                <div class="row"><strong>Дата принятия в печать:</strong> 19 февраля 2021 г.</div>
+                <div class="row"><strong>Дата онлайн-размещения:</strong> 9 марта 2021 г.</div>
+            </div>
+
+            <div class="keywords">
+                <div class="keywords-label">Ключевые слова:</div>
+                <div class="keywords-text">вид глагола; персидский язык; русский как иностранный; грамматика; сопоставительная лингвистика; методика преподавания.</div>
+            </div>
+
+            <div class="abstract">
+                <div class="abstract-label">Аннотация</div>
+                <div class="abstract-text">
+                    <p>В статье рассматриваются соответствия между грамматической категорией вида в русском языке и способами её передачи в персидском. Отмечается, что отсутствие грамматической категории вида в персидском создаёт устойчивые трудности для персоязычных учащихся. Анализируются типичные ошибки в употреблении видовых форм русского глагола и предлагаются рекомендации по подаче материала в учебных целях.</p>
+                    <p>Исследование опирается на корпус учебных текстов и данные опроса преподавателей РКИ. Делается вывод о целесообразности последовательного введения видовых пар с опорой на персидские перифразы и контекст.</p>
+                </div>
+            </div>
+
+            <div class="lang-block">
+                <h2>English</h2>
+                <h1>Russian Verb Aspect and Persian Equivalents: Grammar and Teaching</h1>
+                <p class="authors">Irina V. Pavlenko, Valentina S. Egorova</p>
+                <p class="affiliation">National Research University Higher School of Economics, Moscow, Russia</p>
+
+                <div class="article-info-block">
+                    <h3>Article info</h3>
+                    <div class="row"><strong>Received:</strong> 2019 October 31</div>
+                    <div class="row"><strong>Accepted:</strong> 2021 February 19</div>
+                    <div class="row"><strong>Available online:</strong> 2021 March 9</div>
+                </div>
+
+                <div class="keywords">
+                    <div class="keywords-label">Keywords:</div>
+                    <div class="keywords-text">verb aspect; Persian; Russian as a foreign language; grammar; contrastive linguistics; teaching methodology.</div>
+                </div>
+
+                <div class="abstract">
+                    <div class="abstract-label">Abstract</div>
+                    <div class="abstract-text">
+                        <p>The article examines correspondences between the grammatical category of aspect in Russian and the ways it is expressed in Persian. The absence of a grammatical aspect category in Persian is shown to cause persistent difficulties for Persian-speaking learners. Typical errors in the use of Russian aspectual forms are analysed and teaching recommendations are offered.</p>
+                        <p>The study draws on a corpus of teaching texts and a survey of teachers of Russian as a foreign language. It is concluded that introducing aspectual pairs with support from Persian paraphrases and context is advisable.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="article-footer">
+                Вестник образования и науки. Русский язык как иностранный. 2021. Т. 15, № 1. С. 133–143.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            var bookmark = document.querySelector('.btn-bookmark');
+            if (bookmark) {
+                bookmark.addEventListener('click', function () {
+                    this.textContent = this.textContent === '+' ? '✓' : '+';
+                    this.title = this.textContent === '✓' ? 'В избранном' : 'В избранное';
+                });
+            }
+            document.querySelectorAll('.article-card-actions .btn-icon').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var t = this.getAttribute('title') || this.getAttribute('aria-label');
+                    if (t) console.log(t);
+                });
+            });
+        })();
+    </script>
+</body>
+</html>

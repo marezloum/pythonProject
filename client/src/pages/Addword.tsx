@@ -4,6 +4,8 @@ import AddNormalWord from "../components/AddNormalWord";
 import AddInteractiveWord from "../components/AddInteractiveWord";
 import AddCategory from "../components/AddCategory";
 import AddInteractiveDictionary from "../components/AddInteractiveDictionary";
+import AddAerospaceTerm from "../components/AddAerospaceTerm";
+import AddHistoricalTerm from "../components/AddHistoricalTerm";
 function AddWord() {
   const [selectedForm, setSelectedForm] = React.useState("normal");
   const handleSelectForm = (form: string) => {
@@ -43,6 +45,18 @@ function AddWord() {
         >
           интерактивный словарь
         </button>
+        <button
+          onClick={() => handleSelectForm("aerospace")}
+          className={`form-button ${selectedForm === "aerospace" ? "active" : ""}`}
+        >
+          аэрокосм. термин
+        </button>
+        <button
+          onClick={() => handleSelectForm("historical")}
+          className={`form-button ${selectedForm === "historical" ? "active" : ""}`}
+        >
+          ист. термин
+        </button>
       </div>
       {selectedForm === "normal" && <AddNormalWord />}
 
@@ -51,6 +65,8 @@ function AddWord() {
       {selectedForm === "category" && <AddCategory />}
 
       {selectedForm === "interactiveDictionary" && <AddInteractiveDictionary />}
+      {selectedForm === "aerospace" && <AddAerospaceTerm />}
+      {selectedForm === "historical" && <AddHistoricalTerm />}
     </div>
   );
 }

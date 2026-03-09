@@ -1,0 +1,298 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-image: url("/img/scene1-intro.png");
+  background-size: cover;
+  background-repeat: no-repeat;
+  height: 100vh;
+  width: 100vw;
+}
+
+.book-wrapper {
+  overflow: hidden;
+  width: 100vw;
+  height: 100vh;
+  position: absolute;
+  top: 0;
+  right: 0;
+  opacity: 1;
+  background-color: rgb(15, 71, 38);
+  z-index: 1000;
+}
+.book-wrapper.fade-out {
+  animation: fadeOut 4s forwards 4s;
+}
+.book-wrapper .book {
+  position: relative;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  margin: auto;
+  width: 100vw;
+  height: 100vh;
+  perspective: 70rem;
+  transform: rotateY(180deg);
+  max-width: 30%;
+  max-height: 40vw;
+}
+.book-wrapper .book.zoom-in {
+  animation: bookZoomIn 5s forwards 4s;
+}
+.book-wrapper .book #flipped {
+  transform: rotateY(180deg);
+}
+.book-wrapper .book .cover,
+.book-wrapper .book .page {
+  position: absolute;
+  padding: 1rem;
+  transform-origin: 100% 0;
+  border-radius: 5px 0 0 5px;
+  box-shadow: inset 3px 0px 20px rgba(0, 0, 0, 0.2), 0px 0px 15px rgba(0, 0, 0, 0.1);
+  box-sizing: border-box;
+}
+.book-wrapper .book .cover {
+  background-image: url(/img/cover.png);
+  background-size: cover;
+  background-repeat: no-repeat;
+  transform: rotateY(0deg);
+  width: 30vw;
+  height: 90%;
+  top: 5%;
+  position: absolute;
+}
+.book-wrapper .book .cover #open {
+  position: absolute;
+  bottom: 120px;
+  right: 135px;
+  width: 120px;
+  height: 40px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  outline: none;
+  overflow: hidden;
+  background-color: rgba(150, 80, 30, 0.85);
+  text-align: center;
+  line-height: 1.2;
+  transform: rotateY(180deg);
+  z-index: 10;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.4);
+}
+.book-wrapper .book .cover #open:hover {
+  background-color: rgba(170, 95, 35, 0.95);
+  transform: rotateY(180deg) translateY(-2px);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+}
+.book-wrapper .book .cover:hover:after {
+  box-shadow: -1px 1px 1px 0 rgba(0, 0, 0, 0.4);
+}
+.book-wrapper .book .cover:before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 30px;
+  bottom: 0;
+  border-radius: 3px 0 0 3px;
+  background-color: #333;
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.15) 20%, rgba(255, 255, 255, 0.15) 50%, rgba(0, 0, 0, 0) 50%);
+  content: "";
+  transform: rotate(180deg);
+}
+.book-wrapper .book .cover.turn {
+  animation: bookCover 4s forwards;
+}
+.book-wrapper .book .page {
+  top: 5.75%;
+  left: 0;
+  background-color: #e9e6c4;
+  transform: rotateY(0deg);
+  width: 29.8vw;
+  height: 88.5%;
+  text-align: right;
+  font-size: 8px;
+  color: #777;
+  font-family: monospace;
+}
+.book-wrapper .book .page.flip-page {
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+.book-wrapper .book .page.flip-page.page1 {
+  background-image: url(../img/flip-cover/page-1.jpg);
+}
+.book-wrapper .book .page.flip-page.page2 {
+  background-image: url(../img/flip-cover/page-2.jpg);
+}
+.book-wrapper .book .page.flip-page.page3 {
+  background-image: url(../img/flip-cover/page-3.jpg);
+}
+.book-wrapper .book .page::before, .book-wrapper .book .page::after {
+  display: block;
+  border-top: 1px dashed rgba(0, 0, 0, 0.3);
+  content: "";
+  padding-bottom: 1rem;
+}
+.book-wrapper .book .page.page-main {
+  background-image: url(/img/storyCover.png);
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+.book-wrapper .book .page.turn {
+  animation: bookOpen 4s forwards;
+  background-color: rgb(216, 212, 157);
+}
+.book-wrapper .book .page.turn:nth-of-type(1) {
+  animation-delay: 0.05s;
+}
+.book-wrapper .book .page.turn:nth-of-type(2) {
+  animation-delay: 0.33s;
+}
+.book-wrapper .book .page.turn:nth-of-type(3) {
+  animation-delay: 0.66s;
+}
+.book-wrapper .book .page.turn:nth-of-type(4) {
+  animation: bookOpen180deg 4s forwards;
+  animation-delay: 0.99s;
+}
+
+.content-wrapper {
+  margin: 0;
+  height: 100vh;
+  background-image: url(/img/GameSecondPage4.png);
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Amatic SC", cursive;
+}
+.content-wrapper .buttons {
+  width: 85%;
+  max-width: 750px;
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding: 32px;
+  background: rgba(230, 215, 180, 0.3);
+  border: 1px solid rgba(139, 94, 60, 0.4);
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.15), inset 0 -1px 0 rgba(100, 70, 40, 0.2);
+  backdrop-filter: blur(1px);
+}
+.content-wrapper .buttons a {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: none;
+  border-radius: 16px;
+  color: #5a4a3a;
+  font-size: 28px;
+  font-weight: bold;
+  text-shadow: 0 1px 1px rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  overflow: hidden;
+  background: linear-gradient(135deg, #f0e0c0, #d8c8a0);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.4), inset 0 -1px 0 rgba(100, 80, 50, 0.2);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.content-wrapper .buttons a:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+.content-wrapper .buttons a .ru,
+.content-wrapper .buttons a .fa {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: opacity 0.3s ease;
+  z-index: 2;
+  padding: 12px;
+  text-align: center;
+  color: #5a4a3a;
+}
+.content-wrapper .buttons a .ru {
+  opacity: 1;
+}
+.content-wrapper .buttons a .fa {
+  opacity: 0;
+  direction: rtl;
+}
+.content-wrapper .buttons a:hover .ru {
+  opacity: 0;
+}
+.content-wrapper .buttons a:hover .fa {
+  opacity: 1;
+}
+.content-wrapper .buttons .listen {
+  background: linear-gradient(135deg, #c8e6c9, #a5d6a7);
+}
+.content-wrapper .buttons .learn {
+  background: linear-gradient(135deg, #ffecb3, #ffd54f);
+}
+.content-wrapper .buttons .play {
+  background: linear-gradient(135deg, #ffcdd2, #ef9a9a);
+}
+
+@keyframes bookOpen {
+  30% {
+    z-index: 999;
+  }
+  100% {
+    transform: rotateY(180deg);
+    z-index: 999;
+  }
+}
+@keyframes bookCover {
+  30% {
+    z-index: 999;
+  }
+  100% {
+    transform: rotateY(180deg);
+    z-index: 1;
+  }
+}
+@keyframes bookOpen180deg {
+  30% {
+    z-index: 999;
+  }
+  100% {
+    transform: rotateY(180deg);
+    z-index: 999;
+  }
+}
+@keyframes bookZoomIn {
+  0% {
+    transform: rotateY(180deg) scale(1);
+  }
+  100% {
+    transform: rotateY(180deg) scale(5);
+  }
+}
+@keyframes fadeOut {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
