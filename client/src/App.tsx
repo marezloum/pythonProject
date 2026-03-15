@@ -23,6 +23,7 @@ import NotFoundPage from "./pages/NotFoundPage";
 import ThematicDictionaries from "./pages/ThematicDictionaries";
 import AerospaceDictionary from "./pages/AerospaceDictionary";
 import HistoricalDictionary from "./pages/HistoricalDictionary";
+import HistoricalTermDetail from "./pages/HistoricalTermDetail";
 import Games from "./pages/Games";
 import Tests from "./pages/Tests";
 import GrammarTest from "./pages/GrammarTest";
@@ -62,6 +63,7 @@ function App() {
           <Route path="/thematic-dictionaries" element={<ThematicDictionaries />} />
           <Route path="/aerospace-dictionary" element={<AerospaceDictionary />} />
           <Route path="/historical-dictionary" element={<HistoricalDictionary />} />
+          <Route path="/historical-dictionary/term/:id" element={<HistoricalTermDetail />} />
           <Route path="/games" element={<Games />} />
           <Route path="/tests" element={<Tests />} />
           <Route path="/tests/grammar" element={<GrammarTest />} />

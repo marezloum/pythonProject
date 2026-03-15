@@ -5,6 +5,7 @@ const cors = require("cors");
 const bcrypt = require("bcrypt"); //hash password
 const multer = require("multer");
 const path = require("path");
+const fs = require("fs");
 
 const app = express(); //فانکشن اکسپرس رو که اجرا میکنیم ، یه آبجکت تحویل میده که نقش وب سرور رو داره
 const port = 3008;
@@ -822,13 +823,61 @@ app.get("/aerospace/term/:id", (req, res) => {
 });
 
 // --- Исторический словарь ---
-app.post("/historical/term", (req, res) => {
-  const { headword_ru, equivalent_fa, date_gregorian, date_solar, interpretation, short, definition, history, stress, qr_code } = req.body;
+const historicalUpload = multer({
+  storage: multer.diskStorage({
+    destination: (req, file, cb) => {
+      let dir;
+      if (file.mimetype.startsWith("image/")) {
+        dir = path.join(__dirname, "../client/public/img/");
+      } else if (file.mimetype.startsWith("video/")) {
+        dir = path.join(__dirname, "../client/public/videos/");
+      } else {
+        dir = path.join(__dirname, "../client/public/documents/");
+        if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+      }
+      cb(null, dir);
+    },
+    filename: (req, file, cb) => {
+      const ext = path.extname(file.originalname) || "";
+      cb(null, Date.now() + ext);
+    },
+  }),
+}).fields([
+  { name: "image", maxCount: 1 },
+  { name: "video", maxCount: 1 },
+  { name: "media", maxCount: 20 },
+]);
+
+app.post("/historical/term", historicalUpload, (req, res) => {
+  const {
+    headword_ru,
+    equivalent_fa,
+    date_gregorian,
+    date_solar,
+    interpretation,
+    short,
+    definition,
+    history,
+    stress,
+    qr_code,
+    graph_nodes,
+    graph_links,
+  } = req.body;
   if (!headword_ru || !equivalent_fa) {
     return res.status(400).json({ error: "headword_ru и equivalent_fa обязательны" });
   }
+
+  const imageFile = req.files?.image?.[0];
+  const videoFile = req.files?.video?.[0];
+  const mediaFiles = req.files?.media || [];
+
+  const imagePath = imageFile
+    ? (imageFile.mimetype.startsWith("image/") ? "/img/" : "/videos/") + imageFile.filename
+    : null;
+  const mainVideoPath = videoFile ? "/videos/" + videoFile.filename : null;
+
   db.query(
-    "INSERT INTO historical_terms (sort_index, headword_ru, stress, date_gregorian, date_solar, equivalent_fa, qr_code, interpretation, short, definition, history) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+    "INSERT INTO historical_terms (sort_index, headword_ru, stress, date_gregorian, date_solar, equivalent_fa, qr_code, interpretation, short, definition, history, image) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
     [
       req.body.sort_index || 0,
       headword_ru,
@@ -841,20 +890,96 @@ app.post("/historical/term", (req, res) => {
       short || null,
       definition || null,
       history || null,
+      imagePath,
     ],
     (err, result) => {
       if (err) {
         console.error("Historical add term error:", err);
         return res.status(500).json({ error: "Database error" });
       }
-      res.status(201).json({ message: "Термин добавлен", id: result.insertId });
+      const termId = result.insertId;
+
+      const insertMedia = (idx, cb) => {
+        if (idx >= mediaFiles.length) return cb();
+        const f = mediaFiles[idx];
+        const mediaType = f.mimetype.startsWith("image/") ? "image" : f.mimetype.startsWith("video/") ? "video" : "document";
+        const mediaPath = mediaType === "image" ? "/img/" + f.filename : mediaType === "video" ? "/videos/" + f.filename : "/documents/" + f.filename;
+        db.query(
+          "INSERT INTO historical_media (term_id, type, label, path, sort_order) VALUES (?, ?, ?, ?, ?)",
+          [termId, mediaType, f.originalname || "", mediaPath, idx],
+          (err2) => {
+            if (err2) console.error("Historical media insert error:", err2);
+            insertMedia(idx + 1, cb);
+          }
+        );
+      };
+
+      insertMedia(0, () => {
+        let nodes = [];
+        let links = [];
+        try {
+          if (graph_nodes) nodes = JSON.parse(graph_nodes);
+          if (graph_links) links = JSON.parse(graph_links);
+        } catch (e) {
+          console.error("Graph JSON parse error:", e);
+        }
+
+        const insertNode = (idx, cb) => {
+          if (idx >= nodes.length) return cb();
+          const n = nodes[idx];
+          db.query(
+            "INSERT INTO historical_graph_nodes (term_id, node_id, label, x, y, node_type, date, description, sort_order) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            [
+              termId,
+              n.node_id || n.id || `n${idx}`,
+              n.label || "",
+              n.x || 0,
+              n.y || 0,
+              n.node_type || "person",
+              n.date || null,
+              n.description || null,
+              idx,
+            ],
+            (err2) => {
+              if (err2) console.error("Graph node insert error:", err2);
+              insertNode(idx + 1, cb);
+            }
+          );
+        };
+
+        const insertLink = (idx, cb) => {
+          if (idx >= links.length) return cb();
+          const l = links[idx];
+          db.query(
+            "INSERT INTO historical_graph_links (term_id, from_node, to_node) VALUES (?, ?, ?)",
+            [termId, l.from || l.from_node || "", l.to || l.to_node || ""],
+            (err2) => {
+              if (err2) console.error("Graph link insert error:", err2);
+              insertLink(idx + 1, cb);
+            }
+          );
+        };
+
+        insertNode(0, () => {
+          insertLink(0, () => {
+            if (mainVideoPath) {
+              db.query(
+                "INSERT INTO historical_media (term_id, type, label, path, sort_order) VALUES (?, ?, ?, ?, ?)",
+                [termId, "video", "Основное видео", mainVideoPath, 999],
+                () => {}
+              );
+            }
+            res.status(201).json({ message: "Термин добавлен", id: termId });
+          });
+        });
+      });
     }
   );
 });
 
 app.get("/historical/terms", (req, res) => {
   const { search, letter } = req.query;
-  let query = "SELECT id, headword_ru, equivalent_fa, date_gregorian AS dates, short, image FROM historical_terms WHERE 1=1";
+  let query = "SELECT id, headword_ru, equivalent_fa, COALESCE(date_gregorian, date_solar) AS dates, short, image, LEFT(interpretation, 250) AS interpretation_preview FROM historical_terms WHERE 1=1";
   const params = [];
 
   if (search) {
@@ -917,7 +1042,7 @@ app.get("/historical/term/:id", (req, res) => {
               term.links = (linkResults || []).map((l) => ({ from: l.from_node, to: l.to_node }));
 
               db.query("SELECT type, label, path FROM historical_media WHERE term_id = ? ORDER BY sort_order", [id], (err, mediaResults) => {
-                term.media = (mediaResults || []).map((m) => `${m.type === "image" ? "🖼️" : m.type === "video" ? "🎬" : "📜"} ${m.label || ""}`.trim());
+                term.media = (mediaResults || []).map((m) => ({ type: m.type, label: m.label || "", path: m.path }));
                 res.json(term);
               });
             });

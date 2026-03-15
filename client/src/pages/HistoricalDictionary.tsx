@@ -1,6 +1,7 @@
 import axios from "axios";
 import { useCallback, useEffect, useState } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { Link } from "react-router-dom";
+import SpeakButton from "../components/SpeakButton";
 import "./HistoricalDictionary.scss";
 
 type HistoricalTerm = {
@@ -10,31 +11,34 @@ type HistoricalTerm = {
   dates: string;
   short: string | null;
   image: string | null;
+  interpretation_preview?: string | null;
 };
 
-type HistoricalTermDetail = HistoricalTerm & {
-  ru: string;
-  fa: string;
-  definition: string | null;
-  history: string | null;
-  lifeReign?: Record<string, unknown>;
-  syncTable?: Array<{ iran: string; russia: string; years: string }>;
-  connections?: Array<{ label: string; date: string; description: string }>;
-  links?: Array<{ from: string; to: string }>;
-  media?: string[];
+type TimelinePeriod = {
+  id?: number;
+  period: string;
+  iran: string;
+  russia: string;
+  active?: number;
 };
 
 function HistoricalDictionary() {
-  const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
-  const termId = searchParams.get("id");
   const [terms, setTerms] = useState<HistoricalTerm[]>([]);
-  const [selectedTerm, setSelectedTerm] = useState<HistoricalTermDetail | null>(null);
+  const [timelinePeriods, setTimelinePeriods] = useState<TimelinePeriod[]>([]);
   const [search, setSearch] = useState("");
   const [letter, setLetter] = useState("all");
   const [loading, setLoading] = useState(true);
 
   const letters = "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЭЮЯ".split("");
+
+  const fetchTimeline = useCallback(async () => {
+    try {
+      const res = await axios.get("http://localhost:3008/historical/timeline-periods");
+      setTimelinePeriods(res.data || []);
+    } catch {
+      setTimelinePeriods([]);
+    }
+  }, []);
 
   const fetchTerms = useCallback(async () => {
     setLoading(true);
@@ -52,26 +56,13 @@ function HistoricalDictionary() {
     }
   }, [search, letter]);
 
-  const fetchTermDetail = useCallback(async (id: number) => {
-    try {
-      const res = await axios.get(`http://localhost:3008/historical/term/${id}`);
-      setSelectedTerm(res.data);
-    } catch (err) {
-      console.error(err);
-    }
-  }, []);
-
   useEffect(() => {
     fetchTerms();
   }, [fetchTerms]);
 
   useEffect(() => {
-    if (termId) {
-      fetchTermDetail(Number(termId));
-    } else {
-      setSelectedTerm(null);
-    }
-  }, [termId, fetchTermDetail]);
+    fetchTimeline();
+  }, [fetchTimeline]);
 
   return (
     <main className="historical-dictionary-page">
@@ -81,6 +72,19 @@ function HistoricalDictionary() {
           <h1>Исторический словарь</h1>
           <p>Русско-персидский словарь исторических терминов</p>
         </div>
+
+        <section className="chronology-section">
+          <h2>⏳ Хронологическое соответствие династий Ирана и России</h2>
+          <div className="chronology-grid">
+            {timelinePeriods.map((p, i) => (
+              <div key={i} className="chronology-block">
+                <h3>{p.period}</h3>
+                <p><strong>Иран:</strong> {p.iran}</p>
+                <p><strong>Россия:</strong> {p.russia}</p>
+              </div>
+            ))}
+          </div>
+        </section>
 
         <div className="content">
           <aside className="sidebar">
@@ -112,74 +116,39 @@ function HistoricalDictionary() {
           </aside>
 
           <div className="main-area">
-            {selectedTerm ? (
-              <div className="term-detail">
-                <button className="close-detail" onClick={() => { setSelectedTerm(null); navigate("/historical-dictionary"); }}>×</button>
-                <h2>{selectedTerm.ru}</h2>
-                <p className="term-fa" dir="rtl">{selectedTerm.fa}</p>
-                {selectedTerm.dates && (
-                  <p className="term-dates">{selectedTerm.dates}</p>
-                )}
-                {selectedTerm.short && (
-                  <p className="term-short">{selectedTerm.short}</p>
-                )}
-                {selectedTerm.definition && (
-                  <div className="definition">
-                    <h3>Определение</h3>
-                    <p>{selectedTerm.definition}</p>
-                  </div>
-                )}
-                {selectedTerm.history && (
-                  <div className="history">
-                    <h3>История</h3>
-                    <p>{selectedTerm.history}</p>
-                  </div>
-                )}
-                {selectedTerm.syncTable && selectedTerm.syncTable.length > 0 && (
-                  <div className="sync-table">
-                    <h3>Синхронизация</h3>
-                    <table>
-                      <thead>
-                        <tr>
-                          <th>Иран</th>
-                          <th>Россия</th>
-                          <th>Годы</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {selectedTerm.syncTable.map((row, i) => (
-                          <tr key={i}>
-                            <td>{row.iran}</td>
-                            <td>{row.russia}</td>
-                            <td>{row.years}</td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                )}
-              </div>
-            ) : (
-              <div className="terms-list">
+            <div className="terms-list">
                 {loading ? (
                   <p>Загрузка...</p>
                 ) : terms.length > 0 ? (
                   terms.map((t) => (
-                    <div
+                    <Link
                       key={t.id}
+                      to={`/historical-dictionary/term/${t.id}`}
                       className="term-card"
-                      onClick={() => fetchTermDetail(t.id)}
                     >
-                      <div className="term-ru">{t.headword_ru}</div>
-                      <div className="term-fa" dir="rtl">{t.equivalent_fa}</div>
+                      {t.image && <img src={t.image.startsWith("/") ? t.image : "/" + t.image} alt="" className="term-card-img" />}
+                      <div className="term-ru">
+                        {t.headword_ru}
+                        <SpeakButton text={t.headword_ru} lang="ru" />
+                      </div>
+                      <div className="term-fa" dir="rtl">
+                        {t.equivalent_fa}
+                        <SpeakButton text={t.equivalent_fa} lang="fa" />
+                      </div>
                       {t.dates && <div className="term-dates">{t.dates}</div>}
-                    </div>
+                      {t.short && <div className="term-short">{t.short}</div>}
+                      {t.interpretation_preview && (
+                        <div className="term-preview" dir="rtl">
+                          {t.interpretation_preview}
+                          {t.interpretation_preview.length >= 250 && "…"}
+                        </div>
+                      )}
+                    </Link>
                   ))
                 ) : (
                   <p className="no-results">Термины не найдены. Добавьте данные в базу.</p>
                 )}
-              </div>
-            )}
+            </div>
           </div>
         </div>
       </div>
