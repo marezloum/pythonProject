@@ -2,7 +2,10 @@ import axios from "axios";
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import SpeakButton from "../components/SpeakButton";
+import { getApiBase } from "../config/apiBase";
 import "./HistoricalTermDetail.scss";
+
+const API_BASE = getApiBase();
 
 type MediaItem = { type: string; label: string; path: string };
 type GraphNode = { node_id: string; label: string; node_type: string; date: string; description: string };
@@ -50,7 +53,7 @@ function HistoricalTermDetail() {
     if (!id) return;
     setLoading(true);
     axios
-      .get(`http://localhost:3008/historical/term/${id}`)
+      .get(`${API_BASE}/historical/term/${id}`)
       .then((res) => setTerm(res.data))
       .catch(() => setError("Термин не найден"))
       .finally(() => setLoading(false));

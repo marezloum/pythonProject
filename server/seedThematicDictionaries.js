@@ -131,7 +131,7 @@ function createTablesIfNeeded(callback) {
 function seedAerospace(callback) {
   db.query("SELECT COUNT(*) as c FROM aerospace_categories", (err, res) => {
     if (err) {
-      console.log("[Seed] Таблицы тематических словарей не найдены. Запустите: mysql -u root -P 3307 visualdic < server/database/init-thematic-dictionaries.sql");
+      console.log("[Seed] Таблицы тематических словарей не найдены. Запустите: mysql -u root -P 3307 Lexoverse < server/database/init-thematic-dictionaries.sql");
       return callback();
     }
     if (res[0].c > 0) {

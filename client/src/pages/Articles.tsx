@@ -1,7 +1,10 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import axios from "axios";
+import { getApiBase } from "../config/apiBase";
 import "./Articles.scss";
+
+const API_BASE = getApiBase();
 
 type Article = {
   id: number;
@@ -34,9 +37,12 @@ function Articles() {
     typeId: "",
   });
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [toast, setToast] = useState<string | null>(null);
 
   const fetchArticles = () => {
     setLoading(true);
+    setError(null);
     const params: Record<string, string> = {};
     if (search.trim()) params.search = search.trim();
     if (filters.category) params.category = filters.category;
@@ -47,62 +53,143 @@ function Articles() {
     if (filters.typeId) params.typeId = filters.typeId;
 
     axios
-      .get("http://localhost:3008/articles", { params })
-      .then((res) => setArticles(res.data))
-      .catch(console.error)
+      .get(`${API_BASE}/articles`, { params })
+      .then((res) => {
+        setArticles(Array.isArray(res.data) ? res.data : []);
+      })
+      .catch((err) => {
+        console.error(err);
+        const msg =
+          err?.response?.data?.error ||
+          err?.message ||
+          "Не удалось загрузить статьи. Проверьте, что сервер запущен (порт 3008).";
+        setError(typeof msg === "string" ? msg : "Ошибка загрузки");
+        setArticles([]);
+      })
       .finally(() => setLoading(false));
   };
 
   useEffect(() => {
+    document.title = "Статьи — Lexoverse";
+  }, []);
+
+  useEffect(() => {
     fetchArticles();
+    // Поисковая строка применяется по кнопке «Найти» или Enter; при смене фильтров подставляется текущий текст поля
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [filters]);
 
   useEffect(() => {
-    axios.get("http://localhost:3008/articles/filters/categories").then((r) => setCategories(r.data)).catch(console.error);
-    axios.get("http://localhost:3008/articles/filters/tags").then((r) => setTags(r.data)).catch(console.error);
-    axios.get("http://localhost:3008/articles/filters/types").then((r) => setTypes(r.data)).catch(console.error);
+    axios
+      .get(`${API_BASE}/articles/filters/categories`)
+      .then((r) => setCategories(Array.isArray(r.data) ? r.data : []))
+      .catch(() => setCategories([]));
+    axios
+      .get(`${API_BASE}/articles/filters/tags`)
+      .then((r) => setTags(Array.isArray(r.data) ? r.data : []))
+      .catch(() => setTags([]));
+    axios
+      .get(`${API_BASE}/articles/filters/types`)
+      .then((r) => setTypes(Array.isArray(r.data) ? r.data : []))
+      .catch(() => setTypes([]));
   }, []);
+
+  useEffect(() => {
+    if (!toast) return;
+    const t = window.setTimeout(() => setToast(null), 3200);
+    return () => window.clearTimeout(t);
+  }, [toast]);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     fetchArticles();
   };
 
-  const handleDownload = (e: React.MouseEvent, id: number, title: string) => {
+  const handleDownload = (e: React.MouseEvent, id: number) => {
     e.preventDefault();
-    axios.post(`http://localhost:3008/articles/${id}/download`).catch(console.error);
-    alert(`Скачивание: ${title}`);
+    axios
+      .post(`${API_BASE}/articles/${id}/download`)
+      .then(() => {
+        setToast("Скачивание учтено.");
+        setArticles((prev) =>
+          prev.map((a) =>
+            a.id === id ? { ...a, downloads_count: a.downloads_count + 1 } : a
+          )
+        );
+      })
+      .catch(() => {
+        setToast("Не удалось зафиксировать скачивание. Попробуйте позже.");
+      });
+
+    // Реальная загрузка файла статьи (HTML по умолчанию)
+    window.open(`${API_BASE}/articles/${id}/file`, "_blank", "noopener,noreferrer");
   };
 
   return (
-    <main className="articles-page">
-      <div className="articles-container">
-        <h1 className="page-title">Статьи</h1>
-        <p className="page-subtitle">
-          Научные и методические статьи по русскому языку для персоязычных учащихся
-        </p>
+    <main className="articles-m3" role="main">
+      <div className="articles-m3__container">
+        <nav className="articles-m3__breadcrumb" aria-label="Навигация">
+          <Link to="/new-index" className="articles-m3__breadcrumb-link">
+            Lexoverse
+          </Link>
+          <span className="articles-m3__breadcrumb-sep" aria-hidden>
+            /
+          </span>
+          <span className="articles-m3__breadcrumb-current">Статьи</span>
+        </nav>
 
-        <section className="search-panel">
-          <form className="search-filters" onSubmit={handleSearch}>
-            <div className="search-row-main">
-              <input
-                type="text"
-                placeholder="Поиск по статьям..."
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                aria-label="Поиск"
-              />
-              <svg className="icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <circle cx="11" cy="11" r="8" />
-                <path d="m21 21-4.35-4.35" />
-              </svg>
+        <section className="articles-m3__hero" aria-labelledby="articles-hero-title">
+          <span className="articles-m3__hero-icon" aria-hidden>
+            📋
+          </span>
+          <h1 id="articles-hero-title" className="articles-m3__hero-title">
+            Статьи
+          </h1>
+          <p className="articles-m3__hero-subtitle">
+            Научные и методические статьи по русскому языку для персоязычных учащихся
+          </p>
+        </section>
+
+        <section className="articles-m3__search-panel" aria-label="Поиск и фильтры">
+          <form className="articles-m3__form" onSubmit={handleSearch}>
+            <div className="articles-m3__search-row">
+              <label htmlFor="articles-search" className="articles-m3__sr-only">
+                Поиск по статьям
+              </label>
+              <div className="articles-m3__search-input-wrap">
+                <input
+                  id="articles-search"
+                  type="search"
+                  className="articles-m3__search-input"
+                  placeholder="Поиск по названию, аннотации, авторам…"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  autoComplete="off"
+                />
+                <svg
+                  className="articles-m3__search-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  aria-hidden
+                >
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.35-4.35" />
+                </svg>
+              </div>
+              <button type="submit" className="articles-m3__btn articles-m3__btn-primary">
+                Найти
+              </button>
             </div>
-            <div className="filter-rows">
-              <div className="filter-row">
+
+            <div className="articles-m3__filter-rows">
+              <div className="articles-m3__filter-row">
                 <select
-                  className="wide"
+                  className="articles-m3__select"
                   value={filters.category}
                   onChange={(e) => setFilters((f) => ({ ...f, category: e.target.value }))}
+                  aria-label="Категория"
                 >
                   <option value="">Категория</option>
                   {categories.map((c) => (
@@ -112,9 +199,10 @@ function Articles() {
                   ))}
                 </select>
                 <select
-                  className="wide"
+                  className="articles-m3__select"
                   value={filters.tag}
                   onChange={(e) => setFilters((f) => ({ ...f, tag: e.target.value }))}
+                  aria-label="Тег"
                 >
                   <option value="">Тег</option>
                   {tags.map((t) => (
@@ -125,24 +213,27 @@ function Articles() {
                 </select>
                 <input
                   type="number"
-                  className="narrow"
+                  className="articles-m3__input articles-m3__input-narrow"
                   placeholder="Год"
                   value={filters.year}
                   onChange={(e) => setFilters((f) => ({ ...f, year: e.target.value }))}
+                  aria-label="Год"
                 />
               </div>
-              <div className="filter-row">
+              <div className="articles-m3__filter-row">
                 <input
                   type="text"
-                  className="wide"
+                  className="articles-m3__input articles-m3__input-grow"
                   placeholder="Автор"
                   value={filters.author}
                   onChange={(e) => setFilters((f) => ({ ...f, author: e.target.value }))}
+                  aria-label="Автор"
                 />
                 <select
-                  className="wide"
+                  className="articles-m3__select"
                   value={filters.typeId}
                   onChange={(e) => setFilters((f) => ({ ...f, typeId: e.target.value }))}
+                  aria-label="Тип публикации"
                 >
                   <option value="">Тип</option>
                   {types.map((t) => (
@@ -153,66 +244,72 @@ function Articles() {
                 </select>
                 <input
                   type="number"
-                  className="narrow"
-                  placeholder="Месяц"
-                  min="1"
-                  max="12"
+                  className="articles-m3__input articles-m3__input-narrow"
+                  placeholder="Мес."
+                  min={1}
+                  max={12}
                   value={filters.month}
                   onChange={(e) => setFilters((f) => ({ ...f, month: e.target.value }))}
+                  aria-label="Месяц"
                 />
               </div>
             </div>
-            <button type="submit" className="btn-search-main">
-              <svg className="icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <circle cx="11" cy="11" r="8" />
-                <path d="m21 21-4.35-4.35" />
-              </svg>
-              Поиск
-            </button>
           </form>
-          <div className="book-illustration" aria-hidden="true">
-            <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="bookCover" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#5c6bc0" />
-                  <stop offset="100%" stopColor="#7e57c2" />
-                </linearGradient>
-                <linearGradient id="bookSpine" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stopColor="#c9a227" />
-                  <stop offset="100%" stopColor="#ffc857" />
-                </linearGradient>
-              </defs>
-              <path d="M 52 20 L 52 140 Q 80 145 108 140 L 108 20 Q 80 25 52 20 Z" fill="url(#bookSpine)" />
-              <path d="M 108 20 L 108 140 L 148 135 L 148 15 Z" fill="url(#bookCover)" />
-              <path d="M 52 20 L 52 140 L 12 135 L 12 15 Z" fill="url(#bookCover)" />
-              <rect x="75" y="8" width="12" height="28" rx="2" fill="#FFC857" />
-            </svg>
-          </div>
         </section>
 
-        <section className="articles-section">
-          <ul className="article-list">
+        <section className="articles-m3__list-section" aria-labelledby="articles-list-heading">
+          <h2 id="articles-list-heading" className="articles-m3__section-title">
+            Каталог
+          </h2>
+
+          {toast && (
+            <div className="articles-m3__toast" role="status">
+              {toast}
+            </div>
+          )}
+
+          {error && (
+            <div className="articles-m3__error" role="alert">
+              {error}
+            </div>
+          )}
+
+          <ul className="articles-m3__list">
             {loading ? (
-              <li className="article-loading">Загрузка...</li>
+              <li className="articles-m3__state">Загрузка…</li>
             ) : articles.length === 0 ? (
-              <li className="article-empty">Статьи не найдены</li>
+              <li className="articles-m3__state">Статьи не найдены. Измените запрос или фильтры.</li>
             ) : (
-              articles.map((art, idx) => (
-                <li key={art.id} className={`article-item ${idx === 0 ? "highlight" : ""}`}>
-                  <div className="text">
-                    <Link to={`/articles/${art.id}`} className="title">
+              articles.map((art) => (
+                <li key={art.id} className="articles-m3__card">
+                  <div className="articles-m3__card-main">
+                    <Link to={`/articles/${art.id}`} className="articles-m3__card-title">
                       {art.title}
                     </Link>
-                    <div className="meta">
-                      Автор: {art.authors} · {art.year} · {art.type_name}
+                    {art.summary ? (
+                      <p className="articles-m3__card-summary">{art.summary}</p>
+                    ) : null}
+                    <div className="articles-m3__card-meta">
+                      <span>{art.authors}</span>
+                      <span aria-hidden> · </span>
+                      <span>{art.year}</span>
+                      <span aria-hidden> · </span>
+                      <span>{art.type_name}</span>
+                      <span aria-hidden> · </span>
+                      <span className="articles-m3__card-stats" aria-label="Статистика">
+                        <span title="Просмотры">просм. {art.views_count}</span>
+                        <span aria-hidden> · </span>
+                        <span title="Скачивания">скач. {art.downloads_count}</span>
+                      </span>
                     </div>
                   </div>
-                  <div className="actions">
+                  <div className="articles-m3__card-actions">
                     <button
                       type="button"
-                      className="btn-icon download"
-                      title="Скачать"
-                      onClick={(e) => handleDownload(e, art.id, art.title)}
+                      className="articles-m3__icon-btn"
+                      title="Скачать статью"
+                      aria-label="Скачать статью"
+                      onClick={(e) => handleDownload(e, art.id)}
                     >
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
@@ -220,7 +317,12 @@ function Articles() {
                         <line x1="12" y1="15" x2="12" y2="3" />
                       </svg>
                     </button>
-                    <Link to={`/articles/${art.id}`} className="btn-icon view" title="Просмотр">
+                    <Link
+                      to={`/articles/${art.id}`}
+                      className="articles-m3__icon-btn articles-m3__icon-btn-accent"
+                      title="Открыть статью"
+                      aria-label="Открыть статью"
+                    >
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                         <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
                         <circle cx="12" cy="12" r="3" />

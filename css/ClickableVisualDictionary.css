@@ -1,39 +1,67 @@
+@charset "UTF-8";
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap");
+/* ============================================
+   Clickable Visual Dictionary
+   Soft Minimalism + Material Design 3
+   Палитра: персиковый #FFD4B4 (совпадение с блоком Ономасиологический словарь)
+   ============================================ */
 .clickable-visual-dictionary {
+  --color-bg: #ffffff;
+  --color-card: #ffd4b4;
+  --color-surface: #ffffff;
+  --color-border: rgba(0, 0, 0, 0.06);
+  --color-accent: #ffd4b4;
+  --color-accent-hover: rgba(255, 212, 180, 0.8);
+  --color-text-primary: #1a1a1a;
+  --color-text-secondary: #5f6368;
+  --shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  font-family: "Manrope", sans-serif;
   text-align: center;
-  font-family: Arial, sans-serif;
+  color: var(--color-text-primary);
+  background: var(--color-bg);
+  min-height: calc(100vh - 200px);
+  padding: 2rem 1.5rem 4rem;
 }
 .clickable-visual-dictionary h1 {
-  padding: 10px;
-  margin-bottom: 40px;
-  font-size: 2rem;
-  color: #333;
+  padding: 0.5rem 0;
+  margin-bottom: 2rem;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
 }
 .clickable-visual-dictionary .content {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   align-items: flex-start;
-  background: #fcf7ee;
-  border-radius: 20px;
-  box-shadow: 0 4px 12px #e8e3db;
-  padding: 36px 32px 32px 32px;
+  gap: 2rem;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: 2rem;
+  box-shadow: var(--shadow-soft);
+  transition: box-shadow 0.3s ease;
 }
 .clickable-visual-dictionary .image-container {
   position: relative;
   display: inline-block;
   width: 70%;
-  height: auto;
   max-width: 700px;
-  height: auto; /* Maintain aspect ratio */
   margin: 0 auto;
 }
 .clickable-visual-dictionary .image-container img {
   max-width: 100%;
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
   height: auto;
   display: block;
   -o-object-fit: contain;
-     object-fit: contain; /* Ensure the image scales properly */
+     object-fit: contain;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-soft);
 }
 .clickable-visual-dictionary .image-container .shape {
   position: absolute;
@@ -45,29 +73,24 @@
   background-color: transparent;
   pointer-events: auto;
   cursor: pointer;
+  border-radius: 4px;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 .clickable-visual-dictionary .image-container .shape.highlighted {
-  border-color: red;
+  border-color: var(--color-card);
+  background-color: rgba(255, 212, 180, 0.25);
 }
 .clickable-visual-dictionary .image-container .popup {
   position: absolute;
-  background: rgba(0, 0, 0, 0.8);
+  background: rgba(26, 26, 26, 0.9);
   color: #fff;
-  padding: 5px 10px;
-  border-radius: 5px;
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
   transform: translate(-50%, -100%);
   white-space: nowrap;
   pointer-events: none;
-}
-.clickable-visual-dictionary .hover-info {
-  width: 200px;
-  padding: 10px;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  background-color: #f9f9f9;
-  text-align: left;
-  font-size: 16px;
-  color: #333;
+  font-size: 0.875rem;
+  box-shadow: var(--shadow-soft);
 }
 .clickable-visual-dictionary .shape-list {
   display: flex;
@@ -75,34 +98,53 @@
   align-items: center;
   gap: 10px;
   width: 30%;
-  min-width: 300px;
-  padding: 10px;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  background-color: #1195ad;
+  min-width: 280px;
+  padding: 1.5rem;
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
 }
 .clickable-visual-dictionary .shape-list .shape-item {
   width: calc(50% - 5px);
-  padding: 5px;
+  padding: 10px 12px;
   text-align: center;
-  border: 1px solid transparent;
-  border-radius: 4px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
   cursor: pointer;
-  background-color: #fff;
+  background: var(--color-surface);
   display: flex;
-  gap: 5px;
+  gap: 8px;
   justify-content: space-between;
-  transition: border-color 0.3s;
   align-items: center;
+  font-size: 0.9375rem;
+  color: var(--color-text-primary);
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: var(--shadow-soft);
 }
 .clickable-visual-dictionary .shape-list .shape-item:hover {
-  border-color: red;
+  border-color: rgba(0, 0, 0, 0.12);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
 }
 .clickable-visual-dictionary .shape-list .shape-item.highlighted {
-  border-color: red;
+  border-color: var(--color-text-primary);
+  box-shadow: 0 0 0 2px rgba(26, 26, 26, 0.15);
+}
+.clickable-visual-dictionary .shape-list .shape-item svg {
+  flex-shrink: 0;
+  color: var(--color-text-secondary);
+  transition: color 0.2s ease;
+}
+.clickable-visual-dictionary .shape-list .shape-item:hover svg {
+  color: var(--color-text-primary);
 }
 
 @media (max-width: 1100px) {
+  .clickable-visual-dictionary .content {
+    flex-direction: column;
+    align-items: center;
+  }
   .clickable-visual-dictionary .image-container {
     width: 100%;
   }
@@ -116,7 +158,158 @@
   }
 }
 @media (max-width: 540px) {
+  .clickable-visual-dictionary {
+    padding: 1.5rem 1rem 3rem;
+  }
+  .clickable-visual-dictionary h1 {
+    font-size: 1.375rem;
+    margin-bottom: 1.5rem;
+  }
+  .clickable-visual-dictionary .content {
+    padding: 1.25rem;
+    border-radius: var(--radius-lg);
+  }
+  .clickable-visual-dictionary .shape-list {
+    padding: 1rem;
+  }
   .clickable-visual-dictionary .shape-list .shape-item {
     width: calc(50% - 5px);
+    padding: 8px 10px;
+    font-size: 0.875rem;
   }
+}
+/* Хаб: список словарей при прямом заходе без location.state */
+.clickable-visual-dictionary--hub {
+  text-align: left;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.clickable-visual-dictionary__hub-inner {
+  padding: 2rem 1.5rem 3rem;
+}
+
+.clickable-visual-dictionary__hub-title {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin: 0 0 1rem;
+  letter-spacing: -0.02em;
+}
+
+.clickable-visual-dictionary__hub-lead {
+  font-size: 1rem;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  margin: 0 0 1.5rem;
+  max-width: 720px;
+}
+
+.clickable-visual-dictionary__loading {
+  padding: 3rem 1.5rem;
+  text-align: center;
+  font-size: 1rem;
+  color: var(--color-text-secondary);
+}
+
+.clickable-visual-dictionary__error {
+  padding: 0.75rem 1rem;
+  background: #ffebee;
+  border: 1px solid rgba(198, 40, 40, 0.3);
+  border-radius: var(--radius-md);
+  color: #b71c1c;
+  margin-bottom: 1rem;
+  font-size: 0.9375rem;
+}
+
+.clickable-visual-dictionary__empty {
+  color: var(--color-text-secondary);
+  line-height: 1.55;
+  margin: 0 0 1.5rem;
+}
+
+.clickable-visual-dictionary__catalog {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+
+.clickable-visual-dictionary__catalog-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  text-decoration: none;
+  color: inherit;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.clickable-visual-dictionary__catalog-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+.clickable-visual-dictionary__catalog-card:focus-visible {
+  outline: 2px solid var(--color-text-primary);
+  outline-offset: 2px;
+}
+
+.clickable-visual-dictionary__catalog-thumb {
+  aspect-ratio: 4/3;
+  background: var(--color-card);
+  overflow: hidden;
+}
+.clickable-visual-dictionary__catalog-thumb img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  display: block;
+}
+
+.clickable-visual-dictionary__catalog-body {
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.clickable-visual-dictionary__catalog-title {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--color-text-primary);
+}
+
+.clickable-visual-dictionary__catalog-cta {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.clickable-visual-dictionary__hub-back,
+.clickable-visual-dictionary__viewer-back {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.clickable-visual-dictionary__back-link {
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--color-text-primary);
+  text-decoration: none;
+}
+.clickable-visual-dictionary__back-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.clickable-visual-dictionary__back-link:focus-visible {
+  outline: 2px solid var(--color-text-primary);
+  outline-offset: 2px;
+  border-radius: 4px;
 }

@@ -1,8 +1,9 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import axios from "axios";
 import "./Tests.scss";
 import "./ReadingTest.scss";
+import { getApiBase } from "../config/apiBase";
 
 type ReadingText = {
   id: number;
@@ -48,6 +49,8 @@ function ReadingTest() {
   const [answers, setAnswers] = useState<Record<number, string>>({});
   const [showResults, setShowResults] = useState(false);
   const [loading, setLoading] = useState(true);
+  const submittedRef = useRef(false);
+  const [savingResult, setSavingResult] = useState(false);
 
   useEffect(() => {
     axios
@@ -73,6 +76,38 @@ function ReadingTest() {
   const correctCount = questions.filter(
     (q) => answers[q.id] === q.correct_answer
   ).length;
+
+  useEffect(() => {
+    if (!showResults) return;
+    if (submittedRef.current) return;
+    if (selectedTextId === null) return;
+    if (questions.length === 0) return;
+
+    const reading_answers = questions.map((q) => {
+      const selected = answers[q.id] ?? null;
+      const is_correct = selected === q.correct_answer;
+      return {
+        question_id: q.id,
+        selected_answer: selected,
+        correct_answer: q.correct_answer,
+        is_correct,
+      };
+    });
+
+    const payload = {
+      text_id: selectedTextId,
+      reading_answers,
+      interactive_answers: [],
+      liked: false,
+    };
+
+    submittedRef.current = true;
+    setSavingResult(true);
+    axios
+      .post(`${getApiBase()}/tests/reading/answer`, payload)
+      .catch((err) => console.error("Failed to save reading result:", err))
+      .finally(() => setSavingResult(false));
+  }, [answers, questions, selectedTextId, showResults]);
 
   if (loading && texts.length === 0) {
     return (
@@ -137,6 +172,8 @@ function ReadingTest() {
               setSelectedTextId(null);
               setAnswers({});
               setShowResults(false);
+              setSavingResult(false);
+              submittedRef.current = false;
             }}
           >
             ← Выбрать другой текст
@@ -200,9 +237,15 @@ function ReadingTest() {
               Правильно: {correctCount} из {questions.length} (
               {Math.round((correctCount / questions.length) * 100)}%)
             </p>
-            <Link to="/tests" className="back-link">
-              ← К списку тестов
-            </Link>
+            {savingResult ? (
+              <span className="back-link" aria-disabled="true">
+                Сохраняем результат...
+              </span>
+            ) : (
+              <Link to="/tests" className="back-link">
+                ← К списку тестов
+              </Link>
+            )}
           </div>
         )}
       </div>

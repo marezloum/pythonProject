@@ -4,6 +4,7 @@ import userReducer from './userSlice';
 import categoriesReducer from './categoriesSlice';
 import interactiveDictionariesReducer from './interactiveDictionariesSlice';
 import clickableDictionariesReducer from './clickableDictionariesSlice';
+import dictionariesReducer from './dictionariesSlice';
 
 const store = configureStore({
   reducer: {
@@ -11,6 +12,7 @@ const store = configureStore({
     categories: categoriesReducer,
     interactiveDictionaries: interactiveDictionariesReducer,
     clickableDictionaries: clickableDictionariesReducer,
+    dictionaries: dictionariesReducer,
   },
 });
 

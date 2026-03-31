@@ -6,6 +6,16 @@ import AddCategory from "../components/AddCategory";
 import AddInteractiveDictionary from "../components/AddInteractiveDictionary";
 import AddAerospaceTerm from "../components/AddAerospaceTerm";
 import AddHistoricalTerm from "../components/AddHistoricalTerm";
+
+const TAB_LABELS: Record<string, string> = {
+  normal: "Обычное слово",
+  interactive: "Интерактивное слово",
+  category: "Категория",
+  interactiveDictionary: "Интерактивный словарь",
+  aerospace: "Аэрокосмический термин",
+  historical: "Исторический термин",
+};
+
 function AddWord() {
   const [selectedForm, setSelectedForm] = React.useState("normal");
   const handleSelectForm = (form: string) => {
@@ -13,61 +23,41 @@ function AddWord() {
   };
 
   return (
-    <div className="container add-word">
-      <div className="switch-row">
-        <button
-          onClick={() => handleSelectForm("normal")}
-          className={`form-button ${selectedForm === "normal" ? "active" : ""}`}
-        >
-          обычное слово
-        </button>
-        <button
-          onClick={() => handleSelectForm("interactive")}
-          className={`form-button ${
-            selectedForm === "interactive" ? "active" : ""
-          }`}
-        >
-          интерактивное слово
-        </button>
-        <button
-          onClick={() => handleSelectForm("category")}
-          className={`form-button ${
-            selectedForm === "category" ? "active" : ""
-          }`}
-        >
-          категорию
-        </button>
-        <button
-          onClick={() => handleSelectForm("interactiveDictionary")}
-          className={`form-button ${
-            selectedForm === "interactiveDictionary" ? "active" : ""
-          }`}
-        >
-          интерактивный словарь
-        </button>
-        <button
-          onClick={() => handleSelectForm("aerospace")}
-          className={`form-button ${selectedForm === "aerospace" ? "active" : ""}`}
-        >
-          аэрокосм. термин
-        </button>
-        <button
-          onClick={() => handleSelectForm("historical")}
-          className={`form-button ${selectedForm === "historical" ? "active" : ""}`}
-        >
-          ист. термин
-        </button>
+    <main className="add-word-page">
+      <div className="add-word-page__container">
+        <header className="add-word-page__header">
+          <h1 className="add-word-page__title">Добавление контента</h1>
+          <p className="add-word-page__subtitle">
+            Выберите тип материала. Формы оформлены в едином стиле платформы Lexoverse.
+          </p>
+        </header>
+
+        <div className="add-word-page__tabs" role="tablist" aria-label="Тип контента">
+          {Object.entries(TAB_LABELS).map(([key, label]) => (
+            <button
+              key={key}
+              type="button"
+              role="tab"
+              aria-selected={selectedForm === key}
+              className={`add-word-page__tab${selectedForm === key ? " add-word-page__tab--active" : ""}`}
+              onClick={() => handleSelectForm(key)}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+
+        {selectedForm === "normal" && <AddNormalWord />}
+
+        {selectedForm === "interactive" && <AddInteractiveWord />}
+
+        {selectedForm === "category" && <AddCategory />}
+
+        {selectedForm === "interactiveDictionary" && <AddInteractiveDictionary />}
+        {selectedForm === "aerospace" && <AddAerospaceTerm />}
+        {selectedForm === "historical" && <AddHistoricalTerm />}
       </div>
-      {selectedForm === "normal" && <AddNormalWord />}
-
-      {selectedForm === "interactive" && <AddInteractiveWord />}
-
-      {selectedForm === "category" && <AddCategory />}
-
-      {selectedForm === "interactiveDictionary" && <AddInteractiveDictionary />}
-      {selectedForm === "aerospace" && <AddAerospaceTerm />}
-      {selectedForm === "historical" && <AddHistoricalTerm />}
-    </div>
+    </main>
   );
 }
 

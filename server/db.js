@@ -4,7 +4,7 @@ const db = mysql.createConnection({
   host: "localhost",
   user: "root",
   password: "",
-  database: "visualdic",
+  database: "Lexoverse",
   port: 3307
 });
 

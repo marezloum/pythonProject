@@ -2,6 +2,7 @@ import axios from "axios";
 import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import SpeakButton from "../components/SpeakButton";
+import ParallelHistoryTimeline from "../components/ParallelHistoryTimeline";
 import "./HistoricalDictionary.scss";
 
 type HistoricalTerm = {
@@ -72,6 +73,10 @@ function HistoricalDictionary() {
           <h1>Исторический словарь</h1>
           <p>Русско-персидский словарь исторических терминов</p>
         </div>
+
+        <section className="parallel-timeline-section" aria-label="Параллельная история Россия и Иран">
+          <ParallelHistoryTimeline />
+        </section>
 
         <section className="chronology-section">
           <h2>⏳ Хронологическое соответствие династий Ирана и России</h2>

@@ -1,0 +1,429 @@
+@charset "UTF-8";
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap");
+/* Historical term detail — Soft Minimalism + Material Design 3 (EdTech, как /dictionaries) */
+.historical-term-detail {
+  --color-dictionaries: #bee9dd;
+  --color-dictionaries-light: #e8f7f3;
+  --color-dictionaries-dark: #7db8a8;
+  --color-tests: #ffefae;
+  --color-games: #ffd0e3;
+  --color-courses: #cdd6f6;
+  --color-articles: #ffd4b4;
+  --color-text-primary: #1a1a1a;
+  --color-text-secondary: #5f6368;
+  --color-background: #f8f9fa;
+  --color-surface: #ffffff;
+  --color-border: rgba(0, 0, 0, 0.08);
+  --shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.1);
+  --radius-card: 16px;
+  --radius-control: 12px;
+  --transition: 0.2s ease;
+  font-family: "Manrope", sans-serif;
+  min-height: calc(100vh - 200px);
+  padding: 2rem 1.5rem 4rem;
+  background: var(--color-background);
+  color: var(--color-text-primary);
+  overflow-x: hidden;
+}
+.historical-term-detail .container {
+  max-width: 960px;
+  margin: 0 auto;
+}
+.historical-term-detail .back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 10px 20px;
+  margin-bottom: 1.5rem;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.historical-term-detail .back-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+.historical-term-detail .back-btn:focus-visible {
+  outline: 2px solid var(--color-text-primary);
+  outline-offset: 2px;
+}
+.historical-term-detail .loading,
+.historical-term-detail .error {
+  padding: 2rem;
+  text-align: center;
+  font-size: 1rem;
+  color: var(--color-text-secondary);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-soft);
+}
+.historical-term-detail .error {
+  color: #c5221f;
+  margin-bottom: 1rem;
+}
+.historical-term-detail .detail-page {
+  animation: historical-term-fade 0.35s ease;
+}
+@keyframes historical-term-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.historical-term-detail .detail-header {
+  padding: 2rem 1.5rem;
+  margin-bottom: 1.5rem;
+  background: var(--color-dictionaries);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-soft);
+  border: 1px solid var(--color-border);
+}
+.historical-term-detail .detail-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.5rem;
+}
+.historical-term-detail .detail-title {
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin: 0;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.historical-term-detail .speak-btn {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-dictionaries-dark);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  transition: background var(--transition), color var(--transition);
+}
+.historical-term-detail .speak-btn:hover {
+  background: var(--color-dictionaries-light);
+  color: var(--color-text-primary);
+}
+.historical-term-detail .speak-btn:focus-visible {
+  outline: 2px solid var(--color-text-primary);
+  outline-offset: 2px;
+}
+.historical-term-detail .detail-speak-inline {
+  width: 36px;
+  height: 36px;
+  margin-inline-start: 0.5rem;
+  vertical-align: middle;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+.historical-term-detail .detail-subtitle {
+  font-size: 1.125rem;
+  color: var(--color-text-secondary);
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  line-height: 1.5;
+}
+.historical-term-detail .detail-dates {
+  color: var(--color-dictionaries-dark);
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+.historical-term-detail .term-main-image {
+  margin-bottom: 1.5rem;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-soft);
+}
+.historical-term-detail .term-main-image img {
+  width: 100%;
+  max-height: 420px;
+  -o-object-fit: contain;
+     object-fit: contain;
+  display: block;
+}
+.historical-term-detail .detail-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+.historical-term-detail .detail-content.detail-content-single .detail-section {
+  grid-column: 1/-1;
+}
+.historical-term-detail .detail-section {
+  padding: 1.5rem 1.25rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-soft);
+  margin-bottom: 1.5rem;
+}
+.historical-term-detail .detail-section h2 {
+  color: var(--color-text-primary);
+  margin: 0 0 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.historical-term-detail .detail-section p {
+  color: var(--color-text-primary);
+  text-align: start;
+  line-height: 1.75;
+  font-size: 0.9375rem;
+  margin: 0 0 0.75rem;
+}
+.historical-term-detail .detail-section p:last-child {
+  margin-bottom: 0;
+}
+.historical-term-detail .sync-section {
+  overflow: hidden;
+}
+.historical-term-detail .term-text p {
+  margin: 0 0 0.75rem;
+  line-height: 1.75;
+  white-space: pre-line;
+  color: var(--color-text-primary);
+}
+.historical-term-detail .term-text p:last-child {
+  margin-bottom: 0;
+}
+.historical-term-detail .term-text[dir=rtl] p {
+  text-align: right;
+}
+.historical-term-detail .sync-section .life-reign-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+.historical-term-detail .sync-section .life-reign-card {
+  background: var(--color-dictionaries-light);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: 1rem 1.15rem;
+  box-shadow: var(--shadow-soft);
+}
+.historical-term-detail .sync-section .card-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-secondary);
+  margin-bottom: 0.5rem;
+}
+.historical-term-detail .sync-section .card-content {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--color-text-primary);
+}
+.historical-term-detail .sync-section .card-content .line {
+  display: block;
+  margin-bottom: 0.25rem;
+}
+.historical-term-detail .sync-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  border-radius: var(--radius-control);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-soft);
+}
+.historical-term-detail .sync-table th,
+.historical-term-detail .sync-table td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--color-border);
+}
+.historical-term-detail .sync-table tbody tr:last-child td {
+  border-bottom: none;
+}
+.historical-term-detail .sync-table th {
+  background: var(--color-dictionaries-light);
+  color: var(--color-text-primary);
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+.historical-term-detail .sync-table td {
+  color: var(--color-text-primary);
+  background: var(--color-surface);
+}
+.historical-term-detail .sync-table tbody tr:hover td {
+  background: var(--color-dictionaries-light);
+}
+.historical-term-detail .media-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+}
+.historical-term-detail .media-item {
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-soft);
+}
+.historical-term-detail .media-item img {
+  width: 100%;
+  height: 180px;
+  -o-object-fit: cover;
+     object-fit: cover;
+  display: block;
+}
+.historical-term-detail .media-item video {
+  width: 100%;
+  max-height: 200px;
+  display: block;
+}
+.historical-term-detail .media-item a {
+  display: block;
+  padding: 1rem;
+  color: var(--color-dictionaries-dark);
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: var(--radius-control);
+  transition: background var(--transition);
+}
+.historical-term-detail .media-item a:hover {
+  background: var(--color-dictionaries-light);
+  text-decoration: underline;
+}
+.historical-term-detail .media-item a:focus-visible {
+  outline: 2px solid var(--color-text-primary);
+  outline-offset: 2px;
+}
+.historical-term-detail .media-item .media-label {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+}
+.historical-term-detail .graph-section {
+  margin-top: 0;
+  padding: 1.5rem 1.25rem;
+  margin-bottom: 1.5rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-soft);
+}
+.historical-term-detail .graph-section h2 {
+  text-align: start;
+  margin: 0 0 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+.historical-term-detail .graph-section .graph-nodes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+.historical-term-detail .graph-section .graph-node {
+  padding: 0.875rem 1rem;
+  border-radius: var(--radius-card);
+  background: var(--color-dictionaries-light);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-soft);
+  border-left: 4px solid var(--color-dictionaries-dark);
+  min-width: 200px;
+  max-width: 100%;
+}
+.historical-term-detail .graph-section .graph-node.node-event {
+  border-left-color: var(--color-articles);
+}
+.historical-term-detail .graph-section .graph-node.node-treaty {
+  border-left-color: var(--color-courses);
+}
+.historical-term-detail .graph-section .graph-node.node-center {
+  border-left-color: var(--color-dictionaries-dark);
+}
+.historical-term-detail .graph-section .graph-node .node-id {
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+  display: block;
+  margin-bottom: 0.25rem;
+}
+.historical-term-detail .graph-section .graph-node .node-label {
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+.historical-term-detail .graph-section .graph-node .node-date {
+  font-size: 0.8125rem;
+  color: var(--color-dictionaries-dark);
+  font-weight: 500;
+  display: block;
+  margin-top: 0.25rem;
+}
+.historical-term-detail .graph-section .graph-node .node-desc {
+  font-size: 0.875rem;
+  margin: 0.5rem 0 0;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+.historical-term-detail .graph-section .graph-links h4 {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin: 0 0 0.5rem;
+}
+.historical-term-detail .graph-section .graph-links ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.historical-term-detail .graph-section .graph-links ul li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+  font-family: ui-monospace, monospace;
+}
+.historical-term-detail .graph-section .graph-links ul li:last-child {
+  border-bottom: none;
+}
+@media (max-width: 768px) {
+  .historical-term-detail {
+    padding: 1.5rem 1rem 3rem;
+  }
+  .historical-term-detail .detail-content {
+    grid-template-columns: 1fr;
+  }
+  .historical-term-detail .detail-header {
+    padding: 1.5rem 1.25rem;
+  }
+  .historical-term-detail .sync-section .life-reign-grid {
+    grid-template-columns: 1fr;
+  }
+}

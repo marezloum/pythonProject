@@ -42,7 +42,7 @@ function VisualWord() {
     setWordId(Number(requestedWordId));
   }
 
-  const { id: userId, likedItems } = useSelector(
+  const { id: userId, likedItems, user_role } = useSelector(
     (state: RootState) => state.user
   );
 
@@ -56,16 +56,18 @@ function VisualWord() {
         response.data.wordData.examples?.replace(/\n/g, "<br />");
       setWordData(response.data.wordData);
       setRelatedWords(response.data.relatedWords);
-      if (userId) {
+      if (userId && user_role === "admin") {
         const likeRecord = likedItems.visualWords.find(
           (w) => w.wordId === wordId
         );
         setLikedId(likeRecord ? likeRecord.likeId : 0);
+      } else {
+        setLikedId(0);
       }
     } catch (error) {
       console.error("Error fetching data", error);
     }
-  }, [wordId, userId, likedItems.visualWords]);
+  }, [wordId, userId, user_role, likedItems.visualWords]);
 
   useEffect(() => {
     if (wordId) {
@@ -74,19 +76,16 @@ function VisualWord() {
   }, [wordId, getWordData, navigate]);
 
   const toggleLike = async () => {
-    if (userId) {
+    if (userId && user_role === "admin") {
       try {
         if (likeId) {
           // remove like
-          const response = await axios.delete(
-            `http://localhost:3008/dislike/${likeId}`
-          );
+          await axios.delete(`http://localhost:3008/dislike/${likeId}`);
 
           setLikedId(0);
         } else {
           // like it
           const response = await axios.post("http://localhost:3008/like", {
-            userId,
             visualWordId: wordId,
           });
           setLikedId(response.data.likeId);
@@ -116,7 +115,7 @@ function VisualWord() {
             className="examples"
             dangerouslySetInnerHTML={{ __html: wordData?.examples || "" }}
           ></div>
-          {userId && (
+          {userId && user_role === "admin" && (
             <button
               className={`like-button ${Boolean(likeId) ? "liked" : ""}`}
               onClick={() => toggleLike()}

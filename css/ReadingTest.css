@@ -1,0 +1,135 @@
+.tests-page.test-reading .reading-header {
+  margin-bottom: 1rem;
+}
+.tests-page.test-reading .text-level-badge {
+  font-size: 0.9rem;
+  color: #4a5c6c;
+  margin-bottom: 1rem;
+}
+.tests-page.test-reading .reading-text-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+.tests-page.test-reading .reading-text-list .text-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  background: #fff;
+  border: 2px solid #eee;
+  border-radius: 12px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s;
+}
+.tests-page.test-reading .reading-text-list .text-card:hover {
+  border-color: #119da4;
+  background: #f0fafb;
+}
+.tests-page.test-reading .reading-text-list .text-card .text-title {
+  font-weight: 600;
+  color: #1f2041;
+}
+.tests-page.test-reading .reading-text-list .text-card .text-level {
+  font-size: 0.85rem;
+  color: #119da4;
+  background: #e0f7fa;
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+}
+.tests-page.test-reading .reading-content {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+}
+.tests-page.test-reading .reading-passage p {
+  margin-bottom: 1rem;
+  line-height: 1.7;
+  color: #333;
+}
+.tests-page.test-reading .reading-translate {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #eee;
+}
+.tests-page.test-reading .reading-translate summary {
+  cursor: pointer;
+  color: #119da4;
+  font-weight: 600;
+}
+.tests-page.test-reading .reading-translate p {
+  margin-top: 0.5rem;
+  color: #4a5c6c;
+  font-size: 0.95rem;
+}
+.tests-page.test-reading .reading-questions {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+}
+.tests-page.test-reading .reading-questions h2 {
+  font-size: 1.2rem;
+  color: #1f2041;
+  margin-bottom: 1.5rem;
+}
+.tests-page.test-reading .reading-questions .question-block {
+  margin-bottom: 1.5rem;
+}
+.tests-page.test-reading .reading-questions .question-text {
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 0.75rem;
+}
+.tests-page.test-reading .reading-questions .question-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.tests-page.test-reading .reading-questions .quiz-option {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  background: #f7f7f7;
+  border: 2px solid #eee;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.tests-page.test-reading .reading-questions .quiz-option:hover:not(:disabled) {
+  border-color: #119da4;
+  background: #f0fafb;
+}
+.tests-page.test-reading .reading-questions .quiz-option.correct {
+  border-color: #2e7d32;
+  background: #e8f5e9;
+}
+.tests-page.test-reading .reading-questions .quiz-option.wrong {
+  border-color: #c62828;
+  background: #ffebee;
+}
+.tests-page.test-reading .reading-questions .quiz-option:disabled {
+  cursor: default;
+}
+.tests-page.test-reading .btn-check {
+  display: block;
+  margin: 0 auto 1rem;
+}
+.tests-page.test-reading .reading-result {
+  text-align: center;
+  padding: 1.5rem;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+.tests-page.test-reading .reading-result .result-text {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #1f2041;
+  margin-bottom: 1rem;
+}

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Русско-персидский лингвострановедческий словарь</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/dictionary.css">
+</head>
+<body>
+    <header class="dict-header">
+        <div class="dict-header-inner">
+            <h1>Русско-персидский лингвострановедческий словарь</h1>
+            <p class="dict-subtitle">Россия и Иран: история, культура, персоналии</p>
+            <div class="search-wrap">
+                <input type="text" id="searchInput" class="search-input" placeholder="Поиск по русскому или персидскому слову...">
+                <button type="button" id="searchBtn" class="search-btn">Найти</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="dict-main">
+        <aside class="dict-sidebar">
+            <h3>Алфавитный указатель</h3>
+            <div id="letterIndex" class="letter-index"></div>
+            <div class="stats">
+                <span id="articleCount">0</span> статей
+            </div>
+        </aside>
+
+        <section class="dict-content">
+            <div id="articleList" class="article-list">
+                <!-- Статьи загружаются через JavaScript -->
+            </div>
+        </section>
+    </main>
+
+    <footer class="dict-footer">
+        <p>Лингвострановедческий исторический русско-персидский словарь</p>
+    </footer>
+
+    <script>
+        let dictionary = [];
+
+        async function loadDictionary() {
+            try {
+                const response = await fetch('dictionary.json');
+                dictionary = await response.json();
+                renderArticles(dictionary);
+                buildLetterIndex();
+                document.getElementById('articleCount').textContent = dictionary.length;
+            } catch (err) {
+                document.getElementById('articleList').innerHTML = 
+                    '<p class="error-msg">Не удалось загрузить словарь. Запустите локальный сервер: <code>python -m http.server 8000</code> в папке проекта, затем откройте <code>http://localhost:8000/dictionary.html</code></p>';
+            }
+        }
+
+        function renderArticles(articles) {
+            const container = document.getElementById('articleList');
+            container.innerHTML = articles.map(article => renderArticle(article)).join('');
+        }
+
+        function renderArticle(article) {
+            const tableHtml = article.table_data 
+                ? `<div class="article-table-wrap">
+                    <table class="article-table">
+                        ${Object.entries(article.table_data).map(([key, val]) => 
+                            `<tr><th>${escapeHtml(key)}</th><td>${escapeHtml(val)}</td></tr>`
+                        ).join('')}
+                    </table>
+                   </div>`
+                : '';
+
+            const textHtml = article.text 
+                ? `<div class="article-text" dir="auto">${formatText(article.text)}</div>`
+                : '';
+
+            const headwordRu = article.headword_ru ? `<span class="headword-ru">${escapeHtml(article.headword_ru)}</span>` : '';
+            const datesRu = article.dates_ru ? `<span class="dates-ru">[${escapeHtml(article.dates_ru)}]</span>` : '';
+            const headwordFa = article.headword_fa ? `<span class="headword-fa" dir="rtl">${escapeHtml(article.headword_fa)}</span>` : '';
+            const datesFa = article.dates_fa ? `<span class="dates-fa" dir="rtl">[${escapeHtml(article.dates_fa)}]</span>` : '';
+
+            return `
+                <article class="article-card" data-id="${article.id}" data-headword-ru="${(article.headword_ru || '').toLowerCase()}" data-headword-fa="${(article.headword_fa || '').toLowerCase()}">
+                    <header class="article-header">
+                        <span class="article-id">${article.id}</span>
+                        <div class="article-headword">
+                            ${headwordRu} ${datesRu}
+                            ${(headwordRu || headwordFa) ? '<span class="separator">/</span>' : ''}
+                            ${headwordFa} ${datesFa}
+                        </div>
+                    </header>
+                    ${tableHtml}
+                    ${textHtml}
+                </article>
+            `;
+        }
+
+        function formatText(text) {
+            return escapeHtml(text)
+                .replace(/\n\n/g, '</p><p>')
+                .replace(/\n/g, '<br>')
+                .replace(/(\S+)\*/g, '<span class="ref-link">$1*</span>')
+                .replace(/^/, '<p>')
+                .replace(/$/, '</p>')
+                .replace(/<p><\/p>/g, '');
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function buildLetterIndex() {
+            const letters = new Set();
+            dictionary.forEach(a => {
+                const first = (a.headword_ru || a.headword_fa || '').charAt(0);
+                if (first) letters.add(first.toUpperCase());
+            });
+            const sorted = [...letters].sort((a, b) => a.localeCompare(b, 'ru'));
+            document.getElementById('letterIndex').innerHTML = sorted.map(l => 
+                `<a href="#" class="letter-link" data-letter="${l}">${l}</a>`
+            ).join('');
+
+            document.querySelectorAll('.letter-link').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const letter = link.dataset.letter;
+                    const first = document.querySelector(`[data-headword-ru^="${letter.toLowerCase()}"]`) || 
+                                  document.querySelector(`[data-headword-fa^="${letter}"]`);
+                    if (first) first.scrollIntoView({ behavior: 'smooth' });
+                });
+            });
+        }
+
+        function filterArticles(query) {
+            const q = query.toLowerCase().trim();
+            if (!q) return dictionary;
+            return dictionary.filter(a => 
+                (a.headword_ru || '').toLowerCase().includes(q) ||
+                (a.headword_fa || '').includes(q) ||
+                (a.text || '').toLowerCase().includes(q)
+            );
+        }
+
+        document.getElementById('searchBtn').addEventListener('click', () => {
+            const query = document.getElementById('searchInput').value;
+            const filtered = filterArticles(query);
+            renderArticles(filtered);
+        });
+
+        document.getElementById('searchInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') document.getElementById('searchBtn').click();
+        });
+
+        loadDictionary();
+    </script>
+</body>
+</html>

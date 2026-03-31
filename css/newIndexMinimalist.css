@@ -1,0 +1,304 @@
+@charset "UTF-8";
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap");
+/* ============================================
+   newIndexMinimalist — Soft Minimalism + M3
+   EdTech 2025-2026 Standard
+   ============================================ */
+.nim-page {
+  --color-dictionaries: #bee9dd;
+  --color-tests: #ffefae;
+  --color-games: #ffd0e3;
+  --color-courses: #cdd6f6;
+  --color-articles: #ffd4b4;
+  --color-text-primary: #1a1a1a;
+  --color-text-secondary: #5f6368;
+  --color-background: #f8f9fa;
+  --color-surface: #ffffff;
+  --color-border: rgba(0, 0, 0, 0.08);
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --shadow-card-hover: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --radius-card: 16px;
+  --radius-btn: 12px;
+  font-family: "Manrope", sans-serif;
+  background: var(--color-background);
+  min-height: calc(100vh - 200px);
+  overflow-x: hidden;
+  color: var(--color-text-primary);
+}
+
+.nim-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+/* --- Hero Section --- */
+.nim-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3rem;
+  margin-bottom: 4rem;
+  flex-wrap: wrap;
+}
+
+.nim-hero-content {
+  flex: 1;
+  min-width: 280px;
+  max-width: 560px;
+}
+
+.nim-hero-title {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 700;
+  color: var(--color-text-primary);
+  line-height: 1.25;
+  margin-bottom: 1rem;
+  letter-spacing: -0.02em;
+}
+
+.nim-hero-subtitle {
+  font-size: 1rem;
+  color: var(--color-text-secondary);
+  line-height: 1.65;
+  margin-bottom: 2rem;
+}
+
+.nim-hero-buttons {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.nim-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.875rem 1.5rem;
+  border-radius: var(--radius-btn);
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  border: 1px solid var(--color-border);
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.nim-btn:focus-visible {
+  outline: 2px solid var(--color-text-primary);
+  outline-offset: 2px;
+}
+
+.nim-btn-primary {
+  background: var(--color-dictionaries);
+  color: var(--color-text-primary);
+  box-shadow: var(--shadow-card);
+}
+.nim-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.nim-btn-secondary {
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  box-shadow: var(--shadow-card);
+}
+.nim-btn-secondary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* Hero Visual */
+.nim-hero-visual {
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: 400px;
+}
+
+.nim-hero-visual-frame {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: 2rem;
+  box-shadow: var(--shadow-card);
+}
+.nim-hero-visual-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* --- Cards Section --- */
+.nim-cards-section {
+  margin-top: 2rem;
+}
+
+.nim-cards-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-rows: auto auto;
+  grid-template-areas: "dictionaries dictionaries tests" "games courses articles";
+}
+
+.nim-card {
+  grid-area: auto;
+  background: var(--color-dictionaries);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  color: var(--color-text-primary);
+  padding: 24px;
+  text-decoration: none;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 220px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nim-card:focus-visible {
+  outline: 2px solid var(--color-text-primary);
+  outline-offset: 2px;
+}
+
+.nim-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* Card variants — background colors */
+.nim-card-dictionaries {
+  background: var(--color-dictionaries);
+  grid-area: dictionaries;
+}
+
+.nim-card-tests {
+  background: var(--color-tests);
+  grid-area: tests;
+}
+
+.nim-card-games {
+  background: var(--color-games);
+  grid-area: games;
+}
+
+.nim-card-courses {
+  background: var(--color-courses);
+  grid-area: courses;
+}
+
+.nim-card-articles {
+  background: var(--color-articles);
+  grid-area: articles;
+}
+
+.nim-card-large {
+  min-height: 260px;
+}
+
+.nim-card-icon {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 1.5rem;
+  line-height: 1;
+  opacity: 0.9;
+}
+
+.nim-card-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin-bottom: 0.5rem;
+  margin-right: 2rem;
+}
+
+.nim-card-description {
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+  flex: 1;
+}
+
+.nim-card-cta {
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+  margin-top: 1rem;
+  opacity: 0.95;
+  font-weight: 600;
+}
+
+/* Screen reader only */
+.nim-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --- Responsive Breakpoints --- */
+@media (max-width: 1024px) {
+  .nim-cards-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: "dictionaries tests" "games courses" "articles articles";
+  }
+  .nim-card-large {
+    min-height: 220px;
+  }
+}
+@media (max-width: 768px) {
+  .nim-hero {
+    flex-direction: column;
+    text-align: center;
+    gap: 2rem;
+  }
+  .nim-hero-content {
+    max-width: 100%;
+  }
+  .nim-hero-buttons {
+    justify-content: center;
+  }
+  .nim-hero-visual {
+    max-width: 100%;
+  }
+  .nim-cards-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas: "dictionaries" "tests" "games" "courses" "articles";
+  }
+  .nim-card {
+    min-height: 200px;
+  }
+}
+@media (max-width: 480px) {
+  .nim-container {
+    padding: 1.5rem 1rem 3rem;
+  }
+  .nim-hero-title {
+    font-size: 1.5rem;
+  }
+  .nim-hero-buttons {
+    flex-direction: column;
+    width: 100%;
+  }
+  .nim-btn {
+    width: 100%;
+  }
+  .nim-card {
+    padding: 20px;
+    min-height: 180px;
+  }
+  .nim-card-title {
+    font-size: 1.1rem;
+  }
+  .nim-card-description {
+    font-size: 0.85rem;
+  }
+}

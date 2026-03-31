@@ -7,6 +7,17 @@
   font-family: system-ui;
   list-style: none;
 }
+
+/* Колонка на всю высоту окна: контент растягивается, футер внизу в едином стиле */
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-shell__content {
+  flex: 1 0 auto;
+}
 @import url(https://fonts.googleapis.com/css?family=Robotos:700,500,300);
 
 input,
@@ -154,6 +165,14 @@ body {
 body.dark-theme {
   background: #181c24;
   transition: background 0.3s, color 0.3s;
+
+  .site-footer {
+    --color-text-primary: #e8eaed;
+    --color-text-secondary: #9aa0a6;
+    --color-background: #1e232d;
+    --color-border: rgba(255, 255, 255, 0.08);
+    --shadow-top: 0 -2px 12px rgba(0, 0, 0, 0.35);
+  }
 
   .vertical-menu {
     background: #23283a;

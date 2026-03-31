@@ -1,0 +1,282 @@
+[
+  {
+    "id": 1,
+    "year_gregorian": 862,
+    "year_jalali": 241,
+    "type": "russia",
+    "ruler_ru": "Рюрик",
+    "event_ru": "Призвание варягов, начало династии Рюриковичей",
+    "ruler_ir": "Тахир ибн Хусейн",
+    "event_ir": "Правление Тахиридов в Хорасане"
+  },
+  {
+    "id": 2,
+    "year_gregorian": 988,
+    "year_jalali": 367,
+    "type": "russia",
+    "ruler_ru": "Владимир Святославич",
+    "event_ru": "Крещение Руси",
+    "ruler_ir": "Фахр ад-Даула",
+    "event_ir": "Эпоха Буидов, культурный расцвет"
+  },
+  {
+    "id": 3,
+    "year_gregorian": 1054,
+    "year_jalali": 433,
+    "type": "both",
+    "ruler_ru": "Ярослав Мудрый",
+    "event_ru": "Смерть Ярослава, начало раздробленности",
+    "ruler_ir": "Тогрул-бек",
+    "event_ir": "Великие Сельджуки захватывают Иран"
+  },
+  {
+    "id": 4,
+    "year_gregorian": 1240,
+    "year_jalali": 619,
+    "type": "both",
+    "ruler_ru": "Ярослав Всеволодович",
+    "event_ru": "Разорение Киева монголами",
+    "ruler_ir": "Бату-хан",
+    "event_ir": "Монгольское нашествие на Персию"
+  },
+  {
+    "id": 5,
+    "year_gregorian": 1256,
+    "year_jalali": 635,
+    "type": "iran",
+    "ruler_ru": "Александр Невский",
+    "event_ru": "Невская битва (1240), Ордынское иго",
+    "ruler_ir": "Хулагу-хан",
+    "event_ir": "Основание государства Хулагуидов"
+  },
+  {
+    "id": 6,
+    "year_gregorian": 1380,
+    "year_jalali": 759,
+    "type": "both",
+    "ruler_ru": "Дмитрий Донской",
+    "event_ru": "Куликовская битва",
+    "ruler_ir": "Тимур (Тамерлан)",
+    "event_ir": "Походы Тимура в Персию"
+  },
+  {
+    "id": 7,
+    "year_gregorian": 1480,
+    "year_jalali": 859,
+    "type": "russia",
+    "ruler_ru": "Иван III",
+    "event_ru": "Стояние на Угре, конец ордынской зависимости",
+    "ruler_ir": "Якуб бек",
+    "event_ir": "Государство Ак-Коюнлу"
+  },
+  {
+    "id": 8,
+    "year_gregorian": 1501,
+    "year_jalali": 880,
+    "type": "iran",
+    "ruler_ru": "Василий III",
+    "event_ru": "Объединение русских земель",
+    "ruler_ir": "Исмаил I Сефеви",
+    "event_ir": "Основание династии Сефевидов, объявление шиизма"
+  },
+  {
+    "id": 9,
+    "year_gregorian": 1547,
+    "year_jalali": 926,
+    "type": "russia",
+    "ruler_ru": "Иван IV Грозный",
+    "event_ru": "Венчание на царство, начало царства",
+    "ruler_ir": "Тахмасп I",
+    "event_ir": "Расцвет Сефевидского искусства"
+  },
+  {
+    "id": 10,
+    "year_gregorian": 1588,
+    "year_jalali": 967,
+    "type": "iran",
+    "ruler_ru": "Фёдор Иоаннович",
+    "event_ru": "Учреждение патриаршества",
+    "ruler_ir": "Аббас I Великий",
+    "event_ir": "Начало правления, золотой век Сефевидов"
+  },
+  {
+    "id": 11,
+    "year_gregorian": 1613,
+    "year_jalali": 992,
+    "type": "russia",
+    "ruler_ru": "Михаил Романов",
+    "event_ru": "Избрание на царство, начало Романовых",
+    "ruler_ir": "Аббас I",
+    "event_ir": "Перенос столицы в Исфахан"
+  },
+  {
+    "id": 12,
+    "year_gregorian": 1721,
+    "year_jalali": 1100,
+    "type": "russia",
+    "ruler_ru": "Пётр I",
+    "event_ru": "Провозглашение Российской Империи",
+    "ruler_ir": "Султан Хусейн",
+    "event_ir": "Падение Сефевидов, восстание афганцев"
+  },
+  {
+    "id": 13,
+    "year_gregorian": 1736,
+    "year_jalali": 1115,
+    "type": "iran",
+    "ruler_ru": "Анна Иоанновна",
+    "event_ru": "Бироновщина",
+    "ruler_ir": "Надир-шах Афшарид",
+    "event_ir": "Основание династии Афшаридов"
+  },
+  {
+    "id": 14,
+    "year_gregorian": 1796,
+    "year_jalali": 1175,
+    "type": "both",
+    "ruler_ru": "Екатерина II",
+    "event_ru": "Смерть Екатерины, Павел I",
+    "ruler_ir": "Ага-Мохаммед-шах Каджар",
+    "event_ir": "Основание династии Каджаров"
+  },
+  {
+    "id": 15,
+    "year_gregorian": 1813,
+    "year_jalali": 1192,
+    "type": "iran",
+    "ruler_ru": "Александр I",
+    "event_ru": "Отечественная война 1812 года",
+    "ruler_ir": "Фетх-Али-шах",
+    "event_ir": "Гюлистанский мир, потеря Кавказа"
+  },
+  {
+    "id": 16,
+    "year_gregorian": 1828,
+    "year_jalali": 1206,
+    "type": "iran",
+    "ruler_ru": "Николай I",
+    "event_ru": "Восстание декабристов (1825)",
+    "ruler_ir": "Аббас Мирза",
+    "event_ir": "Туркманчайский мир"
+  },
+  {
+    "id": 17,
+    "year_gregorian": 1861,
+    "year_jalali": 1239,
+    "type": "russia",
+    "ruler_ru": "Александр II",
+    "event_ru": "Отмена крепостного права",
+    "ruler_ir": "Насер ад-Дин шах",
+    "event_ir": "Попытки модернизации"
+  },
+  {
+    "id": 18,
+    "year_gregorian": 1905,
+    "year_jalali": 1284,
+    "type": "both",
+    "ruler_ru": "Николай II",
+    "event_ru": "Первая революция, Манифест 17 октября",
+    "ruler_ir": "Мозаффар ад-Дин шах",
+    "event_ir": "Конституционная революция в Иране"
+  },
+  {
+    "id": 19,
+    "year_gregorian": 1917,
+    "year_jalali": 1296,
+    "type": "russia",
+    "ruler_ru": "Николай II / Временное пр-во",
+    "event_ru": "Февральская и Октябрьская революции",
+    "ruler_ir": "Ахмад-шах Каджар",
+    "event_ir": "Слабость центральной власти"
+  },
+  {
+    "id": 20,
+    "year_gregorian": 1922,
+    "year_jalali": 1301,
+    "type": "russia",
+    "ruler_ru": "В.И. Ленин",
+    "event_ru": "Образование СССР",
+    "ruler_ir": "Ахмад-шах Каджар",
+    "event_ir": "Конец династии Каджаров (1925)"
+  },
+  {
+    "id": 21,
+    "year_gregorian": 1941,
+    "year_jalali": 1320,
+    "type": "both",
+    "ruler_ru": "И.В. Сталин",
+    "event_ru": "Великая Отечественная война",
+    "ruler_ir": "Реза-шах Пехлеви",
+    "event_ir": "Ввод советских войск в Иран"
+  },
+  {
+    "id": 22,
+    "year_gregorian": 1953,
+    "year_jalali": 1332,
+    "type": "iran",
+    "ruler_ru": "Г.М. Маленков",
+    "event_ru": "Смерть Сталина, начало Оттепели",
+    "ruler_ir": "Мохаммед Реза Пехлеви",
+    "event_ir": "Операция Аякс, свержение Мосаддыка"
+  },
+  {
+    "id": 23,
+    "year_gregorian": 1979,
+    "year_jalali": 1358,
+    "type": "iran",
+    "ruler_ru": "Л.И. Брежнев",
+    "event_ru": "Ввод войск в Афганистан",
+    "ruler_ir": "Аятолла Хомейни",
+    "event_ir": "Исламская революция, свержение Шаха"
+  },
+  {
+    "id": 24,
+    "year_gregorian": 1991,
+    "year_jalali": 1370,
+    "type": "russia",
+    "ruler_ru": "Б.Н. Ельцин",
+    "event_ru": "Распад СССР, начало РФ",
+    "ruler_ir": "Али Хаменеи",
+    "event_ir": "Президент Рафсанджани, конец войны с Ираком"
+  },
+  {
+    "id": 25,
+    "year_gregorian": 2000,
+    "year_jalali": 1379,
+    "type": "russia",
+    "ruler_ru": "В.В. Путин",
+    "event_ru": "Первый президентский срок",
+    "ruler_ir": "Мохаммад Хатами",
+    "event_ir": "Движение за реформы"
+  },
+  {
+    "id": 26,
+    "year_gregorian": 2013,
+    "year_jalali": 1392,
+    "type": "both",
+    "ruler_ru": "В.В. Путин",
+    "event_ru": "Возвращение на пост президента",
+    "ruler_ir": "Хасан Рухани",
+    "event_ir": "Ядерные переговоры (СВПД)"
+  },
+  {
+    "id": 27,
+    "year_gregorian": 2022,
+    "year_jalali": 1401,
+    "type": "both",
+    "ruler_ru": "В.В. Путин",
+    "event_ru": "СВО на Украине",
+    "ruler_ir": "Эбрахим Раиси",
+    "event_ir": "Протесты 'Женщина, жизнь, свобода'"
+  },
+  {
+    "id": 28,
+    "year_gregorian": 2024,
+    "year_jalali": 1403,
+    "type": "both",
+    "ruler_ru": "В.В. Путин",
+    "event_ru": "Новый президентский срок",
+    "ruler_ir": "Масуд Пезешкиан",
+    "event_ir": "Избрание нового президента"
+  }
+]

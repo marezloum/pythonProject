@@ -9,14 +9,14 @@
 Если нужна полная схема с внешними ключами и индексами:
 
 ```bash
-mysql -u root -P 3307 visualdic < server/database/init-thematic-dictionaries.sql
+mysql -u root -P 3307 Lexoverse < server/database/init-thematic-dictionaries.sql
 ```
 
 ## Параметры подключения
 
 - **Host:** localhost
 - **Port:** 3307
-- **Database:** visualdic
+- **Database:** Lexoverse
 - **User:** root (по умолчанию)
 
 ## Созданные таблицы

@@ -1,208 +1,108 @@
-body {
-  font-family: "Segoe UI", Arial, sans-serif;
-  background: linear-gradient(120deg, #fdfbfb 0%, #ebedee 100%);
-  min-height: 100vh;
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap");
+
+.add-word-page {
+  --color-text-primary: #1a1a1a;
+  --color-text-secondary: #5f6368;
+  --color-background: #f8f9fa;
+  --color-surface: #ffffff;
+  --color-border: rgba(0, 0, 0, 0.08);
+  --color-dictionaries: #bee9dd;
+  --color-tests: #ffefae;
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --shadow-card-hover: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --radius-card: 16px;
+  --radius-btn: 12px;
+
+  font-family: "Manrope", system-ui, sans-serif;
+  background: var(--color-background);
+  color: var(--color-text-primary);
+  min-height: calc(100vh - 200px);
+  padding: 2rem 1.5rem 3rem;
 }
 
-.switch-row h2 {
+.add-word-page__container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.add-word-page__header {
+  margin-bottom: 1.5rem;
   text-align: center;
-  color: #333;
 }
 
-.add-word {
-  max-width: 1400px;
-  margin: 40px auto 0 auto;
-  padding: 32px 24px;
-  background: rgba(255, 255, 255, 0.95);
-  border-radius: 18px;
-  box-shadow: 0 8px 32px rgba(44, 62, 80, 0.18);
+.add-word-page__title {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  color: var(--color-text-primary);
+  line-height: 1.25;
+  margin: 0 0 0.5rem;
+  letter-spacing: -0.02em;
+}
+
+.add-word-page__subtitle {
+  font-size: 0.9375rem;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+  margin: 0;
+  max-width: 560px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.add-word-page__tabs {
   display: flex;
-  flex-direction: column;
-  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-bottom: 2rem;
+  padding: 1rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
 
-  .switch-row {
-    display: flex;
-    flex-direction: row;
-    gap: 32px;
-    justify-content: center;
-    align-items: center;
-    margin-bottom: 18px;
-    width: 100%;
-    flex-wrap: wrap;
-    background: #d2eaea;
-    border: 1.5px solid #7bb7bb;
-    border-radius: 10px;
-    padding: 18px 0 18px 0;
-    box-sizing: border-box;
+.add-word-page__tab {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-btn);
+  color: var(--color-text-primary);
+  font-weight: 600;
+  font-size: 0.8125rem;
+  padding: 0.65rem 1rem;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-card-hover);
   }
 
-  .form-button {
-    background: #ea8a5e;
-    border: none;
-    border-radius: 10px;
-    color: #fff;
-    font-weight: 600;
-    box-shadow: none;
-    transition: background 0.2s, transform 0.15s;
-    cursor: pointer;
-    min-width: 180px;
-    height: 48px;
-    padding: 10px 16px;
-
-    &.active {
-      background: #f0763e;
-      transform: scale(1.04);
-      font-size: 16px;
-    }
-
-    &:hover {
-      background: #f0763e;
-      transform: scale(1.04);
-    }
+  &:focus-visible {
+    outline: 2px solid var(--color-text-primary);
+    outline-offset: 2px;
   }
 
-  .form {
-    width: 100%;
-    margin-top: 18px;
-    background: #f9f2e6b5;
-    padding: 28px 20px 20px 20px;
-    border-radius: 14px;
-    box-shadow: 0 4px 18px rgba(44, 62, 80, 0.1);
-    display: flex;
+  &--active {
+    background: var(--color-dictionaries);
+    border-color: var(--color-border);
+    box-shadow: var(--shadow-card);
+  }
+}
+
+@media (max-width: 640px) {
+  .add-word-page {
+    padding: 1.25rem 1rem 2rem;
+  }
+
+  .add-word-page__tabs {
     flex-direction: column;
     align-items: stretch;
-    position: relative;
-
-    // Double line design: each label/input in a row, with gap
-    form {
-      display: flex;
-      gap: 18px;
-      flex-wrap: wrap;
-
-      > div.form-row {
-        display: flex;
-        flex-wrap: wrap;
-        flex-direction: row;
-        align-items: center;
-        gap: 24px;
-        margin-bottom: 0;
-        width: calc(50% - 9px);
-
-        label {
-          font-weight: 600;
-          color: #333;
-          margin: 0;
-          text-align: right;
-        }
-
-        input[type="text"],
-        input[type="file"],
-        select,
-        textarea {
-          min-width: 200px;
-          flex: 1;
-          padding: 10px 12px;
-          border-radius: 6px;
-          border: 1.5px solid #1195ad;
-          font-size: 0.95rem;
-          background: #f9f9f9;
-          transition: border 0.2s, box-shadow 0.2s;
-          box-shadow: 0 1px 4px rgba(17, 149, 173, 0.04);
-
-          &:focus {
-            border: 1.5px solid #f0763e;
-            outline: none;
-            box-shadow: 0 2px 8px rgba(240, 118, 62, 0.08);
-          }
-        }
-
-        textarea {
-          min-height: 70px;
-          resize: vertical;
-        }
-      }
-    }
-
-    // For legacy direct label/input (outside .form-row)
-    label {
-      margin-top: 0;
-      font-weight: 600;
-      color: #333;
-      margin-bottom: 0;
-    }
-
-    input[type="text"],
-    input[type="file"],
-    select,
-    textarea {
-      padding: 10px 12px;
-      border-radius: 6px;
-      border: 1.5px solid #1195ad;
-      margin-bottom: 0;
-      font-size: 0.95rem;
-      background: #f9f9f9;
-      transition: border 0.2s, box-shadow 0.2s;
-      box-shadow: 0 1px 4px rgba(17, 149, 173, 0.04);
-
-      &:focus {
-        border: 1.5px solid #f0763e;
-        outline: none;
-        box-shadow: 0 2px 8px rgba(240, 118, 62, 0.08);
-      }
-    }
-
-    textarea {
-      min-height: 70px;
-      resize: vertical;
-    }
-
-    button {
-      margin: 0 auto;
-
-      &:hover {
-        background-color: #005cbf;
-      }
-    }
   }
 
-  .switch-row h3 {
-    text-align: center;
-    color: #1195ad;
-    margin-bottom: 18px;
-    letter-spacing: 1px;
-    font-weight: 700;
-    font-size: 1rem;
-  }
-
-  .switch-row h4 {
-    margin-top: 18px;
-    color: #f0763e;
-    font-weight: 600;
+  .add-word-page__tab {
     width: 100%;
     text-align: center;
-    font-size: 0.85rem;
-  }
-
-  .switch-row p {
-    margin-top: 10px;
-    color: #1195ad;
-    font-weight: 600;
-    text-align: center;
-    min-height: 24px;
-    font-size: 0.95rem;
-  }
-}
-
-@media (max-width: 700px) {
-  .add-word {
-    max-width: 98vw;
-    padding: 10px;
-    .form {
-      padding: 10px;
-    }
-    .form-button {
-      padding: 10px 10px;
-      font-size: 1rem;
-    }
   }
 }

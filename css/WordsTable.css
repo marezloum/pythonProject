@@ -1,0 +1,184 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap");
+.words-table-wrapper {
+  --color-dictionaries-light: #e8f7f3;
+  --color-border: rgba(0, 0, 0, 0.08);
+  --color-text-primary: #1a1a1a;
+  --color-text-secondary: #5f6368;
+}
+
+.words-table-loading,
+.words-table-empty {
+  padding: 3rem 1.5rem;
+  text-align: center;
+  font-family: "Manrope", sans-serif;
+  color: var(--color-text-secondary);
+}
+
+.words-table-loading__spinner {
+  display: inline-block;
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--color-border);
+  border-top-color: var(--color-text-primary);
+  border-radius: 50%;
+  animation: words-table-spin 0.8s linear infinite;
+  margin-bottom: 1rem;
+}
+
+@keyframes words-table-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.words-table-desktop {
+  overflow-x: auto;
+  margin-bottom: 1rem;
+}
+@media (max-width: 767px) {
+  .words-table-desktop {
+    display: none;
+  }
+}
+
+.words-table-mobile {
+  display: none;
+}
+@media (max-width: 767px) {
+  .words-table-mobile {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+}
+
+.words-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-family: "Manrope", sans-serif;
+}
+
+.words-table th {
+  background: var(--color-dictionaries-light);
+  padding: 14px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  text-align: left;
+}
+
+.words-table th:first-child {
+  border-radius: 12px 0 0 0;
+}
+
+.words-table th:last-child {
+  border-radius: 0 12px 0 0;
+}
+
+.words-table td {
+  padding: 16px;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text-primary);
+  font-size: 15px;
+}
+
+.words-table tr:hover td {
+  background: var(--color-dictionaries-light);
+}
+
+.words-table__link {
+  color: var(--color-text-primary);
+  text-decoration: none;
+  font-weight: 500;
+  transition: opacity 0.2s ease;
+}
+.words-table__link:hover {
+  opacity: 0.8;
+}
+.words-table__link:focus-visible {
+  outline: 2px solid var(--color-text-primary);
+  outline-offset: 2px;
+}
+
+.words-table-card {
+  display: block;
+  padding: 16px;
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  text-decoration: none;
+  color: var(--color-text-primary);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  transition: box-shadow 0.2s ease;
+}
+.words-table-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+.words-table-card:focus-visible {
+  outline: 2px solid var(--color-text-primary);
+  outline-offset: 2px;
+}
+
+.words-table-card__row {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.words-table-card__label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  min-width: 24px;
+}
+
+.words-table-card__value {
+  font-size: 1rem;
+}
+
+.words-table-card__meta {
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+  margin-top: 0.5rem;
+  display: flex;
+  gap: 1rem;
+}
+
+.words-table-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1.5rem 0;
+}
+
+.words-table-pagination__btn {
+  padding: 8px 16px;
+  font-family: "Manrope", sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.words-table-pagination__btn:hover:not(:disabled) {
+  background: var(--color-dictionaries-light);
+}
+.words-table-pagination__btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.words-table-pagination__btn:focus-visible {
+  outline: 2px solid var(--color-text-primary);
+  outline-offset: 2px;
+}
+
+.words-table-pagination__info {
+  font-size: 0.9375rem;
+  color: var(--color-text-secondary);
+}

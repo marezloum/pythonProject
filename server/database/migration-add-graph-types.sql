@@ -1,7 +1,7 @@
 -- Миграция: поддержка разных типов графов для исторического словаря
--- Запуск: mysql -u root -P 3307 visualdic < server/database/migration-add-graph-types.sql
+-- Запуск: mysql -u root -P 3307 Lexoverse < server/database/migration-add-graph-types.sql
 
-USE visualdic;
+USE Lexoverse;
 
 -- Добавляем тип графа к узлам и связям
 ALTER TABLE historical_graph_nodes 

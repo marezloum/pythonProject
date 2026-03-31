@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="ru" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Параллельная история: Россия и Иран</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Палитра как на test.html: Князь / диахронический перевод */
+            --primary: #19647E;
+            --secondary: #119DA4;
+            --accent: #FFC857;
+            --bg: #F5F7FA;
+            --text: #1F2041;
+            --card-bg: #FFFFFF;
+            /* Светлые варианты для карточек и фонов */
+            --light-primary: #D4E8EC;
+            --light-secondary: #D1EEF0;
+            --light-accent: #FFF4D6;
+            --text-primary: var(--text);
+            --text-secondary: #2d3a4a;
+            --text-muted: #4a5c6c;
+            --gradient-axis: linear-gradient(90deg, var(--light-secondary) 0%, var(--light-accent) 50%, var(--light-primary) 100%);
+            --gradient-ru: linear-gradient(135deg, var(--primary), var(--secondary));
+            --gradient-ir: linear-gradient(135deg, var(--secondary), #6ECEDA);
+            --gradient-ru-soft: linear-gradient(135deg, var(--light-primary), #E7ECFF);
+            --gradient-ir-soft: linear-gradient(135deg, var(--light-secondary), #C3FBD8);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: var(--bg);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            padding: 24px 16px 48px;
+        }
+
+        .container { max-width: 1400px; margin: 0 auto; }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px 20px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 24px;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: clamp(1.8rem, 5vw, 2.5rem);
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: white;
+        }
+
+        header .subtitle {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .timeline-wrapper {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 28px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .country-label {
+            position: absolute;
+            font-size: 0.9rem;
+            font-weight: 700;
+            padding: 8px 16px;
+            border-radius: 20px;
+            z-index: 20;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        .country-label.ru {
+            top: 20px;
+            left: 28px;
+            background: var(--light-primary);
+            color: var(--text-primary);
+            border-color: var(--primary);
+        }
+
+        .country-label.ir {
+            bottom: 20px;
+            left: 28px;
+            background: var(--light-secondary);
+            color: var(--text-primary);
+            border-color: var(--secondary);
+        }
+
+        .timeline-scroll {
+            overflow-x: auto;
+            overflow-y: hidden;
+            padding: 40px 0 50px;
+            min-height: 580px;
+            scrollbar-width: thin;
+            scrollbar-color: var(--secondary) rgba(0, 0, 0, 0.06);
+        }
+
+        .timeline-scroll::-webkit-scrollbar { height: 10px; }
+        .timeline-scroll::-webkit-scrollbar-track {
+            background: var(--light-accent);
+            border-radius: 8px;
+        }
+        .timeline-scroll::-webkit-scrollbar-thumb {
+            background: linear-gradient(90deg, var(--secondary), var(--primary));
+            border-radius: 8px;
+        }
+
+        .timeline {
+            position: relative;
+            width: 12000px;
+            min-height: 520px;
+            height: 520px;
+        }
+
+        /* ===== Шкала — прямоугольник 4px, даты внутри ===== */
+        .timeline-axis {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 20px;
+            transform: translateY(-50%);
+            background: var(--gradient-axis);
+            border-radius: 4px;
+            z-index: 1;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .year-marker {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            transform: translate(-50%, -50%);
+            z-index: 3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 4px;
+            min-width: 2em;
+        }
+
+        .year-marker::before {
+            display: none;
+        }
+
+        .year-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 4px 10px;
+            background: var(--light-accent);
+            border-radius: 6px;
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            transition: color 0.2s, background 0.2s, box-shadow 0.2s;
+            white-space: nowrap;
+            cursor: default;
+            line-height: 1.2;
+            letter-spacing: 0.02em;
+        }
+
+        .year-label:hover {
+            color: var(--text-primary);
+            background: var(--light-secondary);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .year-gregorian {
+            line-height: 1.2;
+        }
+
+        /* Иранская дата — тот же визуальный вес, что и григорианская (равное уважение к календарю) */
+        .year-jalali {
+            font-family: 'Noto Naskh Arabic', sans-serif;
+            font-size: 1.08em;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        .track.ru {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: calc(50% - 30px);
+            display: flex;
+            align-items: flex-end;
+            z-index: 5;
+        }
+
+        .track.ir {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: calc(50% - 30px);
+            display: flex;
+            align-items: flex-start;
+            z-index: 5;
+        }
+
+        .ruler-card {
+            position: absolute;
+            min-width: 160px;
+            max-width: 240px;
+            padding: 14px 16px;
+            border-radius: 16px;
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.06);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .ruler-card.ru {
+            background: var(--gradient-ru-soft);
+            border-color: rgba(25, 100, 126, 0.25);
+            color: var(--text-primary);
+        }
+
+        .ruler-card.ir {
+            background: var(--gradient-ir-soft);
+            border-color: rgba(17, 157, 164, 0.25);
+            color: var(--text-primary);
+        }
+
+        .ruler-card:hover {
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            z-index: 15;
+        }
+
+        .ruler-card.ru::after {
+            content: '';
+            position: absolute;
+            bottom: -26px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 26px;
+            background: linear-gradient(to bottom, var(--primary), transparent);
+        }
+
+        .ruler-card.ir::before {
+            content: '';
+            position: absolute;
+            top: -26px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 26px;
+            background: linear-gradient(to top, var(--secondary), transparent);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 6px;
+        }
+
+        .ruler-portrait {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .ruler-names { flex: 1; min-width: 0; }
+
+        .ruler-name-primary {
+            font-size: 0.95rem;
+            font-weight: 700;
+            line-height: 1.3;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            color: var(--text-primary);
+        }
+
+        .ruler-name-secondary {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            margin-top: 3px;
+            font-family: 'Noto Naskh Arabic', Tahoma, sans-serif;
+            direction: rtl;
+            text-align: right;
+            line-height: 1.4;
+            color: var(--text-secondary);
+        }
+
+        .ruler-dynasty {
+            font-size: 0.75rem;
+            opacity: 0.9;
+            font-style: italic;
+            padding-top: 6px;
+            border-top: 1px solid rgba(0, 0, 0, 0.08);
+            color: var(--text-secondary);
+        }
+
+        .ruler-dates {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            margin-top: 6px;
+            padding-top: 8px;
+            border-top: 1px solid rgba(0, 0, 0, 0.08);
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .date-gregorian {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--text-primary);
+        }
+
+        .date-gregorian::before { content: '☀️'; font-size: 0.9rem; }
+
+        /* Джалали в карточках — тот же размер и акцент, что и григорианская дата */
+        .date-jalali {
+            font-family: 'Noto Naskh Arabic', sans-serif;
+            font-size: 1em;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--text-primary);
+            font-weight: inherit;
+        }
+
+        .date-jalali::before { content: '🌙'; font-size: 0.9rem; }
+
+        .ruler-preview {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            margin-top: 4px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(26, 37, 53, 0.5);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.active { display: flex; animation: fadeIn 0.3s ease; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .modal-content {
+            background: var(--card-bg);
+            border: 2px solid rgba(25, 100, 126, 0.2);
+            border-radius: 24px;
+            max-width: 700px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 32px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.12);
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--secondary);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .modal-close:hover {
+            transform: rotate(90deg) scale(1.1);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .modal-header {
+            margin-bottom: 24px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid rgba(0, 0, 0, 0.08);
+        }
+
+        .modal-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .modal-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            font-family: 'Noto Naskh Arabic', sans-serif;
+            direction: rtl;
+            text-align: right;
+        }
+
+        .modal-dates {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 12px;
+            padding: 12px;
+            background: var(--light-accent);
+            border-radius: 12px;
+            border-left: 3px solid var(--secondary);
+        }
+
+        .modal-section { margin-bottom: 24px; }
+
+        .modal-section h3 {
+            color: var(--text-primary);
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .modal-section p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        .sync-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+        }
+
+        .sync-table th,
+        .sync-table td {
+            padding: 12px;
+            text-align: right;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+        }
+
+        .sync-table th {
+            color: var(--text-primary);
+            font-weight: 600;
+            background: var(--light-secondary);
+        }
+
+        .sync-table td { color: var(--text-secondary); }
+
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 24px;
+            padding: 20px;
+            background: var(--light-primary);
+            border-radius: 16px;
+            border: 1px solid rgba(0, 0, 0, 0.06);
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+
+        .legend-dot {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid rgba(0, 0, 0, 0.1);
+        }
+        .legend-dot.ru { background: var(--primary); }
+        .legend-dot.ir { background: var(--secondary); }
+
+        .calendar-legend {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 16px 0;
+            padding: 12px 20px;
+            background: var(--light-secondary);
+            border-radius: 12px;
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            flex-wrap: wrap;
+        }
+
+        .calendar-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .calendar-icon { font-size: 1.2rem; }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: var(--primary);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .nav-btn:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 28px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 1024px) {
+            .year-jalali { display: none; }
+            .year-label { font-size: 0.7rem; }
+        }
+
+        @media (max-width: 768px) {
+            .ruler-card { min-width: 140px; max-width: 180px; padding: 12px; }
+            .ruler-portrait { width: 40px; height: 40px; font-size: 1.1rem; }
+            .year-marker::before { display: none; }
+            .year-label { font-size: 0.6rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⏳ Параллельная история: Россия и Иран</h1>
+            <p class="subtitle">Горизонтальная временная шкала с двойным календарём</p>
+        </header>
+
+        <div class="timeline-wrapper">
+            <span class="country-label ru">🇷 Россия</span>
+            <span class="country-label ir">🇮🇷 Иран</span>
+
+            <div class="timeline-scroll" id="timelineScroll" tabindex="0">
+                <div class="timeline" id="timeline">
+                    <div class="timeline-axis"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="calendar-legend">
+            <div class="calendar-item"><span class="calendar-icon">☀️</span><span>Григорианский (Россия)</span></div>
+            <div class="calendar-item"><span class="calendar-icon">🌙</span><span>Джалали (Иран)</span></div>
+            <div class="calendar-item"><span class="calendar-icon">📅</span><span>Разница: ~621 год</span></div>
+        </div>
+
+        <div class="legend">
+            <div class="legend-item"><span class="legend-dot ru"></span> Россия (сверху)</div>
+            <div class="legend-item"><span class="legend-dot ir"></span> Иран (снизу)</div>
+        </div>
+
+        <div class="nav-buttons" id="navButtons"></div>
+
+        <footer>Исторический словарь · 800–2024</footer>
+    </div>
+
+    <div class="modal-overlay" id="modal" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script>
+        const JalaliCalendar = {
+            gregorianToJalali: function(gy) {
+                return gy < 1000 ? Math.floor((gy - 622) * 0.97) : gy - 622;
+            }
+        };
+
+        const rulersData = [
+            {
+                id: 'vasily3', country: 'ru',
+                name: 'Василий III', nameFa: 'واسیلی سوم',
+                dynasty: 'Рюриковичи',
+                startYear: 1505, endYear: 1533,
+                jalaliStart: 883, jalaliEnd: 911,
+                portrait: '👑',
+                description: 'Великий князь Московский. Объединение русских земель.',
+                events: '1510 — Псков\n1514 — Смоленск'
+            },
+            {
+                id: 'ivan4', country: 'ru',
+                name: 'Иван IV Грозный', nameFa: 'ایوان چهارم',
+                dynasty: 'Рюриковичи',
+                startYear: 1533, endYear: 1584,
+                jalaliStart: 911, jalaliEnd: 962,
+                portrait: '👁️',
+                description: 'Первый царь всея Руси. Опричнина, завоевания.',
+                events: '1547 — Царство\n1552 — Казань'
+            },
+            {
+                id: 'peter1', country: 'ru',
+                name: 'Пётр I Великий', nameFa: 'پتر کبیر',
+                dynasty: 'Романовы',
+                startYear: 1682, endYear: 1725,
+                jalaliStart: 1060, jalaliEnd: 1103,
+                portrait: '⚓',
+                description: 'Основатель Империи. Реформы, флот.',
+                events: '1700-1721 — Северная война\n1703 — Петербург'
+            },
+            {
+                id: 'catherine2', country: 'ru',
+                name: 'Екатерина II', nameFa: 'کاترین کبیر',
+                dynasty: 'Романовы',
+                startYear: 1762, endYear: 1796,
+                jalaliStart: 1140, jalaliEnd: 1174,
+                portrait: '👑',
+                description: 'Золотой век. Крым, Польша.',
+                events: '1783 — Крым\n1772-1795 — Польша'
+            },
+            {
+                id: 'nicholas2', country: 'ru',
+                name: 'Николай II', nameFa: 'نیکلای دوم',
+                dynasty: 'Романовы',
+                startYear: 1894, endYear: 1917,
+                jalaliStart: 1272, jalaliEnd: 1295,
+                portrait: '👤',
+                description: 'Последний император. Революция.',
+                events: '1905 — Революция\n1917 — Февральская революция'
+            },
+            {
+                id: 'lenin', country: 'ru',
+                name: 'В.И. Ленин', nameFa: 'لنین',
+                dynasty: 'СССР',
+                startYear: 1917, endYear: 1924,
+                jalaliStart: 1295, jalaliEnd: 1302,
+                portrait: '☭',
+                description: 'Октябрьская революция. Основатель СССР.',
+                events: '1917 — Революция\n1922 — СССР'
+            },
+            {
+                id: 'stalin', country: 'ru',
+                name: 'И.В. Сталин', nameFa: 'استالین',
+                dynasty: 'СССР',
+                startYear: 1924, endYear: 1953,
+                jalaliStart: 1302, jalaliEnd: 1331,
+                portrait: '⭐',
+                description: 'Индустриализация, Победа 1945.',
+                events: '1941-1945 — ВОВ'
+            },
+            {
+                id: 'putin', country: 'ru',
+                name: 'В.В. Путин', nameFa: 'پوتین',
+                dynasty: 'Российская Федерация',
+                startYear: 2000, endYear: 2024,
+                jalaliStart: 1378, jalaliEnd: 1403,
+                portrait: '🇷🇺',
+                description: 'Президент РФ.',
+                events: '2000-наст. время'
+            },
+            {
+                id: 'ismail1', country: 'ir',
+                name: 'Шах Исмаил I', nameFa: 'شاه اسماعیل یکم',
+                dynasty: 'Сефевиды',
+                startYear: 1501, endYear: 1524,
+                jalaliStart: 879, jalaliEnd: 902,
+                portrait: '☪️',
+                description: 'Основатель Сефевидов. Шиизм.',
+                events: '1501 — Государство'
+            },
+            {
+                id: 'abbas1', country: 'ir',
+                name: 'Шах Аббас I', nameFa: 'شاه عباس یکم',
+                dynasty: 'Сефевиды',
+                startYear: 1588, endYear: 1629,
+                jalaliStart: 966, jalaliEnd: 1007,
+                portrait: '🕌',
+                description: 'Аббас Великий. Исфахан.',
+                events: '1598 — Исфахан'
+            },
+            {
+                id: 'nader', country: 'ir',
+                name: 'Надир-шах', nameFa: 'نادرشاه',
+                dynasty: 'Афшариды',
+                startYear: 1736, endYear: 1747,
+                jalaliStart: 1114, jalaliEnd: 1125,
+                portrait: '⚔️',
+                description: 'Последний великий завоеватель.',
+                events: '1739 — Дели'
+            },
+            {
+                id: 'fathali', country: 'ir',
+                name: 'Фатх Али-шах', nameFa: 'فتحعلی‌شاه',
+                dynasty: 'Каджары',
+                startYear: 1797, endYear: 1834,
+                jalaliStart: 1175, jalaliEnd: 1212,
+                portrait: '📜',
+                description: 'Русско-персидские войны.',
+                events: '1813 — Гюлистан\n1828 — Туркманчай'
+            },
+            {
+                id: 'reza', country: 'ir',
+                name: 'Реза-шах', nameFa: 'رضاشاه پهلوی',
+                dynasty: 'Пехлеви',
+                startYear: 1925, endYear: 1941,
+                jalaliStart: 1304, jalaliEnd: 1320,
+                portrait: '🎖️',
+                description: 'Модернизация Ирана.',
+                events: '1925 — Династия Пехлеви'
+            },
+            {
+                id: 'khomeini', country: 'ir',
+                name: 'Исламская Республика', nameFa: 'جمهوری اسلامی',
+                dynasty: 'Исламская Республика',
+                startYear: 1979, endYear: 2024,
+                jalaliStart: 1357, jalaliEnd: 1403,
+                portrait: '🕌',
+                description: 'Исламская революция.',
+                events: '1979 — Революция'
+            }
+        ];
+
+        const yearStart = 800, yearEnd = 2024;
+
+        function renderTimeline() {
+            const timeline = document.getElementById('timeline');
+            
+            // Годовые метки КАЖДЫЕ 100 лет
+            for (let year = 800; year <= 2024; year += 100) {
+                const left = ((year - yearStart) / (yearEnd - yearStart)) * 100;
+                const jalaliYear = JalaliCalendar.gregorianToJalali(year);
+                
+                const marker = document.createElement('div');
+                marker.className = 'year-marker';
+                marker.style.left = `${left}%`;
+                marker.innerHTML = `
+                    <span class="year-label">
+                        <span class="year-gregorian">${year} Г</span>
+                        <span class="year-jalali">${jalaliYear} ج</span>
+                    </span>
+                `;
+                timeline.appendChild(marker);
+            }
+
+            const ruTrack = document.createElement('div');
+            ruTrack.className = 'track ru';
+            
+            rulersData.filter(r => r.country === 'ru').forEach(ruler => {
+                const left = ((ruler.startYear - yearStart) / (yearEnd - yearStart)) * 100;
+                const width = ((ruler.endYear - ruler.startYear) / (yearEnd - yearStart)) * 100;
+                
+                const card = document.createElement('div');
+                card.className = 'ruler-card ru';
+                card.style.left = `${left}%`;
+                card.style.width = `calc(${Math.max(width, 3)}% - 10px)`;
+                card.innerHTML = `
+                    <div class="card-header">
+                        <div class="ruler-portrait">${ruler.portrait}</div>
+                        <div class="ruler-names">
+                            <div class="ruler-name-primary">${ruler.name}</div>
+                            <div class="ruler-name-secondary">${ruler.nameFa}</div>
+                        </div>
+                    </div>
+                    <div class="ruler-dynasty">${ruler.dynasty}</div>
+                    <div class="ruler-dates">
+                        <span class="date-gregorian">${ruler.startYear}–${ruler.endYear}</span>
+                        <span class="date-jalali">${ruler.jalaliStart}–${ruler.jalaliEnd} هـ.ش</span>
+                    </div>
+                    <div class="ruler-preview">${ruler.description}</div>
+                `;
+                card.onclick = () => openModal(ruler);
+                ruTrack.appendChild(card);
+            });
+            
+            const irTrack = document.createElement('div');
+            irTrack.className = 'track ir';
+            
+            rulersData.filter(r => r.country === 'ir').forEach(ruler => {
+                const left = ((ruler.startYear - yearStart) / (yearEnd - yearStart)) * 100;
+                const width = ((ruler.endYear - ruler.startYear) / (yearEnd - yearStart)) * 100;
+                
+                const card = document.createElement('div');
+                card.className = 'ruler-card ir';
+                card.style.left = `${left}%`;
+                card.style.width = `calc(${Math.max(width, 3)}% - 10px)`;
+                card.innerHTML = `
+                    <div class="card-header">
+                        <div class="ruler-portrait">${ruler.portrait}</div>
+                        <div class="ruler-names">
+                            <div class="ruler-name-primary">${ruler.name}</div>
+                            <div class="ruler-name-secondary">${ruler.nameFa}</div>
+                        </div>
+                    </div>
+                    <div class="ruler-dynasty">${ruler.dynasty}</div>
+                    <div class="ruler-dates">
+                        <span class="date-gregorian">${ruler.startYear}–${ruler.endYear}</span>
+                        <span class="date-jalali">${ruler.jalaliStart}–${ruler.jalaliEnd} هـ.ش</span>
+                    </div>
+                    <div class="ruler-preview">${ruler.description}</div>
+                `;
+                card.onclick = () => openModal(ruler);
+                irTrack.appendChild(card);
+            });
+
+            timeline.appendChild(ruTrack);
+            timeline.appendChild(irTrack);
+        }
+
+        function openModal(ruler) {
+            const modal = document.getElementById('modal');
+            const modalBody = document.getElementById('modalBody');
+            
+            modalBody.innerHTML = `
+                <div class="modal-header">
+                    <div class="modal-title">${ruler.name}</div>
+                    <div class="modal-subtitle">${ruler.nameFa}</div>
+                    <div class="modal-dates">
+                        <span>☀️ ${ruler.startYear}–${ruler.endYear} (Григорианский)</span>
+                        <span>🌙 ${ruler.jalaliStart}–${ruler.jalaliEnd} (Джалали)</span>
+                    </div>
+                </div>
+                <div class="modal-section">
+                    <h3>📖 Описание</h3>
+                    <p>${ruler.description}</p>
+                </div>
+                <div class="modal-section">
+                    <h3>⚡ События</h3>
+                    <p style="white-space: pre-line">${ruler.events}</p>
+                </div>
+                <div class="modal-section">
+                    <h3>👑 Династия</h3>
+                    <p style="color: var(--text-primary); font-weight: 600;">${ruler.dynasty}</p>
+                </div>
+            `;
+            
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(event) {
+            if (!event || event.target.id === 'modal' || event.target.className === 'modal-close') {
+                document.getElementById('modal').classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        }
+
+        function enableHorizontalScroll(container) {
+            container.addEventListener('wheel', (e) => {
+                if (e.shiftKey) return;
+                e.preventDefault();
+                container.scrollBy({ left: e.deltaY * 1.5, behavior: 'smooth' });
+            }, { passive: false });
+
+            container.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    container.scrollBy({ left: -100, behavior: 'smooth' });
+                }
+                if (e.key === 'ArrowRight') {
+                    e.preventDefault();
+                    container.scrollBy({ left: 100, behavior: 'smooth' });
+                }
+            });
+        }
+
+        function addQuickNavButtons() {
+            const navContainer = document.getElementById('navButtons');
+            const periods = [
+                { label: 'IX век', year: 800 },
+                { label: 'XI век', year: 1000 },
+                { label: 'XIII век', year: 1200 },
+                { label: 'XV век', year: 1400 },
+                { label: 'XVII век', year: 1600 },
+                { label: 'XIX век', year: 1800 },
+                { label: 'XXI век', year: 2000 }
+            ];
+
+            navContainer.innerHTML = periods.map(p => `
+                <button class="nav-btn" data-year="${p.year}">${p.label}</button>
+            `).join('');
+
+            navContainer.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const year = parseInt(btn.dataset.year);
+                    const container = document.getElementById('timelineScroll');
+                    const position = ((year - yearStart) / (yearEnd - yearStart)) * container.scrollWidth;
+                    container.scrollTo({ left: position - container.offsetWidth / 3, behavior: 'smooth' });
+                });
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderTimeline();
+            enableHorizontalScroll(document.getElementById('timelineScroll'));
+            addQuickNavButtons();
+            document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+        });
+    </script>
+</body>
+</html>

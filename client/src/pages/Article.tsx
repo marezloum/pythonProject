@@ -1,7 +1,10 @@
 import React, { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import axios from "axios";
+import { getApiBase } from "../config/apiBase";
 import "./Article.scss";
+
+const API_BASE = getApiBase();
 
 type ArticleData = {
   id: number;
@@ -48,30 +51,63 @@ function Article() {
   const { id } = useParams<{ id: string }>();
   const [article, setArticle] = useState<ArticleData | null>(null);
   const [loading, setLoading] = useState(true);
+  const [toast, setToast] = useState<string | null>(null);
 
   useEffect(() => {
     if (!id) return;
     axios
-      .get(`http://localhost:3008/articles/${id}`)
+      .get(`${API_BASE}/articles/${id}`)
       .then((res) => {
         setArticle(res.data);
-        axios.post(`http://localhost:3008/articles/${id}/view`).catch(() => {});
+        axios.post(`${API_BASE}/articles/${id}/view`).catch(() => {});
       })
       .catch(console.error)
       .finally(() => setLoading(false));
   }, [id]);
 
+  useEffect(() => {
+    if (!article?.title) return;
+    document.title = `${article.title} — Lexoverse`;
+    return () => {
+      document.title = "Lexoverse";
+    };
+  }, [article?.title]);
+
+  useEffect(() => {
+    if (!toast) return;
+    const t = window.setTimeout(() => setToast(null), 3200);
+    return () => window.clearTimeout(t);
+  }, [toast]);
+
   const handleDownload = () => {
     if (!article) return;
-    axios.post(`http://localhost:3008/articles/${article.id}/download`).catch(() => {});
-    alert(`Скачивание: ${article.title}`);
+    axios
+      .post(`${API_BASE}/articles/${article.id}/download`)
+      .then(() => {
+        setToast("Скачивание учтено.");
+        setArticle((a) =>
+          a ? { ...a, downloads_count: a.downloads_count + 1 } : a
+        );
+      })
+      .catch(() => setToast("Не удалось зафиксировать скачивание."));
+
+    // Реальная загрузка файла статьи (HTML по умолчанию)
+    window.open(`${API_BASE}/articles/${article.id}/file`, "_blank", "noopener,noreferrer");
+  };
+
+  const handleShare = () => {
+    const url = window.location.href;
+    navigator.clipboard.writeText(url).then(
+      () => setToast("Ссылка скопирована в буфер обмена."),
+      () => setToast("Не удалось скопировать ссылку.")
+    );
   };
 
   if (loading) {
     return (
-      <main className="article-page">
-        <div className="article-container">
-          <p className="article-loading">Загрузка...</p>
+      <main className="article-m3">
+        <div className="article-m3__container">
+          <p className="article-m3__loading">Загрузка...</p>
         </div>
       </main>
     );
@@ -79,10 +115,10 @@ function Article() {
 
   if (!article) {
     return (
-      <main className="article-page">
-        <div className="article-container">
-          <p className="article-error">Статья не найдена</p>
-          <Link to="/articles" className="back-link">
+      <main className="article-m3">
+        <div className="article-m3__container">
+          <p className="article-m3__error">Статья не найдена</p>
+          <Link to="/articles" className="article-m3__back">
             ← К списку статей
           </Link>
         </div>
@@ -97,39 +133,61 @@ function Article() {
       : null;
 
   return (
-    <main className="article-page">
-      <div className="article-container">
-        <Link to="/articles" className="back-link">
+    <main className="article-m3">
+      <div className="article-m3__container">
+        {toast && (
+          <div className="article-m3__toast" role="status">
+            {toast}
+          </div>
+        )}
+
+        <nav className="article-m3__breadcrumb" aria-label="Навигация">
+          <Link to="/new-index" className="article-m3__breadcrumb-link">
+            Lexoverse
+          </Link>
+          <span className="article-m3__breadcrumb-sep" aria-hidden>
+            /
+          </span>
+          <Link to="/articles" className="article-m3__breadcrumb-link">
+            Статьи
+          </Link>
+          <span className="article-m3__breadcrumb-sep" aria-hidden>
+            /
+          </span>
+          <span className="article-m3__breadcrumb-current">Просмотр</span>
+        </nav>
+
+        <Link to="/articles" className="article-m3__back">
           ← К списку статей
         </Link>
 
-        <article className="article-card">
-          <div className="article-card-visual">
+        <article className="article-m3__card">
+          <div className="article-m3__visual">
             {article.image ? (
               <img src={article.image} alt="" />
             ) : (
-              <div className="article-placeholder" />
+              <div className="article-m3__placeholder" />
             )}
           </div>
-          <div className="article-card-body">
-            <h1 className="title">{article.title}</h1>
-            <div className="summary">
+          <div className="article-m3__intro">
+            <h1 className="article-m3__title-lead">{article.title}</h1>
+            <div className="article-m3__summary">
               {article.summary?.split("\n").map((p, i) => (
                 <p key={i}>{p}</p>
               ))}
             </div>
-            <div className="article-card-stats">
-              <span className="cc-by" title="Creative Commons Attribution">
+            <div className="article-m3__stats">
+              <span className="article-m3__cc" title="Creative Commons Attribution">
                 {article.cc_license}
               </span>
-              <span className="stat">
+              <span className="article-m3__stat">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
                   <circle cx="12" cy="12" r="3" />
                 </svg>
                 {article.views_count.toLocaleString("ru")}
               </span>
-              <span className="stat">
+              <span className="article-m3__stat">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
                   <polyline points="7 10 12 15 17 10" />
@@ -138,15 +196,15 @@ function Article() {
                 {article.downloads_count.toLocaleString("ru")}
               </span>
             </div>
-            <div className="article-card-actions">
-              <button type="button" className="btn-icon download" title="Скачать" onClick={handleDownload}>
+            <div className="article-m3__actions">
+              <button type="button" className="article-m3__icon-btn" title="Скачать статью" onClick={handleDownload}>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
                   <polyline points="7 10 12 15 17 10" />
                   <line x1="12" y1="15" x2="12" y2="3" />
                 </svg>
               </button>
-              <button type="button" className="btn-icon share" title="Поделиться" onClick={() => navigator.clipboard.writeText(window.location.href)}>
+              <button type="button" className="article-m3__icon-btn article-m3__icon-btn-share" title="Скопировать ссылку" onClick={handleShare}>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <circle cx="18" cy="5" r="3" />
                   <circle cx="6" cy="12" r="3" />
@@ -159,7 +217,7 @@ function Article() {
           </div>
         </article>
 
-        <div className="article-full">
+        <div className="article-m3__body">
           {journalMeta && (
             <div className="journal-meta">
               {journalMeta}

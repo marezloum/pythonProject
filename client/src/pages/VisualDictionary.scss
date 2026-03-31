@@ -1,0 +1,482 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap");
+
+/* ============================================
+   Home — Soft Minimalism + Material Design 3
+   EdTech 2025-2026 Standard
+   Визуальные словари: лексико-иллюстративный,
+   ономасиологический, ассоциативно-визуальный
+   ============================================ */
+
+.home-page {
+  --color-dictionaries: #bee9dd;
+  --color-tests: #ffefae;
+  --color-games: #ffd0e3;
+  --color-courses: #cdd6f6;
+  --color-articles: #ffd4b4;
+  --color-text-primary: #1a1a1a;
+  --color-text-secondary: #5f6368;
+  --color-background: #ffffff;
+  --color-surface: #ffffff;
+  --color-border: rgba(0, 0, 0, 0.06);
+  --shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+
+  font-family: "Manrope", sans-serif;
+  background: var(--color-background);
+  min-height: calc(100vh - 200px);
+  color: var(--color-text-primary);
+}
+
+.home-page .home,
+.home-page .container.home {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+/* ========== HERO: Search & Filter ========== */
+.home-page .home .hero {
+  margin-bottom: 2.5rem;
+}
+
+.home-page .home .search_area-wrapper {
+  background: rgba(190, 233, 221, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.5rem 1.5rem;
+  box-shadow: var(--shadow-soft);
+
+  .selectors {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: center;
+    margin-bottom: 1rem;
+
+    > span {
+      padding: 10px 20px;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--color-text-primary);
+      cursor: pointer;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-hover);
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--color-text-primary);
+        outline-offset: 2px;
+      }
+    }
+  }
+}
+
+/* ========== SECTION: Лексико-иллюстративный словарь (dictionaries) ========== */
+.home-page .categories_wrapper {
+  > h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    margin-bottom: 0.5rem;
+  }
+
+  > p {
+    font-size: 1rem;
+    color: var(--color-text-secondary);
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
+  }
+}
+
+.home-page .categories-regular {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  margin-bottom: 2.5rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.home-page .categories-regular__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.home-page .categories-regular__card {
+  min-height: 180px;
+  background: var(--color-dictionaries);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: var(--color-text-primary);
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-text-primary);
+    outline-offset: 2px;
+  }
+
+  img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    flex-shrink: 0;
+  }
+
+  span {
+    margin-top: 0.75rem;
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1.3;
+  }
+}
+
+.home-page .categories-regular__show-more {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  margin: 1.5rem auto 0;
+  padding: 12px 24px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  cursor: pointer;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-text-primary);
+    outline-offset: 2px;
+  }
+}
+
+/* ========== SECTION: Ономасиологический словарь (tests/visual) ========== */
+.home-page .clickable-dictionaries {
+  margin-bottom: 2.5rem;
+}
+
+.home-page .clickable-dictionaries > .card {
+  background: var(--color-articles);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.5rem 2rem;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+  }
+
+  > img {
+    width: 100%;
+    max-width: 300px;
+    max-height: 200px;
+    height: auto;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-soft);
+    flex-shrink: 0;
+  }
+
+  > div {
+    flex: 1;
+    min-width: 240px;
+
+    h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--color-text-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    p {
+      font-size: 0.9375rem;
+      color: var(--color-text-secondary);
+      line-height: 1.5;
+      margin-bottom: 1.25rem;
+    }
+
+    a button {
+      padding: 10px 24px;
+      background: var(--color-text-primary);
+      color: var(--color-surface);
+      border: none;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-hover);
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--color-text-primary);
+        outline-offset: 2px;
+      }
+    }
+  }
+}
+
+/* ========== SECTION: Ассоциативно-визуальный словарь (tests/visual) ========== */
+.home-page .category-visual {
+  background: var(--color-tests);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 2rem;
+  margin-bottom: 2.5rem;
+  box-shadow: var(--shadow-soft);
+
+  > h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    margin-bottom: 0.5rem;
+  }
+
+  > p {
+    font-size: 0.9375rem;
+    color: var(--color-text-secondary);
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
+  }
+
+  /* Carousel (carousel-m3) — стили заданы в Carousel.scss */
+}
+
+/* ========== SECTION: О нас ========== */
+.home-page .team-section {
+  margin-top: 2.5rem;
+  margin-bottom: 2rem;
+}
+
+.home-page .team-section__img {
+  max-width: 400px;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-soft);
+}
+
+.home-page .team-section__content {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 2rem;
+  margin-top: 1.5rem;
+  box-shadow: var(--shadow-soft);
+
+  h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    margin-bottom: 1rem;
+    text-align: center;
+  }
+
+  p {
+    font-size: 1rem;
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+    margin: 0;
+  }
+}
+
+/* ========== SearchComponent & FilterComponent overrides ========== */
+.home-page .search_area .search_filter .search-component {
+  &.show {
+    display: block;
+  }
+
+  input {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    color: var(--color-text-primary);
+    padding: 10px 14px;
+    font-size: 1rem;
+    width: 100%;
+    max-width: 400px;
+
+    &::placeholder {
+      color: var(--color-text-secondary);
+    }
+
+    &:focus {
+      outline: none;
+      border-color: rgba(0, 0, 0, 0.2);
+      box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.08);
+    }
+  }
+
+  .wordList {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-hover);
+    margin-top: 0.5rem;
+  }
+}
+
+.home-page .search_area .search_filter .filter {
+  &.show {
+    display: flex;
+  }
+
+  background: transparent;
+  border: none;
+  padding: 0;
+
+  .row.first .search-bar {
+    > input {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      color: var(--color-text-primary);
+    }
+    > button {
+      background: var(--color-dictionaries);
+      color: var(--color-text-primary);
+      border: 1px solid var(--color-border);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    }
+  }
+
+  .row.second .alphabet-label {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-primary);
+    border-radius: var(--radius-sm);
+
+    &.selected {
+      background: var(--color-dictionaries);
+    }
+  }
+
+  .row.third .styled-select {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-primary);
+    border-radius: var(--radius-sm);
+  }
+
+  .wordList {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+  }
+}
+
+/* Daily word popover (if used) */
+.daily-word .more-button {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-soft);
+}
+
+.daily-word .more-button-list {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-hover);
+}
+
+/* ========== Responsive ========== */
+@media (max-width: 768px) {
+  .home-page .home,
+  .home-page .container.home {
+    padding: 1.5rem 1rem 3rem;
+  }
+
+  .home-page .categories-regular__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-page .categories-regular__card {
+    min-height: 160px;
+
+    img {
+      height: 100px;
+    }
+  }
+
+  .home-page .categories-regular__show-more {
+    margin-top: 1rem;
+    padding: 14px 20px;
+    min-height: 48px; /* A11y: удобная область нажатия на мобильном */
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .home-page .categories-regular__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1024px) {
+  .home-page .clickable-dictionaries > .card {
+    flex-direction: column;
+    text-align: center;
+
+    > img {
+      max-width: 100%;
+    }
+
+    > div {
+      align-items: center;
+
+      h2 {
+        text-align: center;
+      }
+
+      p {
+        text-align: center;
+      }
+
+      a {
+        justify-content: center;
+      }
+    }
+  }
+}

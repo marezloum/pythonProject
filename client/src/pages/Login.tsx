@@ -1,22 +1,22 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import "./Login.scss";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "../store/store";
 import { useNavigate } from "react-router-dom";
-import { useCookies } from "react-cookie";
+import { setUser } from "../store/userSlice";
+import { getApiBase } from "../config/apiBase";
+import { clearAuthToken, setAuthToken } from "../auth/authToken";
 
 const Login: React.FC = () => {
+  const dispatch = useDispatch();
   let navigate = useNavigate();
   const { id: userId } = useSelector((state: RootState) => state.user);
-  console.log(userId);
   useEffect(() => {
     if (userId) {
       navigate("/");
     }
   }, [userId, navigate]);
-  const [_, setCookie] = useCookies<"userId", CookieValues>(["userId"]);
-
   const [loginEmail, setLoginEmail] = useState("");
   const [loginPassword, setLoginPassword] = useState("");
   const [signupEmail, setSignupEmail] = useState("");
@@ -29,16 +29,41 @@ const Login: React.FC = () => {
   const handleLogin = async (e: React.FormEvent) => {
     setLoginMessage("");
     e.preventDefault();
+    const base = getApiBase();
     try {
-      const response = await axios.post("http://localhost:3008/login", {
-        email: loginEmail,
+      const response = await axios.post(`${base}/login`, {
+        email: loginEmail.trim(),
         password: loginPassword,
       });
-      setLoginMessage(response.data.message);
-      setCookie("userId", response.data.user.id);
+      const token = response.data.token as string | undefined;
+      if (!token) {
+        setLoginMessage(
+          "Сервер не вернул токен сессии. Убедитесь, что на :3008 запущен актуальный server/app.js."
+        );
+        return;
+      }
+      setAuthToken(token);
+      let userRes;
+      try {
+        userRes = await axios.get(`${base}/auth/me`, {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+      } catch (profileErr: any) {
+        clearAuthToken();
+        const st = profileErr.response?.status;
+        const errText = profileErr.response?.data?.error;
+        setLoginMessage(
+          st === 401
+            ? "Сессия не подтверждена (401). Проверьте JWT на сервере."
+            : errText
+              ? `Профиль: ${errText}`
+              : "Не удалось загрузить профиль после входа. Проверьте API на порту 3008."
+        );
+        return;
+      }
+      if (userRes.data.user) dispatch(setUser(userRes.data.user));
       navigate("/");
     } catch (error: any) {
-      // Handle error
       setLoginMessage(
         error.response?.data?.error
           ? "Ошибка: " + error.response.data.error
@@ -51,12 +76,19 @@ const Login: React.FC = () => {
     setSignUpMessage("");
     e.preventDefault();
     try {
-      const response = await axios.post("http://localhost:3008/signup", {
-        email: signupEmail,
+      const response = await axios.post(`${getApiBase()}/signup`, {
+        email: signupEmail.trim(),
         password: signupPassword,
-        displayName,
+        displayName: displayName.trim(),
       });
       setSignUpMessage(response.data.message);
+      if (response.data.token) {
+        setAuthToken(response.data.token);
+        const userRes = await axios.get(`${getApiBase()}/auth/me`);
+        if (userRes.data.user) dispatch(setUser(userRes.data.user));
+        navigate("/");
+        return;
+      }
       setIsLoginForm(true);
     } catch (error: any) {
       setSignUpMessage(

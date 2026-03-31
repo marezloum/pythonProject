@@ -1,171 +1,246 @@
-@font-face {
-  font-family: "Material Icons";
-  font-style: normal;
-  font-weight: 400;
-  src: url(/fonts//flUhRq6tzZclQEJ-Vdg-IuiaDsNc.woff2) format("woff2");
-}
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap");
 
-.material-icons {
-  font-family: "Material Icons";
-  font-weight: normal;
-  font-style: normal;
-  font-size: 24px;
-  line-height: 1;
-  letter-spacing: normal;
-  text-transform: none;
-  display: inline-block;
-  white-space: nowrap;
-  word-wrap: normal;
-  direction: ltr;
-  -webkit-font-feature-settings: "liga";
-  -webkit-font-smoothing: antialiased;
-}
-:root {
-  --up: 2;
-  --card-margin: 12px;
-  --card-shadow: rgba(46, 49, 52, 0.4);
-  --color-white: #fff;
-  --color-lightgrey: #ccc;
-  --color-ui: #999;
-  --color-ui-hover: #666;
-  --cardWidth: calc(min(63vw, 700px) / var(--up));
-  --carouselWidth: calc(var(--cardWidth) * var(--num));
-  --carouselLeftMargin: calc(2vw - var(--cardWidth));
+/* ============================================
+   Carousel — Soft Minimalism + Material Design 3
+   EdTech 2025-2026 Standard
+   ============================================ */
 
-  @media screen and (max-width: 900px) {
-    /*basically mobile*/
-    --up: 1;
-  }
-}
+.carousel-m3 {
+  --color-slider-bg: #ffffff;
+  --color-slide-bg: #f8f9fa;
+  --color-accent: #bee9dd;
+  --color-accent-secondary: #cdd6f6;
+  --color-text-primary: #1a1a1a;
+  --color-text-secondary: #5f6368;
+  --color-border: rgba(0, 0, 0, 0.06);
+  --color-shadow: rgba(0, 0, 0, 0.06);
 
-.carouselwrapper {
-  overflow: hidden;
   position: relative;
-  height: 100%;
-  border: 3px solid #1897ae;
-  border-radius: 14px;
+  background: var(--color-slider-bg);
+  border-radius: 20px;
+  padding: 32px;
+  border: 1px solid var(--color-border);
+  box-shadow: 0 4px 16px var(--color-shadow);
+}
 
-  .ui {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    display: flex;
-    width: calc(100% - var(--card-margin) * 2);
-    justify-content: space-between;
-    padding: var(--card-margin);
-    z-index: 100;
+.carousel-m3__container {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+}
 
-    button {
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--color-ui);
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      color: var(--color-white);
-      box-shadow: 0px 2px 5px 1px rgba(0, 0, 0, 0.25);
-      border: 0;
-      transition: all 0.2s cubic-bezier(0.39, 0.575, 0.565, 1);
+.carousel-m3__track {
+  display: flex;
+  transition: transform 0.3s ease;
+  will-change: transform;
+}
 
-      &:hover {
-        background: var(--color-ui-hover);
-      }
+.carousel-m3__slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  padding: 12px;
+  transition: opacity 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
 
-      &:focus {
-        outline: none;
-        border: 1px solid rgba(255, 255, 255, 1);
-      }
-    }
-  }
-
-  .carousel {
-    width: var(--carouselWidth);
-    margin: 0 0 0 var(--carouselLeftMargin);
-    display: flex;
-    flex-wrap: wrap;
-    list-style: none;
-    padding: 0;
-    position: relative;
+  &--active {
+    opacity: 1;
     z-index: 1;
+  }
 
-    &.prev {
-      animation-duration: 0.6s;
-      animation-timing-function: cubic-bezier(0.83, 0, 0.17, 1);
-      animation-name: prev;
-    }
-
-    &.next {
-      animation-duration: 0.6s;
-      animation-timing-function: cubic-bezier(0.83, 0, 0.17, 1);
-      animation-name: next;
-    }
-
-    .card {
-      width: calc(var(--cardWidth) - var(--card-margin) * 2);
-      box-shadow: 0px 1px 2px 0px var(--card-shadow);
-      margin: var(--card-margin);
-      height: 210px;
-      border: 1px solid #0e99ff;
-      border-radius: 8px;
-      z-index: 1;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-direction: column;
-      text-align: center;
-      padding: 12px;
-      background: #ffffff;
-      a {
-        text-decoration: none;
-        width: 100%;
-        height: 100%;
-        position: relative;
-        padding: 10px 20px;
-        background: #1195ad;
-        border-radius: 8px;
-        text-align: center;
-        display: flex;
-        justify-content: center;
-
-        img {
-          width: 100%;
-          height: 100%;
-          object-fit: cover;
-          border-radius: 8px;
-        }
-
-        p {
-          font-family: "Open Sans Condensed", sans-serif;
-          position: absolute;
-          bottom: 20px;
-          color: black;
-          padding: 2px 11px;
-          background-color: #f0763e;
-          border-radius: 8px;
-          max-width: calc(100% - 70px);
-          font-size: 16px;
-        }
-      }
-    }
+  &--prev,
+  &--next {
+    opacity: 0.6;
   }
 }
 
-@keyframes next {
-  from {
-    transform: translateX(0px);
+.carousel-m3__slide-link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 280px;
+  background: var(--color-slide-bg);
+  border-radius: 16px;
+  border: 1px solid var(--color-border);
+  padding: 24px;
+  text-decoration: none;
+  color: var(--color-text-primary);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.3s ease;
+
+  .carousel-m3__slide--active & {
+    background: var(--color-slider-bg);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    transform: scale(1.02);
   }
-  to {
-    transform: translateX(calc(0px + var(--cardWidth)));
+
+  &:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-text-primary);
+    outline-offset: 2px;
   }
 }
 
-@keyframes prev {
-  from {
-    transform: translateX(0px);
+.carousel-m3__slide-img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+.carousel-m3__slide-title {
+  margin-top: 1rem;
+  font-family: "Manrope", sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  text-align: center;
+}
+
+/* Navigation buttons */
+.carousel-m3__nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-slider-bg);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px var(--color-shadow);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  z-index: 10;
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    background: var(--color-accent-secondary);
+    transform: translateY(-50%) scale(1.05);
+    box-shadow: 0 4px 12px var(--color-shadow);
   }
-  to {
-    transform: translateX(calc(0px - var(--cardWidth)));
+
+  &:active {
+    background: var(--color-accent);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-text-primary);
+    outline-offset: 2px;
+  }
+
+  &--prev {
+    left: 16px;
+  }
+
+  &--next {
+    right: 16px;
+  }
+
+  svg {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+/* Dots */
+.carousel-m3__dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+  padding: 0;
+}
+
+.carousel-m3__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.2);
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: width 0.3s ease, background 0.2s ease, border-radius 0.3s ease;
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.4);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-text-primary);
+    outline-offset: 2px;
+  }
+
+  &--active {
+    width: 32px;
+    border-radius: 5px;
+    background: var(--color-accent);
+  }
+}
+
+/* Progress bar */
+.carousel-m3__progress {
+  height: 4px;
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 2px;
+  margin-top: 16px;
+  overflow: hidden;
+}
+
+.carousel-m3__progress-fill {
+  height: 100%;
+  background: var(--color-accent);
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+/* Desktop: 3 slides visible */
+@media (min-width: 1025px) {
+  .carousel-m3__slide {
+    flex: 0 0 33.333%;
+  }
+}
+
+/* Tablet: 2 slides visible */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .carousel-m3__slide {
+    flex: 0 0 50%;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .carousel-m3 {
+    padding: 20px 16px;
+  }
+
+  .carousel-m3__slide-link {
+    min-height: 240px;
+    padding: 16px;
+  }
+
+  .carousel-m3__slide-img {
+    height: 120px;
+  }
+
+  .carousel-m3__nav {
+    width: 40px;
+    height: 40px;
+
+    &--prev {
+      left: 8px;
+    }
+    &--next {
+      right: 8px;
+    }
+
+    svg {
+      width: 20px;
+      height: 20px;
+    }
   }
 }

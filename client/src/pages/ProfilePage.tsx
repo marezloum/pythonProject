@@ -1,5 +1,6 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import axios from "axios";
+import { getApiBase } from "../config/apiBase";
 import "./ProfilePage.scss";
 import { useSelector, useDispatch } from "react-redux";
 import { RootState } from "../store";
@@ -47,29 +48,27 @@ const ProfilePage: React.FC = () => {
     }
   }, [user_role]);
 
-  useEffect(() => {
-    if (userId) {
-      fetchMyQuestions();
-    }
-  }, [userId]);
-
-  const fetchMyQuestions = async () => {
+  const fetchMyQuestions = useCallback(async () => {
     if (!userId) return;
     try {
-      const res = await axios.get(
-        `http://localhost:3008/my-questions?userId=${userId}`
-      );
+      const res = await axios.get(`${getApiBase()}/my-questions`);
       setMyQuestions(res.data.myQuestions || []);
       setRepliedQuestions(res.data.repliedQuestions || []);
       setAllQuestions(res.data.allQuestions || []);
     } catch (err) {
       console.error("Failed to fetch my questions:", err);
     }
-  };
+  }, [userId]);
+
+  useEffect(() => {
+    if (userId) {
+      fetchMyQuestions();
+    }
+  }, [userId, fetchMyQuestions]);
 
   const fetchUsers = async () => {
     try {
-      const response = await axios.get("http://localhost:3008/users");
+      const response = await axios.get(`${getApiBase()}/users`);
       setUsers(response.data);
     } catch (error) {
       console.error("Failed to fetch users:", error);
@@ -78,7 +77,7 @@ const ProfilePage: React.FC = () => {
 
   const handleRoleChange = async (userId: number, newRole: string) => {
     try {
-      await axios.post("http://localhost:3008/change-role", {
+      await axios.post(`${getApiBase()}/change-role`, {
         userId,
         newRole,
       });
@@ -104,8 +103,7 @@ const ProfilePage: React.FC = () => {
     }
 
     try {
-      await axios.put("http://localhost:3008/update-profile", {
-        userId,
+      await axios.put(`${getApiBase()}/update-profile`, {
         display_name: displayName,
         currentPassword: newPassword ? currentPassword : undefined,
         newPassword: newPassword || undefined,
@@ -123,12 +121,11 @@ const ProfilePage: React.FC = () => {
   };
 
   const handlePostReply = async (parentId: number) => {
-    if (!reply[parentId]?.trim() || !userId) return;
+    if (!reply[parentId]?.trim() || !userId || user_role !== "admin") return;
     try {
-      await axios.post("http://localhost:3008/questions", {
+      await axios.post(`${getApiBase()}/questions`, {
         comment: reply[parentId],
         parent_id: parentId,
-        user_id: userId,
       });
       setReply((r) => ({ ...r, [parentId]: "" }));
       setActiveReplyBox(null);
@@ -141,7 +138,7 @@ const ProfilePage: React.FC = () => {
   const handleUserPasswordChange = async () => {
     if (!selectedUserId || !newUserPassword) return;
     try {
-      await axios.post("http://localhost:3008/admin-change-password", {
+      await axios.post(`${getApiBase()}/admin-change-password`, {
         userId: selectedUserId,
         newPassword: newUserPassword,
       });
@@ -166,7 +163,7 @@ const ProfilePage: React.FC = () => {
             <div className="reply">
               <span className="author">{r.display_name || "Пользователь"}</span>:{" "}
               {r.comment}
-              {userId && (
+              {userId && user_role === "admin" && (
                 <button
                   className="reply-btn"
                   onClick={() =>
@@ -178,7 +175,7 @@ const ProfilePage: React.FC = () => {
                 </button>
               )}
             </div>
-            {activeReplyBox === r.id && userId && (
+            {activeReplyBox === r.id && userId && user_role === "admin" && (
               <div className="reply-form">
                 <textarea
                   placeholder="Напишите ответ..."
@@ -216,7 +213,7 @@ const ProfilePage: React.FC = () => {
           {repliesByParent(q.id).length === 0 && (
             <div className="no-replies">Ответов пока нет.</div>
           )}
-          {userId && (
+          {userId && user_role === "admin" && (
             <div className="reply-form">
               <textarea
                 placeholder="Напишите ответ..."
@@ -236,14 +233,14 @@ const ProfilePage: React.FC = () => {
 
   if (!userId) {
     return (
-      <div className="profile-page">
+      <main className="profile-page" role="main">
         <p>Войдите, чтобы просмотреть личный кабинет.</p>
-      </div>
+      </main>
     );
   }
 
   return (
-    <div className="profile-page">
+    <main className="profile-page" role="main">
       <h1>Личный кабинет</h1>
 
       <section className="settings-section">
@@ -382,7 +379,7 @@ const ProfilePage: React.FC = () => {
           </div>
         </div>
       )}
-    </div>
+    </main>
   );
 };
 

@@ -1,0 +1,163 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap");
+.course-cabinet {
+  --color-courses: #cdd6f6;
+  --color-text-primary: #1a1a1a;
+  --color-text-secondary: #5f6368;
+  --color-background: #f8f9fa;
+  --color-surface: #ffffff;
+  --color-border: rgba(0, 0, 0, 0.08);
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --radius-card: 16px;
+  --radius-btn: 12px;
+  font-family: "Manrope", sans-serif;
+  background: var(--color-background);
+  min-height: calc(100vh - 200px);
+  color: var(--color-text-primary);
+}
+
+.course-cabinet__container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 3rem;
+}
+
+.course-cabinet__breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+
+.course-cabinet__breadcrumb-link {
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  font-weight: 500;
+}
+.course-cabinet__breadcrumb-link:hover {
+  color: var(--color-text-primary);
+  text-decoration: underline;
+}
+
+.course-cabinet__breadcrumb-sep {
+  color: var(--color-text-secondary);
+  opacity: 0.7;
+}
+
+.course-cabinet__breadcrumb-current {
+  font-weight: 600;
+}
+
+.course-cabinet__hero {
+  background: var(--color-courses);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: 1.4rem 1.2rem;
+  box-shadow: var(--shadow-card);
+  margin-bottom: 1.4rem;
+}
+
+.course-cabinet__title {
+  margin: 0 0 0.35rem;
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+}
+
+.course-cabinet__subtitle {
+  margin: 0;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+.course-cabinet__metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.4rem;
+}
+
+.course-cabinet__metric-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 1rem;
+}
+
+.course-cabinet__metric-label {
+  font-size: 0.86rem;
+  color: var(--color-text-secondary);
+}
+
+.course-cabinet__metric-value {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 1.55rem;
+}
+
+.course-cabinet__section-title {
+  margin: 0 0 0.7rem;
+  font-size: 1.1rem;
+}
+
+.course-cabinet__recent-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.8rem;
+}
+
+.course-cabinet__recent-item {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 0.9rem 1rem;
+}
+
+.course-cabinet__recent-course {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--color-text-secondary);
+}
+
+.course-cabinet__recent-lesson {
+  margin: 0.25rem 0 0.6rem;
+  font-size: 0.98rem;
+  font-weight: 600;
+}
+
+.course-cabinet__recent-link {
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+.course-cabinet__recent-link:hover {
+  text-decoration: underline;
+}
+
+.course-cabinet__empty {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 1024px) {
+  .course-cabinet__metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 768px) {
+  .course-cabinet__metrics {
+    grid-template-columns: 1fr;
+  }
+}
+body.dark-theme .course-cabinet {
+  --color-text-primary: #f1f1f1;
+  --color-text-secondary: #aaaaaa;
+  --color-background: #141414;
+  --color-surface: #212121;
+  --color-border: rgba(255, 255, 255, 0.1);
+  --color-courses: #38405a;
+}

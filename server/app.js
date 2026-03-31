@@ -3,32 +3,256 @@ const bodyParser = require("body-parser");
 const db = require("./db"); // Import the database connection module
 const cors = require("cors");
 const bcrypt = require("bcrypt"); //hash password
+
+/** Единый формат почты + поиск без лишних пробелов */
+function normalizeEmail(email) {
+  if (email == null || typeof email !== "string") return "";
+  return email.trim().toLowerCase();
+}
+
+/**
+ * Laravel кладёт bcrypt как $2y$...; в Node надёжнее сравнивать как $2a$.
+ * Невалидный хеш не должен ронять запрос — иначе 500 при «пользователь есть».
+ */
+async function verifyPassword(plain, storedHash) {
+  if (plain == null || storedHash == null || storedHash === "") return false;
+  let s =
+    Buffer.isBuffer(storedHash) ? storedHash.toString("utf8") : String(storedHash);
+  s = s.trim();
+  const p = String(plain).trim();
+  try {
+    if (s.startsWith("$argon")) {
+      console.warn(
+        "verifyPassword: Argon2 hash in DB — Node bcrypt cannot verify. Reset password via scripts/set-password.js"
+      );
+      return false;
+    }
+    if (s.startsWith("$2")) {
+      const hash = s.startsWith("$2y$") ? s.replace(/^\$2y\$/, "$2a$") : s;
+      return await bcrypt.compare(p, hash);
+    }
+    return p === s;
+  } catch (err) {
+    console.error("verifyPassword:", err.message);
+    return false;
+  }
+}
 const multer = require("multer");
 const path = require("path");
 const fs = require("fs");
+const util = require("util");
+const queryAsync = util.promisify(db.query.bind(db));
+const { signToken, requireAuth, requireAdmin } = require("./auth");
+const { loadUserProfile } = require("./userProfile");
+
+/** Единый список слов для /dictionaries (inline — один файл, меньше 404 из-за require) */
+const dictionariesWordsHandler = async (req, res) => {
+  const term = req.query.term != null ? String(req.query.term).trim() : "";
+  const scope = String(req.query.scope || "all").toLowerCase();
+  const include = (s) => scope === "all" || scope === s;
+
+  const browsePerSource = Math.min(parseInt(req.query.browseLimit, 10) || 50, 120);
+  const searchLimit = Math.min(parseInt(req.query.searchLimit, 10) || 120, 250);
+
+  const hasTerm = term.length > 0;
+  const like = hasTerm ? `%${term}%` : null;
+
+  const out = [];
+
+  try {
+    if (include("general")) {
+      let sql;
+      let params = [];
+      if (hasTerm) {
+        sql = `
+          SELECT w.id, w.title, w.translate, COALESCE(c.name, 'Общий') AS category_name,
+            (SELECT COUNT(*) FROM likes l WHERE l.visual_word_id = w.id) AS likes_count
+          FROM normalwords w
+          LEFT JOIN categories c ON w.category = c.id
+          WHERE (w.title LIKE ? OR w.translate LIKE ?)
+          ORDER BY w.id DESC
+          LIMIT ${searchLimit}`;
+        params = [like, like];
+      } else {
+        sql = `
+          SELECT w.id, w.title, w.translate, COALESCE(c.name, 'Общий') AS category_name,
+            (SELECT COUNT(*) FROM likes l WHERE l.visual_word_id = w.id) AS likes_count
+          FROM normalwords w
+          LEFT JOIN categories c ON w.category = c.id
+          ORDER BY w.id DESC
+          LIMIT ${browsePerSource}`;
+      }
+      const rows = await queryAsync(sql, params);
+      for (const r of rows) {
+        out.push({
+          source: "general",
+          id: r.id,
+          title: r.title,
+          translate: r.translate || "",
+          category_name: r.category_name,
+          likes: Number(r.likes_count) || 0,
+        });
+      }
+    }
+
+    if (include("thematic")) {
+      let sql;
+      let params = [];
+      if (hasTerm) {
+        sql = `
+          SELECT t.id, t.term_ru AS title, COALESCE(t.term_fa, '') AS translate,
+            t.phonetic_ru AS transcription,
+            COALESCE(c.name_ru, 'Аэрокосмика') AS category_name
+          FROM aerospace_terms t
+          LEFT JOIN aerospace_categories c ON t.category_id = c.id
+          WHERE (t.term_ru LIKE ? OR t.term_en LIKE ? OR t.term_fa LIKE ?)
+          ORDER BY t.sort_index, t.id
+          LIMIT ${searchLimit}`;
+        params = [like, like, like];
+      } else {
+        sql = `
+          SELECT t.id, t.term_ru AS title, COALESCE(t.term_fa, '') AS translate,
+            t.phonetic_ru AS transcription,
+            COALESCE(c.name_ru, 'Аэрокосмика') AS category_name
+          FROM aerospace_terms t
+          LEFT JOIN aerospace_categories c ON t.category_id = c.id
+          ORDER BY t.id DESC
+          LIMIT ${browsePerSource}`;
+      }
+      const rows = await queryAsync(sql, params);
+      for (const r of rows) {
+        out.push({
+          source: "thematic",
+          id: r.id,
+          title: r.title,
+          translate: r.translate,
+          transcription: r.transcription || undefined,
+          category_name: r.category_name,
+        });
+      }
+    }
+
+    if (include("visual")) {
+      let sql;
+      let params = [];
+      if (hasTerm) {
+        sql = `
+          SELECT w.id, w.title, w.translate, w.dictionary_id,
+            d.name AS dict_name,
+            (SELECT COUNT(*) FROM likes l WHERE l.interactive_word_id = w.id) AS likes_count
+          FROM interactive_words w
+          JOIN interactive_dictionaries d ON w.dictionary_id = d.id
+          WHERE (w.title LIKE ? OR w.translate LIKE ?)
+          ORDER BY w.id DESC
+          LIMIT ${searchLimit}`;
+        params = [like, like];
+      } else {
+        sql = `
+          SELECT w.id, w.title, w.translate, w.dictionary_id,
+            d.name AS dict_name,
+            (SELECT COUNT(*) FROM likes l WHERE l.interactive_word_id = w.id) AS likes_count
+          FROM interactive_words w
+          JOIN interactive_dictionaries d ON w.dictionary_id = d.id
+          ORDER BY w.id DESC
+          LIMIT ${browsePerSource}`;
+      }
+      const rows = await queryAsync(sql, params);
+      for (const r of rows) {
+        out.push({
+          source: "visual",
+          id: r.id,
+          title: r.title,
+          translate: r.translate || "",
+          category_name: r.dict_name ? `Визуальный: ${r.dict_name}` : "Визуальный словарь",
+          likes: Number(r.likes_count) || 0,
+          dictionary_id: r.dictionary_id,
+        });
+      }
+    }
+
+    if (include("historical")) {
+      let sql;
+      let params = [];
+      if (hasTerm) {
+        sql = `
+          SELECT id, headword_ru AS title, equivalent_fa AS translate,
+            COALESCE(date_gregorian, date_solar, '') AS dates
+          FROM historical_terms
+          WHERE (headword_ru LIKE ? OR equivalent_fa LIKE ? OR interpretation LIKE ?)
+          ORDER BY sort_index, headword_ru
+          LIMIT ${searchLimit}`;
+        params = [like, like, like];
+      } else {
+        sql = `
+          SELECT id, headword_ru AS title, equivalent_fa AS translate,
+            COALESCE(date_gregorian, date_solar, '') AS dates
+          FROM historical_terms
+          ORDER BY id DESC
+          LIMIT ${browsePerSource}`;
+      }
+      const rows = await queryAsync(sql, params);
+      for (const r of rows) {
+        out.push({
+          source: "historical",
+          id: r.id,
+          title: r.title,
+          translate: r.translate || "",
+          category_name: "Исторический",
+          transcription: r.dates || undefined,
+        });
+      }
+    }
+
+    res.json(out);
+  } catch (err) {
+    console.error("/dictionaries/words error:", err);
+    res.status(500).json({ error: "Database error" });
+  }
+};
 
 const app = express(); //فانکشن اکسپرس رو که اجرا میکنیم ، یه آبجکت تحویل میده که نقش وب سرور رو داره
 const port = 3008;
 
 // Middleware
 app.use(bodyParser.json());
-app.use(cors()); //اجازه میدی ریکویست از دامنه های دیگه هم بیاد
+app.use(
+  cors({
+    origin: true,
+    credentials: true,
+    methods: ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization", "X-Requested-With"],
+  })
+);
+
+// Проверка, что поднят именно этот API (если 404 — на :3008 слушает другой процесс)
+app.get("/api/ping", (req, res) => {
+  res.json({ ok: true, service: "lexoverse", version: 1 });
+});
 
 //اگه لوکال هاست رو با آدرس پایین و متد "گت" صدا بزنه، من فانکشن نوشته شده رو اجرا میکنم
 // Routes
 app.get("/search", (req, res) => {
-  const searchTerm = req.query.term; //localhost/search?term=book    searchterm=book
+  const searchTerm = req.query.term;
+  if (searchTerm == null || String(searchTerm).trim() === "") {
+    return res.json([]);
+  }
+  const like = `%${String(searchTerm).trim()}%`;
   db.query(
-    `SELECT * FROM normalwords WHERE title like "%${searchTerm}%"`,
+    `SELECT * FROM normalwords WHERE title LIKE ? OR translate LIKE ?`,
+    [like, like],
     (err, results) => {
-      //ترم رو هرجای کلمه که پیدا کردی نشون بده
-      if (err) throw err; // دیبی. کوئری خودش یک متدی از آبجکت دیبی هستش که دوتا ورودی داره
-      //queryString and callback Function
-
-      res.json(results); //نتیجه یرای کاربر ارسال میشه
+      if (err) {
+        console.error("search error:", err);
+        return res.status(500).json({ error: "Database error" });
+      }
+      res.json(results);
     }
   );
 });
+
+// GET /dictionaries/words + резервный путь (если прокси/старый клиент мешает основному URL)
+app.get("/dictionaries/words", dictionariesWordsHandler);
+app.get("/api/dictionaries-words", dictionariesWordsHandler);
 
 //endPoint=adress
 app.get("/categories", (req, res) => {
@@ -196,9 +420,14 @@ app.post("/signup", async (req, res) => {
   if (!displayName || !email || !password) {
     return res.status(400).json({ error: "All fields are required" });
   }
-  // Check if user already exists
-  const checkUserQuery = "SELECT * FROM users WHERE email = ?";
-  db.query(checkUserQuery, [email], async (error, results) => {
+  const emailNorm = normalizeEmail(email);
+  if (!emailNorm) {
+    return res.status(400).json({ error: "Invalid email" });
+  }
+  // Check if user already exists (учёт старых записей с другим регистром/пробелами)
+  const checkUserQuery =
+    "SELECT id FROM users WHERE LOWER(TRIM(email)) = ? LIMIT 1";
+  db.query(checkUserQuery, [emailNorm], async (error, results) => {
     if (error) {
       console.error("Database query error:", error);
       return res.status(500).json({ error: "Database error" });
@@ -210,21 +439,38 @@ app.post("/signup", async (req, res) => {
         .status(409)
         .json({ error: "User with this email already exists" });
     } else {
-      // Hash the password
-      const hashedPassword = await bcrypt.hash(password, 10);
+      const passwordStr = String(password).trim();
+      if (passwordStr.length < 6) {
+        return res.status(400).json({ error: "Пароль не короче 6 символов" });
+      }
+      const hashedPassword = await bcrypt.hash(passwordStr, 10);
       //رفت واسه ساخت یوزر
       // Proceed to create the user
       const query =
         "INSERT INTO users (display_name, email, password, role, avatar) VALUES (?, ?, ?, ?, ?)";
       db.query(
         query,
-        [displayName, email, hashedPassword, 2, 1],
-        (error, results) => {
+        [displayName.trim(), emailNorm, hashedPassword, 2, 1],
+        (error, insertResult) => {
           if (error) {
             console.error("Error inserting user:", error);
             return res.status(500).json({ error: "Database error" });
           }
-          res.status(201).json({ message: "User created successfully" });
+          const newId = insertResult.insertId;
+          const sel = `SELECT u.id, u.display_name AS name, r.name AS user_role
+            FROM users u LEFT JOIN roles r ON r.id = u.role WHERE u.id = ?`;
+          db.query(sel, [newId], (e2, rows) => {
+            if (e2 || !rows || !rows.length) {
+              return res.status(201).json({ message: "User created successfully" });
+            }
+            const u = rows[0];
+            const token = signToken(u);
+            res.status(201).json({
+              message: "User created successfully",
+              token,
+              user: { id: u.id, name: u.name, user_role: u.user_role },
+            });
+          });
         }
       );
     }
@@ -234,13 +480,19 @@ app.post("/signup", async (req, res) => {
 // Login Endpoint
 app.post("/login", (req, res) => {
   const { email, password } = req.body;
+  const emailNorm = normalizeEmail(email);
+  const passwordStr =
+    password == null ? "" : String(password).trim();
+  if (!emailNorm || passwordStr === "") {
+    return res.status(400).json({ error: "Укажите почту и пароль" });
+  }
 
   const query = `SELECT u.id, u.display_name as name, r.name as user_role, a.url as avatar_url, u.password
     FROM users u
     LEFT JOIN roles r ON r.id = u.role
     LEFT JOIN avatars a ON a.id = u.avatar
-    WHERE u.email = ?`;
-  db.query(query, [email], async (error, results) => {
+    WHERE LOWER(TRIM(u.email)) = ?`;
+  db.query(query, [emailNorm], async (error, results) => {
     if (error) {
       console.error("Database query error:", error);
       return res.status(500).json({ error: "Database error" });
@@ -248,106 +500,45 @@ app.post("/login", (req, res) => {
 
     if (results.length > 0) {
       const user = results[0];
-
-      // Compare the password with the hashed password in the database
-      const match = await bcrypt.compare(password, user.password);
+      const match = await verifyPassword(passwordStr, user.password);
       if (match) {
-        // Authentication successful
-        res.status(200).json({ message: "Login successful", user });
+        const { password: _pw, ...safeUser } = user;
+        const token = signToken(safeUser);
+        res.status(200).json({
+          message: "Вход выполнен",
+          user: safeUser,
+          token,
+        });
       } else {
-        // Invalid password
-        res.status(401).json({ error: "Invalid credentials" });
+        res.status(401).json({ error: "Неверный пароль" });
       }
     } else {
-      // User not found
-      res.status(404).json({ error: "User not found" });
+      res.status(404).json({ error: "Пользователь с такой почтой не найден" });
     }
   });
 });
 
-// Login Endpoint
-app.post("/fetchuser", async (req, res) => {
-  const { userId } = req.body;
+// Текущий пользователь по JWT (предпочтительно)
+app.get("/auth/me", requireAuth, (req, res) => {
+  loadUserProfile(req.auth.sub, (error, user) => {
+    if (error) {
+      console.error("loadUserProfile:", error);
+      return res.status(500).json({ error: "Database error" });
+    }
+    if (!user) return res.status(404).json({ error: "User not found" });
+    res.json({ user });
+  });
+});
 
-  const query = `
-  SELECT 
-    u.id, 
-    u.display_name AS name, 
-    r.name AS user_role, 
-    a.url AS avatar_url,
-    nw.id AS visual_word_id,
-    nw.title AS visual_word_title,
-    nw.translate AS visual_word_translate,
-    nw.image AS visual_word_image,
-    idic.id AS interactive_dictionary_id,
-    idic.name AS interactive_dictionary_name,
-    cdic.id AS clickable_dictionary_id,
-    cdic.title AS clickable_dictionary_name,
-    cdic.imageSrc AS clickable_dictionary_imageSrc,
-    iw.id AS interactive_word_id,
-    iw.title AS interactive_word_title,
-    iw.translate AS interactive_word_translation,
-    iw.image AS interactive_word_image,
-    lid.id AS like_id
-  FROM users u
-  LEFT JOIN roles r ON r.id = u.role
-  LEFT JOIN avatars a ON a.id = u.avatar
-  LEFT JOIN likes lid ON lid.user_id = u.id
-  LEFT JOIN normalwords nw ON nw.id = lid.visual_word_id
-  LEFT JOIN interactive_dictionaries idic ON idic.id = lid.interactive_dictionary_id
-  LEFT JOIN clickable_dictionary cdic ON cdic.id = lid.clickable_dictionary_id
-  LEFT JOIN interactive_words iw ON iw.id = lid.interactive_word_id
-  WHERE u.id = ?`;
-
-  db.query(query, [userId], (error, results) => {
+// Совместимость: POST с тем же телом, что раньше — теперь нужен заголовок Authorization
+app.post("/fetchuser", requireAuth, (req, res) => {
+  loadUserProfile(req.auth.sub, (error, user) => {
     if (error) {
       console.error("Database query error:", error);
       return res.status(500).json({ error: "Database error" });
     }
-
-    if (results.length > 0) {
-      const user = results[0];
-      const likedItems = {
-        visualWords: results
-          .filter((row) => row.visual_word_id)
-          .map((row) => ({
-            likeId: row.like_id,
-            wordId: row.visual_word_id,
-            title: row.visual_word_title,
-            translate: row.visual_word_translate,
-            image: row.visual_word_image,
-          })),
-        interactiveDictionaries: results
-          .filter((row) => row.interactive_dictionary_id)
-          .map((row) => ({
-            likeId: row.like_id,
-            dictionaryId: row.interactive_dictionary_id,
-            dictionaryName: row.interactive_dictionary_name,
-            
-          })),
-        interactiveWords: results
-          .filter((row) => row.interactive_word_id)
-          .map((row) => ({
-            likeId: row.like_id,
-            wordId: row.interactive_word_id,
-            wordTitle: row.interactive_word_title,
-            translate: row.interactive_word_translation,
-            image: row.interactive_word_image,
-          })),
-        clickableDictionaries: results
-          .filter((row) => row.clickable_dictionary_id)
-          .map((row) => ({
-            likeId: row.like_id,
-            dictionaryId: row.clickable_dictionary_id,
-            dictionaryName: row.clickable_dictionary_name,
-            imageSrc: row.clickable_dictionary_imageSrc,
-          })),
-      };
-      user.likedItems = likedItems;
-      res.status(200).json({ message: "User fetched successfully", user });
-    } else {
-      res.status(404).json({ error: "User not found" });
-    }
+    if (!user) return res.status(404).json({ error: "User not found" });
+    res.status(200).json({ message: "User fetched successfully", user });
   });
 });
 
@@ -403,6 +594,8 @@ app.get("/visualword", (req, res) => {
 // Add Noraml Word Endpoint
 app.post(
   "/addnormalword",
+  // requireAuth,
+  // requireAdmin,
   multer({
     storage: multer.diskStorage({
       destination: (req, file, cb) => {
@@ -463,6 +656,8 @@ app.post(
 // Add Interactive Word Endpoint
 app.post(
   "/addinteractiveword",
+  requireAuth,
+  requireAdmin,
   multer({
     storage: multer.diskStorage({
       destination: (req, file, cb) => {
@@ -509,6 +704,8 @@ app.post(
 // Add Normal word category
 app.post(
   "/addcategory",
+  requireAuth,
+  requireAdmin,
   multer({
     storage: multer.diskStorage({
       destination: (req, file, cb) => {
@@ -550,6 +747,8 @@ app.post(
 // Add interactive word dictionary
 app.post(
   "/addinteractivedictionary",
+  requireAuth,
+  requireAdmin,
   multer({
     storage: multer.diskStorage({
       destination: (req, file, cb) => {
@@ -589,9 +788,9 @@ app.post(
   }
 );
 
-app.post("/like", (req, res) => {
+app.post("/like", requireAuth, requireAdmin, (req, res) => {
+  const userId = req.auth.sub;
   const {
-    userId,
     visualWordId,
     interactiveDictionaryId,
     clickable_dictionary_id,
@@ -607,10 +806,10 @@ app.post("/like", (req, res) => {
     checkLikeQuery,
     [
       userId,
-      visualWordId,
-      interactiveDictionaryId,
-      clickable_dictionary_id,
-      interactive_word_id,
+      visualWordId || null,
+      interactiveDictionaryId || null,
+      clickable_dictionary_id || null,
+      interactive_word_id || null,
     ],
     (err, results) => {
       if (err) {
@@ -631,10 +830,10 @@ app.post("/like", (req, res) => {
         insertLikeQuery,
         [
           userId,
-          visualWordId,
-          interactiveDictionaryId,
-          clickable_dictionary_id,
-          interactive_word_id,
+          visualWordId || null,
+          interactiveDictionaryId || null,
+          clickable_dictionary_id || null,
+          interactive_word_id || null,
         ],
         (err, result) => {
           if (err) {
@@ -650,18 +849,30 @@ app.post("/like", (req, res) => {
   );
 });
 
-app.delete("/dislike/:id", (req, res) => {
+app.delete("/dislike/:id", requireAuth, (req, res) => {
   const likeId = req.params.id;
+  const uid = req.auth.sub;
+  const role = req.auth.role;
 
-  const deleteLikeQuery = `
-    DELETE FROM likes WHERE id = ?`;
-
-  db.query(deleteLikeQuery, [likeId], (err) => {
+  db.query("SELECT user_id FROM likes WHERE id = ?", [likeId], (err, rows) => {
     if (err) {
       console.error(err);
       return res.status(500).json({ error: "Database error" });
     }
-    res.status(200).json({ message: "Disliked successfully" });
+    if (!rows.length) {
+      return res.status(404).json({ error: "Like not found" });
+    }
+    if (role !== "admin" && rows[0].user_id !== uid) {
+      return res.status(403).json({ error: "Forbidden" });
+    }
+    const deleteLikeQuery = `DELETE FROM likes WHERE id = ?`;
+    db.query(deleteLikeQuery, [likeId], (delErr) => {
+      if (delErr) {
+        console.error(delErr);
+        return res.status(500).json({ error: "Database error" });
+      }
+      res.status(200).json({ message: "Disliked successfully" });
+    });
   });
 });
 
@@ -757,7 +968,7 @@ app.get("/aerospace/terms", (req, res) => {
   });
 });
 
-app.post("/aerospace/term", (req, res) => {
+app.post("/aerospace/term", requireAuth, requireAdmin, (req, res) => {
   const { term_ru, term_en, term_fa, definition_ru, definition_en, definition_fa, category_id, part_of_speech, phonetic_ru, phonetic_en, examples } = req.body;
   if (!term_ru) {
     return res.status(400).json({ error: "term_ru обязателен" });
@@ -788,7 +999,7 @@ app.post("/aerospace/term", (req, res) => {
   );
 });
 
-app.post("/aerospace/category", (req, res) => {
+app.post("/aerospace/category", requireAuth, requireAdmin, (req, res) => {
   const { name_ru, name_en, name_fa, sort_order } = req.body;
   if (!name_ru) {
     return res.status(400).json({ error: "name_ru обязателен" });
@@ -848,7 +1059,7 @@ const historicalUpload = multer({
   { name: "media", maxCount: 20 },
 ]);
 
-app.post("/historical/term", historicalUpload, (req, res) => {
+app.post("/historical/term", requireAuth, requireAdmin, historicalUpload, (req, res) => {
   const {
     headword_ru,
     equivalent_fa,
@@ -1080,10 +1291,11 @@ app.get("/historical/timeline-periods", (req, res) => {
 });
 
 // Change Password Endpoint
-app.post("/change-password", async (req, res) => {
-  const { userId, currentPassword, newPassword } = req.body;
+app.post("/change-password", requireAuth, async (req, res) => {
+  const userId = req.auth.sub;
+  const { currentPassword, newPassword } = req.body;
 
-  if (!userId || !currentPassword || !newPassword) {
+  if (!currentPassword || !newPassword) {
     return res.status(400).json({ error: "All fields are required." });
   }
 
@@ -1102,16 +1314,13 @@ app.post("/change-password", async (req, res) => {
 
     const user = results[0];
 
-    // Compare the provided current password with the hashed password in the database
-    const match = await bcrypt.compare(currentPassword, user.password);
+    const match = await verifyPassword(currentPassword, user.password);
     if (!match) {
       return res.status(400).json({ error: "Current password is incorrect." });
     }
 
-    // Hash the new password
     const hashedNewPassword = await bcrypt.hash(newPassword, 10);
 
-    // Update the password in the database
     const updateQuery = `UPDATE users SET password = ? WHERE id = ?`;
 
     db.query(updateQuery, [hashedNewPassword, userId], (updateError) => {
@@ -1126,7 +1335,7 @@ app.post("/change-password", async (req, res) => {
 });
 
 // Endpoint for admin to update a user's password
-app.post("/admin-change-password", async (req, res) => {
+app.post("/admin-change-password", requireAuth, requireAdmin, async (req, res) => {
   const { userId, newPassword } = req.body;
 
   if (!userId || !newPassword) {
@@ -1152,7 +1361,7 @@ app.post("/admin-change-password", async (req, res) => {
 });
 
 // Endpoint for admin to change a user's role
-app.post("/change-role", (req, res) => {
+app.post("/change-role", requireAuth, requireAdmin, (req, res) => {
   const { userId, newRole } = req.body;
 
   if (!userId || !newRole) {
@@ -1226,11 +1435,12 @@ function updateUserRole(userId, roleId, res) {
 }
 
 // Update user profile (display name, optional password)
-app.put("/update-profile", async (req, res) => {
-  const { userId, display_name, currentPassword, newPassword } = req.body;
+app.put("/update-profile", requireAuth, async (req, res) => {
+  const userId = req.auth.sub;
+  const { display_name, currentPassword, newPassword } = req.body;
 
-  if (!userId || !display_name) {
-    return res.status(400).json({ error: "userId and display_name are required." });
+  if (!display_name) {
+    return res.status(400).json({ error: "display_name is required." });
   }
 
   try {
@@ -1244,7 +1454,7 @@ app.put("/update-profile", async (req, res) => {
         if (results.length === 0) {
           return res.status(404).json({ error: "User not found." });
         }
-        const match = await bcrypt.compare(currentPassword, results[0].password);
+        const match = await verifyPassword(currentPassword, results[0].password);
         if (!match) {
           return res.status(400).json({ error: "Current password is incorrect." });
         }
@@ -1275,11 +1485,8 @@ app.put("/update-profile", async (req, res) => {
 });
 
 // Get user's own questions and questions they replied to (with all replies for building tree)
-app.get("/my-questions", (req, res) => {
-  const userId = req.query.userId;
-  if (!userId) {
-    return res.status(400).json({ error: "userId is required." });
-  }
+app.get("/my-questions", requireAuth, (req, res) => {
+  const userId = req.auth.sub;
 
   const myQuestionsQuery = `
     SELECT q.id, q.comment, q.parent_id, q.user_id, u.display_name
@@ -1372,7 +1579,7 @@ app.get("/my-questions", (req, res) => {
 });
 
 // Add endpoint to fetch all users
-app.get("/users", (req, res) => {
+app.get("/users", requireAuth, requireAdmin, (req, res) => {
   const query = `SELECT u.id, u.display_name, u.email, u.role, r.name AS user_role FROM users u
   LEFT JOIN roles r ON r.id = u.role`;
 
@@ -1402,11 +1609,12 @@ app.get("/questions", (req, res) => {
   });
 });
 
-// Post a new question or reply
-app.post("/questions", (req, res) => {
-  const { comment, parent_id, user_id } = req.body;
-  if (!comment || !user_id) {
-    return res.status(400).json({ error: "Comment and user_id are required." });
+// Post a new question or reply (только администратор)
+app.post("/questions", requireAuth, requireAdmin, (req, res) => {
+  const user_id = req.auth.sub;
+  const { comment, parent_id } = req.body;
+  if (!comment) {
+    return res.status(400).json({ error: "Comment is required." });
   }
   const query = `
     INSERT INTO questions (comment, parent_id, user_id)
@@ -1451,10 +1659,11 @@ app.get("/tests/grammar/questions", (req, res) => {
   });
 });
 
-app.post("/tests/grammar/answer", (req, res) => {
-  const { userId, liked_questions, questions, answers, answers_result } = req.body;
-  if (!userId || !questions || !answers || !answers_result) {
-    return res.status(400).json({ error: "userId, questions, answers, answers_result required" });
+app.post("/tests/grammar/answer", requireAuth, (req, res) => {
+  const userId = req.auth.sub;
+  const { liked_questions, questions, answers, answers_result } = req.body;
+  if (!questions || !answers || !answers_result) {
+    return res.status(400).json({ error: "questions, answers, answers_result required" });
   }
   const now = new Date().toISOString().slice(0, 19).replace("T", " ");
   db.query(
@@ -1497,10 +1706,11 @@ app.get("/tests/reading/text/:id", (req, res) => {
   });
 });
 
-app.post("/tests/reading/answer", (req, res) => {
-  const { userId, text_id, reading_answers, interactive_answers, liked } = req.body;
-  if (!userId || !text_id) {
-    return res.status(400).json({ error: "userId and text_id required" });
+app.post("/tests/reading/answer", requireAuth, (req, res) => {
+  const userId = req.auth.sub;
+  const { text_id, reading_answers, interactive_answers, liked } = req.body;
+  if (!text_id) {
+    return res.status(400).json({ error: "text_id required" });
   }
   const now = new Date().toISOString().slice(0, 19).replace("T", " ");
   db.query(
@@ -1514,6 +1724,73 @@ app.post("/tests/reading/answer", (req, res) => {
       res.status(201).json({ message: "Saved", id: result.insertId });
     }
   );
+});
+
+// Получить сохраненные результаты пользователя (последние: грамматика + чтение)
+app.get("/tests/my-results", requireAuth, (req, res) => {
+  const userId = req.auth.sub;
+
+  const safeParse = (v) => {
+    if (v == null) return null;
+    try {
+      if (typeof v === "string") return JSON.parse(v);
+      return v;
+    } catch {
+      return null;
+    }
+  };
+
+  const grammarQuery =
+    "SELECT answers_result, created_at FROM grammer_answers WHERE user_id = ? ORDER BY created_at DESC LIMIT 1";
+  const readingQuery =
+    "SELECT reading_answers, created_at FROM reading_answers WHERE user_id = ? ORDER BY created_at DESC LIMIT 1";
+
+  db.query(grammarQuery, [userId], (err, grammarRows) => {
+    if (err) {
+      console.error("Failed to load grammar my-results:", err);
+      return res.status(500).json({ error: "Database error" });
+    }
+
+    db.query(readingQuery, [userId], (err2, readingRows) => {
+      if (err2) {
+        console.error("Failed to load reading my-results:", err2);
+        return res.status(500).json({ error: "Database error" });
+      }
+
+      let grammar = null;
+      if (grammarRows && grammarRows.length > 0) {
+        const parsed = safeParse(grammarRows[0].answers_result);
+        if (parsed) {
+          grammar = {
+            ...parsed,
+            updatedAt: grammarRows[0].created_at,
+          };
+        }
+      }
+
+      let reading = null;
+      if (readingRows && readingRows.length > 0) {
+        const parsed = safeParse(readingRows[0].reading_answers);
+        const items = Array.isArray(parsed) ? parsed : [];
+        const total = items.length;
+        const correctCount = items.filter((x) => x && x.is_correct === true).length;
+        const percent = total > 0 ? Math.round((correctCount / total) * 100) : undefined;
+
+        reading = {
+          percent,
+          correctCount,
+          total,
+          updatedAt: readingRows[0].created_at,
+        };
+      }
+
+      res.json({
+        grammar,
+        reading,
+        hasAny: Boolean(grammar || reading),
+      });
+    });
+  });
 });
 
 // ============ Articles API ============
@@ -1643,10 +1920,93 @@ app.post("/articles/:id/download", (req, res) => {
   });
 });
 
+// Скачать статью как файл (HTML или TXT).
+// В базе пока нет PDF-файлов, поэтому отдаем содержимое статьи в виде документа.
+app.get("/articles/:id/file", (req, res) => {
+  const id = parseInt(req.params.id);
+  if (!id) return res.status(400).json({ error: "Invalid id" });
+
+  const format = String(req.query.format || "html").toLowerCase();
+
+  db.query(
+    "SELECT id, title, authors, year, summary, abstract, keywords FROM articles WHERE id = ?",
+    [id],
+    (err, rows) => {
+      if (err) {
+        console.error("Article file error:", err);
+        return res.status(500).json({ error: "Database error" });
+      }
+      if (!rows || rows.length === 0) return res.status(404).json({ error: "Article not found" });
+
+      const a = rows[0];
+      const safeTitle = String(a.title || "article")
+        .replace(/[\\/:*?"<>|]+/g, "_")
+        .replace(/\s+/g, " ")
+        .trim()
+        .slice(0, 120);
+
+      const yearSuffix = a.year ? ` (${a.year})` : "";
+
+      if (format === "txt" || format === "text") {
+        const parts = [
+          `${a.title || "Статья"}${yearSuffix}`,
+          a.authors ? String(a.authors) : "",
+          "",
+          a.summary ? `Аннотация (кратко)\n\n${a.summary}` : "",
+          a.abstract ? `Аннотация\n\n${a.abstract}` : "",
+          a.keywords ? `Ключевые слова\n\n${a.keywords}` : "",
+        ].filter((x) => String(x).trim() !== "");
+
+        const txt = parts.join("\n\n");
+        res.setHeader("Content-Type", "text/plain; charset=utf-8");
+        res.setHeader("Content-Disposition", `attachment; filename="${safeTitle}.txt"`);
+        return res.send(txt);
+      }
+
+      const esc = (s) =>
+        String(s || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+
+      const html = `<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>${esc(a.title || "Статья")}</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; padding: 32px; max-width: 980px; margin: 0 auto; line-height: 1.6; color: #111; }
+    h1 { font-size: 28px; margin: 0 0 8px; }
+    .meta { color: #444; margin-bottom: 24px; }
+    h2 { margin-top: 28px; font-size: 18px; }
+    .block { white-space: pre-wrap; }
+    .hr { height: 1px; background: #eee; margin: 20px 0; }
+  </style>
+</head>
+<body>
+  <h1>${esc(a.title || "Статья")}${esc(yearSuffix)}</h1>
+  <div class="meta">${esc(a.authors || "")}</div>
+  <div class="hr"></div>
+  ${a.summary ? `<h2>Аннотация (кратко)</h2><div class="block">${esc(a.summary)}</div>` : ""}
+  ${a.abstract ? `<h2>Аннотация</h2><div class="block">${esc(a.abstract)}</div>` : ""}
+  ${a.keywords ? `<h2>Ключевые слова</h2><div class="block">${esc(a.keywords)}</div>` : ""}
+</body>
+</html>`;
+
+      res.setHeader("Content-Type", "text/html; charset=utf-8");
+      res.setHeader("Content-Disposition", `attachment; filename="${safeTitle}.html"`);
+      return res.send(html);
+    }
+  );
+});
+
 // Start the server
 const seedThematic = require("./seedThematicDictionaries");
 app.listen(port, () => {
   console.log(`Server running on http://localhost:${port}`);
+  console.log("Dictionaries API: GET /dictionaries/words, GET /api/dictionaries-words");
   seedThematic.run();
 });
 

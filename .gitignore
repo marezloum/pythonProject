@@ -1,3 +1,6 @@
 */node_modules/
 client/node_modules/
 server/node_modules/
+
+# Windows reserved device name; a real file named nul breaks git index
+/nul

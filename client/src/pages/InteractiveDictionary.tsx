@@ -7,7 +7,8 @@ import { InteractiveDictionary } from "../store/interactiveDictionariesSlice";
 import "./InteractiveDictionary.scss";
 import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "../store/store";
-import { setUser, updateLikedItems } from "../store/userSlice";
+import { updateLikedItems } from "../store/userSlice";
+import { useUiLanguage, uiLangToSpeechLang } from "../hooks/useUiLanguage";
 
 type InteractiveWord = {
   id: number;
@@ -26,11 +27,12 @@ function InteractiveDictionaryPage() {
   const [words, setWords] = useState<InteractiveWord[]>([]);
   const [activeWordId, setActiveWordId] = useState<number | null>(null);
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
-  const [dictionaryLikeId, setDictionaryLikedId] = useState(0);
-
-  const { id: userId, likedItems } = useSelector(
+  const { id: userId, likedItems, user_role } = useSelector(
     (state: RootState) => state.user
   );
+  const [uiLang] = useUiLanguage();
+  const speechLang = uiLangToSpeechLang(uiLang);
+  const canLike = Boolean(userId && user_role === "admin");
 
   const fetchDictionary = useCallback(async () => {
     try {
@@ -45,12 +47,6 @@ function InteractiveDictionaryPage() {
         (a, b) => a.title.charCodeAt(0) - b.title.charCodeAt(0)
       );
       setWords(sortedWords);
-      if (userId) {
-        const likeRecord = likedItems.visualWords.find(
-          (w) => w.wordId === dictionary.id
-        );
-        setDictionaryLikedId(likeRecord ? likeRecord.likeId : 0);
-      }
     } catch (error) {
       console.error("Error fetching results", error);
     }
@@ -62,7 +58,7 @@ function InteractiveDictionaryPage() {
 
   const handleImageClick = (id: number, text: string) => {
     setActiveWordId(id);
-    speak(text, "ru-RU"); // Play audio when clicking the image
+    speak(text, speechLang); // Play audio when clicking the image
   };
 
   useEffect(() => {
@@ -83,31 +79,8 @@ function InteractiveDictionaryPage() {
     }
     window.speechSynthesis.speak(utterance);
   };
-  const toggleDictionaryLike = async () => {
-    if (userId) {
-      try {
-        if (dictionaryLikeId) {
-          // remove like
-          const response = await axios.delete(
-            `http://localhost:3008/dislike/${dictionaryLikeId}`
-          );
-
-          setDictionaryLikedId(0);
-        } else {
-          // like it
-          const response = await axios.post("http://localhost:3008/like", {
-            userId,
-            interactiveDictionaryId: dictionary.id,
-          });
-          setDictionaryLikedId(response.data.likeId);
-        }
-      } catch (error) {
-        console.error("Error fetching data", error);
-      }
-    }
-  };
   const toggleWordLike = async (wordId: number) => {
-    if (userId) {
+    if (canLike) {
       try {
         const isLiked = likedItems.interactiveWords.some(
           (like) => like.wordId === wordId
@@ -139,7 +112,6 @@ function InteractiveDictionaryPage() {
         } else {
           // Add like
           const response = await axios.post("http://localhost:3008/like", {
-            userId,
             interactive_word_id: wordId,
           });
           const likedWord = words.find((w) => w.id === wordId);
@@ -171,14 +143,6 @@ function InteractiveDictionaryPage() {
     <div className="container interactive-dictionary">
       <div className="title">
         <h2>{dictionary.name}</h2>
-        {/* {userId && (
-          <div
-            className={`like ${Boolean(dictionaryLikeId) ? "liked" : ""}`}
-            onClick={() => toggleDictionaryLike()}
-          >
-            <i className="fa-solid fa-heart"></i>
-          </div>
-        )} */}
       </div>
       <div className="content">
         <div className="images">
@@ -206,19 +170,31 @@ function InteractiveDictionaryPage() {
                   <span className={activeWordId === word.id ? "active" : ""}>
                     <div className="title">
                       {word.title}
-                      <button onClick={() => speak(word.title, "ru-RU")}>
+                      <button onClick={() => speak(word.title, speechLang)}>
                         <FontAwesomeIcon icon={faVolumeHigh} />
                       </button>
                     </div>
                     <div className="transalte">{word.translate}</div>
 
-                    <div
-                      className={`like ${isLiked ? "liked" : ""}`}
-                      onClick={() => toggleWordLike(word.id)}
-                    >
-                      <i className="fa-solid fa-heart"></i>
-                      <span className="likes-count">{word.likes_count}</span>
-                    </div>
+                    {canLike ? (
+                      <div
+                        className={`like ${isLiked ? "liked" : ""}`}
+                        onClick={() => toggleWordLike(word.id)}
+                        role="button"
+                        tabIndex={0}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter" || e.key === " ") toggleWordLike(word.id);
+                        }}
+                      >
+                        <i className="fa-solid fa-heart"></i>
+                        <span className="likes-count">{word.likes_count}</span>
+                      </div>
+                    ) : (
+                      <div className="like like-readonly">
+                        <i className="fa-solid fa-heart" aria-hidden />
+                        <span className="likes-count">{word.likes_count}</span>
+                      </div>
+                    )}
                   </span>
                 </div>
               );

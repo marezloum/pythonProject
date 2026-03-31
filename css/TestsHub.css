@@ -1,0 +1,279 @@
+@charset "UTF-8";
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap");
+/* Хаб /tests — как newIndexMinimalist + круг прогресса (адаптация landing tests-circle) */
+.tests-m3 {
+  --color-dictionaries: #bee9dd;
+  --color-dictionaries-light: #e8f7f3;
+  --color-dictionaries-dark: #7db8a8;
+  --color-tests: #ffefae;
+  --color-games: #ffd0e3;
+  --color-courses: #cdd6f6;
+  --color-articles: #ffd4b4;
+  --color-text-primary: #1a1a1a;
+  --color-text-secondary: #5f6368;
+  --color-background: #f8f9fa;
+  --color-surface: #ffffff;
+  --color-border: rgba(0, 0, 0, 0.08);
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --shadow-card-hover: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --radius-card: 16px;
+  --radius-btn: 12px;
+  /* r=90 → C≈565.48; для 80% заполнения дуги: итоговый offset = 0.2×C */
+  --tests-circle-c: 565.48;
+  --tests-ring: #e8dfc4;
+  --tests-ring-fill: #b8860b;
+  font-family: "Manrope", sans-serif;
+  background: var(--color-background);
+  min-height: calc(100vh - 200px);
+  overflow-x: hidden;
+  color: var(--color-text-primary);
+}
+
+.tests-m3__container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+/* Верхний блок: текст слева, круг справа (как на широком экране) */
+.tests-m3__intro {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3rem;
+  flex-wrap: wrap;
+  margin-bottom: 3rem;
+}
+
+/* Круг прогресса — логика как .tests-circle на Landing, стиль MD3 */
+.tests-m3-circle {
+  flex: 0 0 auto;
+  width: 200px;
+  height: 200px;
+  margin-left: auto;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tests-m3-circle__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.tests-m3-circle__track {
+  transition: none;
+}
+
+.tests-m3-circle__progress {
+  stroke-dasharray: var(--tests-circle-c);
+  /* Полностью скрыто: смещение на всю длину пути */
+  stroke-dashoffset: var(--tests-circle-c);
+  transition: stroke-dashoffset 1.2s ease-out;
+}
+
+.tests-m3-circle--animated .tests-m3-circle__progress {
+  stroke-dashoffset: calc(var(--tests-circle-c) * 0.2);
+}
+
+.tests-m3-circle__inner {
+  position: relative;
+  z-index: 1;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  letter-spacing: -0.02em;
+}
+
+.tests-m3__intro-text {
+  flex: 1;
+  min-width: 280px;
+  max-width: 640px;
+}
+
+.tests-m3__title {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 700;
+  color: var(--color-text-primary);
+  line-height: 1.25;
+  margin: 0 0 1rem;
+  letter-spacing: -0.02em;
+}
+
+.tests-m3__subtitle {
+  font-size: 1rem;
+  color: var(--color-text-secondary);
+  line-height: 1.65;
+  margin: 0 0 1.5rem;
+}
+
+.tests-m3__hero-buttons {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.tests-m3__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.875rem 1.5rem;
+  border-radius: var(--radius-btn);
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  border: 1px solid var(--color-border);
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.tests-m3__btn:focus-visible {
+  outline: 2px solid var(--color-text-primary);
+  outline-offset: 2px;
+}
+
+.tests-m3__btn-primary {
+  background: var(--color-tests);
+  color: var(--color-text-primary);
+  box-shadow: var(--shadow-card);
+}
+.tests-m3__btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.tests-m3__btn-secondary {
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  box-shadow: var(--shadow-card);
+}
+.tests-m3__btn-secondary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* Сетка карточек тестов */
+.tests-m3__cards-section {
+  margin-top: 0.5rem;
+}
+
+.tests-m3__cards-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.tests-m3__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 220px;
+  padding: 24px;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
+  text-decoration: none;
+  color: var(--color-text-primary);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.tests-m3__card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card-hover);
+}
+.tests-m3__card:focus-visible {
+  outline: 2px solid var(--color-text-primary);
+  outline-offset: 2px;
+}
+
+.tests-m3__card--tests {
+  background: var(--color-tests);
+}
+
+.tests-m3__card--highlight {
+  background: linear-gradient(180deg, var(--color-dictionaries-light) 0%, var(--color-surface) 100%);
+  border-color: var(--color-dictionaries-dark);
+}
+.tests-m3__card--highlight .tests-m3__card-title {
+  color: var(--color-text-primary);
+}
+
+.tests-m3__card-icon {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 1.5rem;
+  line-height: 1;
+  opacity: 0.9;
+}
+
+.tests-m3__card-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem;
+  margin-right: 2rem;
+}
+
+.tests-m3__card-description {
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+  flex: 1;
+  margin: 0;
+}
+
+.tests-m3__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 768px) {
+  .tests-m3__intro {
+    flex-direction: column;
+    text-align: center;
+  }
+  .tests-m3-circle {
+    margin-left: 0;
+  }
+  .tests-m3__intro-text {
+    max-width: 100%;
+  }
+  .tests-m3__hero-buttons {
+    justify-content: center;
+  }
+}
+@media (max-width: 480px) {
+  .tests-m3__container {
+    padding: 1.5rem 1rem 3rem;
+  }
+  .tests-m3__hero-buttons {
+    flex-direction: column;
+    width: 100%;
+  }
+  .tests-m3__btn {
+    width: 100%;
+  }
+  .tests-m3-circle {
+    margin: 0 auto;
+  }
+}

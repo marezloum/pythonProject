@@ -1,0 +1,15 @@
+/** Ключ хранения JWT (sessionStorage — очищается при закрытии вкладки) */
+export const AUTH_TOKEN_KEY = "lexoverse_token";
+
+export function getAuthToken(): string | null {
+  if (typeof sessionStorage === "undefined") return null;
+  return sessionStorage.getItem(AUTH_TOKEN_KEY);
+}
+
+export function setAuthToken(token: string): void {
+  sessionStorage.setItem(AUTH_TOKEN_KEY, token);
+}
+
+export function clearAuthToken(): void {
+  sessionStorage.removeItem(AUTH_TOKEN_KEY);
+}

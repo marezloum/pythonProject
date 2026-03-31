@@ -1,170 +1,344 @@
+@charset "UTF-8";
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap");
+/* Aerospace dictionary — Soft Minimalism + Material Design 3 (aligned with /dictionaries) */
 .aerospace-dictionary-page {
+  --color-dictionaries: #bee9dd;
+  --color-dictionaries-light: #e8f7f3;
+  --color-dictionaries-dark: #7db8a8;
+  --color-tests: #ffefae;
+  --color-games: #ffd0e3;
+  --color-courses: #cdd6f6;
+  --color-articles: #ffd4b4;
+  --color-text-primary: #1a1a1a;
+  --color-text-secondary: #5f6368;
+  --color-background: #f8f9fa;
+  --color-surface: #ffffff;
+  --color-border: rgba(0, 0, 0, 0.08);
+  --shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --shadow-soft-hover: 0 8px 24px rgba(0, 0, 0, 0.1);
+  --radius-card: 16px;
+  --radius-control: 12px;
+  --transition: 0.2s ease;
+  font-family: "Manrope", sans-serif;
   min-height: calc(100vh - 200px);
-  padding: 2rem 1rem;
-  background: #fffaf2;
+  padding: 2rem 1.5rem 4rem;
+  background: var(--color-background);
+  color: var(--color-text-primary);
+  overflow-x: hidden;
 }
 .aerospace-dictionary-page .container {
-  max-width: 1000px;
+  max-width: 1200px;
   margin: 0 auto;
 }
 .aerospace-dictionary-page .header {
+  background: var(--color-dictionaries);
+  border-radius: var(--radius-card);
+  padding: 48px 24px;
   margin-bottom: 2rem;
+  box-shadow: var(--shadow-soft);
 }
 .aerospace-dictionary-page .header .back-link {
-  display: inline-block;
-  color: #119da4;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--color-text-secondary);
   text-decoration: none;
-  margin-bottom: 0.5rem;
-  font-size: 0.9rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  border-radius: var(--radius-control);
+  transition: color var(--transition);
 }
 .aerospace-dictionary-page .header .back-link:hover {
-  color: #19647e;
+  color: var(--color-text-primary);
+}
+.aerospace-dictionary-page .header .back-link:focus-visible {
+  outline: 2px solid var(--color-text-primary);
+  outline-offset: 2px;
 }
 .aerospace-dictionary-page .header h1 {
-  font-size: 1.75rem;
-  color: #1f2041;
-  margin-bottom: 0.25rem;
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin: 0 0 0.5rem;
+  letter-spacing: -0.02em;
 }
 .aerospace-dictionary-page .header p {
-  color: #4a5c6c;
-  font-size: 0.95rem;
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 1rem;
+  line-height: 1.6;
+  max-width: 640px;
 }
 .aerospace-dictionary-page .content {
   display: flex;
   gap: 2rem;
   flex-wrap: wrap;
+  align-items: flex-start;
 }
 .aerospace-dictionary-page .sidebar {
-  flex: 0 0 220px;
-  width: 220px;
+  flex: 0 0 280px;
+  width: 280px;
+  position: sticky;
+  top: 1.5rem;
+  align-self: flex-start;
+  padding: 20px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-soft);
 }
 .aerospace-dictionary-page .sidebar .search-box {
-  margin-bottom: 1rem;
+  margin-bottom: 1.25rem;
 }
 .aerospace-dictionary-page .sidebar .search-box input {
   width: 100%;
-  padding: 0.5rem 0.75rem;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  font-size: 0.95rem;
+  box-sizing: border-box;
+  padding: 10px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  font-family: inherit;
+  font-size: 0.9375rem;
+  color: var(--color-text-primary);
+  background: var(--color-surface);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+.aerospace-dictionary-page .sidebar .search-box input::-moz-placeholder {
+  color: var(--color-text-secondary);
+}
+.aerospace-dictionary-page .sidebar .search-box input::placeholder {
+  color: var(--color-text-secondary);
+}
+.aerospace-dictionary-page .sidebar .search-box input:focus {
+  outline: none;
+  border-color: var(--color-dictionaries-dark);
+  box-shadow: 0 0 0 3px rgba(125, 184, 168, 0.25);
+}
+.aerospace-dictionary-page .sidebar .search-box input:focus-visible {
+  outline: 2px solid var(--color-text-primary);
+  outline-offset: 2px;
 }
 .aerospace-dictionary-page .sidebar .categories {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+  max-height: min(60vh, 480px);
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.aerospace-dictionary-page .sidebar .categories::-webkit-scrollbar {
+  width: 6px;
+}
+.aerospace-dictionary-page .sidebar .categories::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 999px;
 }
 .aerospace-dictionary-page .sidebar .categories button {
-  padding: 0.5rem 0.75rem;
-  border: 1px solid #eee;
-  background: #fff;
-  border-radius: 8px;
+  padding: 10px 14px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  border-radius: var(--radius-control);
   cursor: pointer;
   text-align: left;
-  font-size: 0.9rem;
-  transition: background 0.2s;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  transition: transform var(--transition), box-shadow var(--transition), background var(--transition), border-color var(--transition);
 }
 .aerospace-dictionary-page .sidebar .categories button:hover {
-  background: #f0f7fa;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 .aerospace-dictionary-page .sidebar .categories button.active {
-  background: #119da4;
-  color: #fff;
-  border-color: #119da4;
+  background: var(--color-dictionaries-light);
+  border-color: var(--color-dictionaries-dark);
+  color: var(--color-text-primary);
+}
+.aerospace-dictionary-page .sidebar .categories button:focus-visible {
+  outline: 2px solid var(--color-text-primary);
+  outline-offset: 2px;
 }
 .aerospace-dictionary-page .main-area {
   flex: 1;
-  min-width: 280px;
+  min-width: min(100%, 280px);
 }
 .aerospace-dictionary-page .terms-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.25rem;
+}
+.aerospace-dictionary-page .terms-list > p {
+  grid-column: 1/-1;
+  color: var(--color-text-secondary);
+  font-size: 0.9375rem;
+}
+.aerospace-dictionary-page .terms-list > p:first-child:not(.no-results) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 120px;
+  color: var(--color-text-secondary);
+  font-size: 0.9375rem;
+}
+.aerospace-dictionary-page .terms-list > p:first-child:not(.no-results)::before {
+  content: "";
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  margin-right: 0.5rem;
+  border: 2px solid transparent;
+  border-top-color: var(--color-dictionaries-dark);
+  border-radius: 50%;
+  animation: aerospace-spin 0.8s linear infinite;
+}
+@keyframes aerospace-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 .aerospace-dictionary-page .term-card {
-  padding: 1rem;
-  background: #fff;
-  border-radius: 12px;
-  border: 1px solid #eee;
+  padding: 1.25rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
   cursor: pointer;
-  transition: box-shadow 0.2s, transform 0.2s;
+  transition: transform var(--transition), box-shadow var(--transition);
+  box-shadow: var(--shadow-soft);
 }
 .aerospace-dictionary-page .term-card:hover {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-  transform: translateY(-2px);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-soft-hover);
+}
+.aerospace-dictionary-page .term-card:focus-visible {
+  outline: 2px solid var(--color-text-primary);
+  outline-offset: 2px;
 }
 .aerospace-dictionary-page .term-card .term-ru {
   font-weight: 600;
-  color: #1f2041;
-  margin-bottom: 0.25rem;
+  font-size: 1.0625rem;
+  color: var(--color-text-primary);
+  margin-bottom: 0.35rem;
 }
 .aerospace-dictionary-page .term-card .term-en {
-  font-size: 0.9rem;
-  color: #4a5c6c;
+  font-size: 0.9375rem;
+  color: var(--color-text-secondary);
+  margin-bottom: 0.2rem;
 }
 .aerospace-dictionary-page .term-card .term-fa {
-  font-size: 0.9rem;
-  color: #4b3f72;
-  margin-top: 0.25rem;
+  font-size: 0.9375rem;
+  color: var(--color-text-secondary);
+  margin-top: 0.35rem;
 }
 .aerospace-dictionary-page .term-detail {
-  padding: 2rem;
-  background: #fff;
-  border-radius: 16px;
-  border: 1px solid #eee;
+  padding: 24px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
   position: relative;
+  box-shadow: var(--shadow-soft);
 }
 .aerospace-dictionary-page .term-detail .close-detail {
   position: absolute;
   top: 1rem;
   right: 1rem;
-  background: none;
-  border: none;
-  font-size: 1.5rem;
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  font-size: 1.35rem;
+  line-height: 1;
   cursor: pointer;
-  color: #999;
+  color: var(--color-text-secondary);
+  transition: color var(--transition), background var(--transition);
 }
 .aerospace-dictionary-page .term-detail .close-detail:hover {
-  color: #333;
+  color: var(--color-text-primary);
+  background: var(--color-dictionaries-light);
+}
+.aerospace-dictionary-page .term-detail .close-detail:focus-visible {
+  outline: 2px solid var(--color-text-primary);
+  outline-offset: 2px;
 }
 .aerospace-dictionary-page .term-detail h2 {
-  font-size: 1.5rem;
-  color: #1f2041;
-  margin-bottom: 0.5rem;
+  font-size: clamp(1.35rem, 3vw, 1.5rem);
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin: 0 0 0.5rem;
+  padding-right: 3rem;
 }
 .aerospace-dictionary-page .term-detail .term-en {
   font-size: 1rem;
-  color: #19647e;
-  margin-bottom: 0.25rem;
+  color: var(--color-dictionaries-dark);
+  font-weight: 500;
+  margin-bottom: 0.35rem;
 }
 .aerospace-dictionary-page .term-detail .term-fa {
-  font-size: 1.1rem;
-  color: #4b3f72;
+  font-size: 1.125rem;
+  color: var(--color-text-secondary);
   margin-bottom: 1rem;
 }
 .aerospace-dictionary-page .term-detail .definition {
   margin-top: 1rem;
-  padding-top: 1rem;
-  border-top: 1px solid #eee;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-border);
 }
 .aerospace-dictionary-page .term-detail .definition h3 {
   font-size: 1rem;
-  color: #4a5c6c;
-  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin: 0 0 0.5rem;
 }
 .aerospace-dictionary-page .term-detail .definition p {
-  line-height: 1.6;
-  color: #333;
+  margin: 0;
+  line-height: 1.7;
+  color: var(--color-text-primary);
 }
 .aerospace-dictionary-page .no-results {
-  color: #4a5c6c;
-  margin-top: 2rem;
+  color: var(--color-text-secondary);
+  margin: 0;
+  font-size: 1rem;
+  text-align: center;
+  padding: 2rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-soft);
+  grid-column: 1/-1;
 }
 @media (max-width: 768px) {
+  .aerospace-dictionary-page {
+    padding: 1.5rem 1rem 3rem;
+  }
+  .aerospace-dictionary-page .header {
+    padding: 32px 20px;
+  }
+  .aerospace-dictionary-page .header h1 {
+    font-size: 1.5rem;
+  }
   .aerospace-dictionary-page .content {
     flex-direction: column;
+    gap: 1.5rem;
   }
   .aerospace-dictionary-page .sidebar {
     flex: none;
     width: 100%;
+    position: static;
+  }
+  .aerospace-dictionary-page .sidebar .categories {
+    max-height: none;
+  }
+  .aerospace-dictionary-page .terms-list {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 480px) {
+  .aerospace-dictionary-page {
+    padding: 1rem 0.75rem 2.5rem;
   }
 }

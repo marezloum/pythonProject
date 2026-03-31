@@ -18,7 +18,8 @@ const Ask: React.FC = () => {
   const [newQuestion, setNewQuestion] = useState("");
   const [reply, setReply] = useState<{ [key: number]: string }>({});
   const [activeReplyBox, setActiveReplyBox] = useState<number | null>(null);
-  const { id: userId } = useSelector((state: RootState) => state.user);
+  const { id: userId, user_role } = useSelector((state: RootState) => state.user);
+  const isAdmin = userId && user_role === "admin";
 
   useEffect(() => {
     fetchQuestions();
@@ -30,22 +31,20 @@ const Ask: React.FC = () => {
   };
 
   const handlePostQuestion = async () => {
-    if (!newQuestion.trim()) return;
+    if (!newQuestion.trim() || !isAdmin) return;
     await axios.post("http://localhost:3008/questions", {
       comment: newQuestion,
       parent_id: null,
-      user_id: userId,
     });
     setNewQuestion("");
     fetchQuestions();
   };
 
   const handlePostReply = async (parentId: number) => {
-    if (!reply[parentId]?.trim()) return;
+    if (!reply[parentId]?.trim() || !isAdmin) return;
     await axios.post("http://localhost:3008/questions", {
       comment: reply[parentId],
       parent_id: parentId,
-      user_id: userId,
     });
     setReply((r) => ({ ...r, [parentId]: "" }));
     setActiveReplyBox(null);
@@ -66,7 +65,7 @@ const Ask: React.FC = () => {
           <div key={r.id}>
             <div className="reply">
               <span className="author">{r.display_name || "Пользователь"}</span>: {r.comment}
-              {userId && (
+              {isAdmin && (
                 <button
                   className="reply-btn"
                   onClick={() => setActiveReplyBox(r.id === activeReplyBox ? null : r.id)}
@@ -76,7 +75,7 @@ const Ask: React.FC = () => {
                 </button>
               )}
             </div>
-            {activeReplyBox === r.id && userId && (
+            {activeReplyBox === r.id && isAdmin && (
               <div className="reply-form">
                 <textarea
                   placeholder="Напишите ответ..."
@@ -99,7 +98,7 @@ const Ask: React.FC = () => {
   return (
     <div className="ask-page">
       <h1>Форум</h1>
-      {userId && (
+      {isAdmin && (
         <div className="ask-form">
           <textarea
             placeholder="Задайте вопрос..."
@@ -132,7 +131,7 @@ const Ask: React.FC = () => {
                   <div className="no-replies">Ответов пока нет.</div>
                 )}
                 {/* Always show reply form for top-level question */}
-                {userId && (
+                {isAdmin && (
                   <div className="reply-form ">
                     <textarea
                       placeholder="Напишите ответ..."

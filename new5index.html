@@ -1,0 +1,2044 @@
+<!DOCTYPE html>
+<html lang="ru" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Исторический русско-персидский словарь</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Цвета шапки как на test.html */
+            --primary: #19647E;
+            --secondary: #119DA4;
+            --accent: #FFC857;
+            /* Палитра пастельных цветов (как в timeline6) */
+            --pastel-peach: #FED6BC;
+            --pastel-yellow: #FFFADD;
+            --pastel-sky: #DEF7FE;
+            --pastel-lilac: #E7ECFF;
+            --pastel-salad: #C3FBD8;
+            --pastel-pink: #FDEED9;
+            --pastel-lime: #F6FFF8;
+            --pastel-aqua: #B5F2EA;
+            --pastel-violet: #C6D8FF;
+            
+            --bg-dark: var(--pastel-lime);
+            --bg-darker: var(--pastel-sky);
+            --bg-card: #ffffff;
+            --text-primary: #1a2535;
+            --text-secondary: #2d3a4a;
+            --text-muted: #4a5c6c;
+            
+            /* Акценты на основе палитры test.html */
+            --accent-primary: var(--primary);
+            --accent-secondary: var(--secondary);
+            --accent-tertiary: var(--secondary);
+            --accent-light: var(--secondary);
+            --accent-dark: var(--primary);
+            
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(0, 0, 0, 0.06);
+            --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+            --glass-blur: blur(20px);
+            
+            --glow-soft: 0 0 24px rgba(181, 242, 234, 0.3);
+            --transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-fast: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #000000;
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header — как на test.html: градиент primary → secondary */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            border-bottom: none;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.25rem;
+            flex-wrap: wrap;
+        }
+
+        .header-icon {
+            flex-shrink: 0;
+            width: 48px;
+            height: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .header-icon span {
+            display: block;
+            height: 18px;
+            border-radius: 4px;
+        }
+        .header-icon span:first-child { background: rgba(255, 255, 255, 0.9); }
+        .header-icon span:last-child { background: var(--accent); }
+
+        header > div {
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 0.4rem;
+            letter-spacing: 0.02em;
+            line-height: 1.3;
+        }
+
+        header p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.95rem;
+        }
+
+        /* Timeline Section */
+        .timeline-label {
+            text-align: center;
+            color: var(--text-primary);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .timeline-scroll {
+            overflow-x: auto;
+            padding: 0.5rem 0;
+            scrollbar-width: thin;
+            scrollbar-color: var(--pastel-aqua) var(--pastel-yellow);
+        }
+
+        .timeline-scroll::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .timeline-scroll::-webkit-scrollbar-track {
+            background: var(--pastel-yellow);
+            border-radius: 3px;
+        }
+
+        .timeline-scroll::-webkit-scrollbar-thumb {
+            background: linear-gradient(90deg, var(--pastel-aqua), var(--pastel-violet));
+            border-radius: 3px;
+        }
+
+        .timeline {
+            display: flex;
+            gap: 1.5rem;
+            padding: 0.5rem;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 1rem;
+            right: 1rem;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--pastel-aqua), var(--pastel-violet), transparent);
+            transform: translateY(-50%);
+            opacity: 0.8;
+        }
+
+        .timeline-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 180px;
+            padding: 1rem 1.25rem;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            z-index: 2;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            border: 1px solid rgba(0,0,0,0.06);
+        }
+
+        .timeline-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .timeline-item.active {
+            background: #fff;
+            border-color: var(--color-mid);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08), 0 0 0 2px rgba(121, 110, 168, 0.2);
+        }
+
+        .timeline-dot {
+            width: 12px;
+            height: 12px;
+            background: var(--color-mid);
+            border-radius: 50%;
+            border: 2px solid #fff;
+            box-shadow: 0 0 0 2px var(--color-light);
+            margin-bottom: 0.6rem;
+            transition: var(--transition);
+        }
+
+        .timeline-item:hover .timeline-dot {
+            transform: scale(1.2);
+            background: var(--color-dark);
+            box-shadow: 0 0 0 2px var(--color-mid);
+        }
+
+        .timeline-period {
+            font-weight: 700;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .timeline-iran,
+        .timeline-russia {
+            font-size: 0.75rem;
+            color: #555;
+            text-align: center;
+            padding: 0.2rem 0.5rem;
+            background: transparent;
+            border-radius: 8px;
+            margin: 0.15rem 0;
+            transition: var(--transition);
+        }
+
+        .timeline-item:hover .timeline-iran,
+        .timeline-item:hover .timeline-russia {
+            color: var(--text-primary);
+        }
+
+        /* Верхняя часть: светлый фон */
+        #listView {
+            background: #F0F2F5;
+            min-height: 100vh;
+            padding-bottom: 2rem;
+        }
+
+        /* Поиск и алфавит — белая полоса как на скриншоте */
+        .search-section {
+            background: #fff;
+            padding: 1.5rem 1rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        /* Хронологическое соответствие — сетка блоков с жёлто-оранжевой полосой слева */
+        .chronology-section {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 2rem 1.5rem;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .chronology-section h2 {
+            text-align: center;
+            color: #19647E;
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+        .chronology-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        .chronology-block {
+            border-left: 4px solid #FFC857;
+            padding: 1rem 1.25rem;
+            background: #f9f9f9;
+            border-radius: 0 8px 8px 0;
+        }
+        .chronology-block h3 {
+            color: #119DA4;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+        .chronology-block p {
+            font-size: 0.9rem;
+            color: #555;
+            margin-bottom: 0.25rem;
+        }
+        .chronology-block p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Фильтр по буквам — белые кнопки, серая рамка (как на скриншоте) */
+        .filter-nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.5rem;
+            max-width: 900px;
+            margin: 1rem auto 0;
+        }
+        .filter-nav button {
+            width: 40px;
+            height: 40px;
+            padding: 0;
+            border: 2px solid #ddd;
+            background: #fff;
+            color: #333;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+        }
+        .filter-nav button:hover,
+        .filter-nav button.active {
+            background: #19647E;
+            color: #fff;
+            border-color: #19647E;
+            transform: translateY(-2px);
+        }
+
+        .search-box {
+            max-width: 600px;
+            margin: 0 auto 1rem;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 1rem 1.5rem 1rem 3.2rem;
+            background: #fff;
+            border: 2px solid #ddd;
+            border-radius: 50px;
+            font-size: 1rem;
+            color: #1F2041;
+            font-family: inherit;
+            transition: all 0.3s;
+        }
+
+        .search-box input::placeholder {
+            color: #999;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: #119DA4;
+            box-shadow: 0 4px 12px rgba(17, 157, 164, 0.2);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            transition: var(--transition-fast);
+        }
+
+        .search-box input:focus ~ .search-icon {
+            color: var(--text-primary);
+        }
+
+        /* Dictionary Grid */
+        .dict-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1rem 4rem;
+        }
+
+        .dict-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 1.75rem;
+        }
+
+        .dict-card {
+            cursor: pointer;
+            transition: var(--transition);
+            overflow: hidden;
+            position: relative;
+            border-radius: 20px;
+            background: var(--pastel-yellow);
+            border: 1px solid rgba(0, 0, 0, 0.06);
+        }
+
+        .dict-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--secondary), var(--primary));
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .dict-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--glass-shadow), 0 0 20px rgba(17, 157, 164, 0.25);
+            border-color: var(--secondary);
+        }
+
+        .dict-card:hover::before {
+            opacity: 1;
+        }
+
+        .card-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+            transition: var(--transition);
+        }
+
+        .dict-card:hover .card-header {
+            border-bottom-color: rgba(0, 0, 0, 0.1);
+        }
+
+        .card-title-row {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.4rem;
+        }
+        .card-ru {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: -0.01em;
+        }
+        .speak-btn {
+            flex-shrink: 0;
+            width: 36px;
+            height: 36px;
+            border: none;
+            border-radius: 50%;
+            background: rgba(25, 100, 126, 0.15);
+            color: var(--primary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            transition: var(--transition-fast);
+        }
+        .speak-btn:hover {
+            background: var(--primary);
+            color: #fff;
+            transform: scale(1.08);
+        }
+        .speak-btn:active {
+            transform: scale(0.98);
+        }
+
+        .card-fa {
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            font-weight: 600;
+            direction: rtl;
+            unicode-bidi: embed;
+        }
+
+        .card-dates {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 0.6rem;
+            padding: 0.3rem 0.8rem;
+            background: var(--pastel-sky);
+            border-radius: 20px;
+            border: 1px solid rgba(0, 0, 0, 0.06);
+        }
+
+        .card-preview {
+            padding: 1.25rem 1.5rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .card-action {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 0.4rem;
+            padding: 0 1.5rem 1.25rem;
+            color: var(--text-primary);
+            font-size: 0.85rem;
+            font-weight: 500;
+            opacity: 0.8;
+            transition: var(--transition);
+        }
+
+        .dict-card:hover .card-action {
+            opacity: 1;
+            transform: translateX(4px);
+        }
+
+        /* Detail Page — glassmorphism, border-radius, цветовая схема */
+        .detail-page {
+            display: none;
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            color: var(--text-primary);
+            padding: 0.75rem 1.5rem;
+            border-radius: 16px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 500;
+            margin-bottom: 2rem;
+            box-shadow: var(--glass-shadow);
+            transition: var(--transition);
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 250, 221, 0.9);
+            border-color: var(--pastel-aqua);
+            box-shadow: var(--glass-shadow), var(--glow-soft);
+            transform: translateX(-4px);
+        }
+
+        .detail-header {
+            padding: 2rem 2.25rem;
+            margin-bottom: 2rem;
+            background: #ffffff;
+            border-radius: 24px;
+            box-shadow: var(--glass-shadow);
+            border-right: 4px solid var(--secondary);
+        }
+
+        .detail-title-row {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.5rem;
+        }
+        .detail-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin: 0;
+        }
+        .detail-header .speak-btn {
+            width: 44px;
+            height: 44px;
+            font-size: 1.2rem;
+        }
+
+        .detail-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.75rem;
+            font-family: 'Noto Naskh Arabic', serif;
+        }
+
+        .detail-dates {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .detail-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .detail-section {
+            padding: 1.75rem 2rem;
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: var(--glass-shadow);
+        }
+
+        .detail-section h2 {
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+            font-size: 1.2rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .detail-section p {
+            color: var(--text-secondary);
+            text-align: justify;
+            line-height: 1.9;
+            font-size: 0.95rem;
+        }
+        .detail-section p a.dict-link {
+            color: var(--secondary);
+            text-decoration: none;
+            border-bottom: 1px dashed var(--secondary);
+            font-weight: 500;
+        }
+        .detail-section p a.dict-link:hover {
+            color: var(--primary);
+            border-bottom-style: solid;
+        }
+
+        /* Секция «Основные даты и синхронизация» — чёткие границы и цвета */
+        .sync-section .life-reign-grid { margin-bottom: 1.25rem; }
+        .sync-section {
+            overflow: hidden;
+            border: 1px solid rgba(0, 0, 0, 0.12);
+        }
+        .sync-section h2 {
+            border-bottom-color: rgba(0, 0, 0, 0.15);
+        }
+        .life-reign-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+        .sync-section .life-reign-card {
+            background: #f8f9fc;
+            border: 1px solid rgba(0, 0, 0, 0.14);
+            border-radius: 16px;
+            padding: 1rem 1.25rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+        .life-reign-card .card-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+            padding-bottom: 0.35rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.14);
+        }
+        .life-reign-card .card-content {
+            direction: rtl;
+            text-align: right;
+            font-family: 'Noto Naskh Arabic', 'Arabic Typesetting', serif;
+            font-size: 0.9rem;
+            line-height: 1.7;
+            color: var(--text-primary);
+        }
+        .life-reign-card .card-content .line { display: block; margin-bottom: 0.2rem; }
+
+        /* Sync Table — видимые границы и контрастный заголовок */
+        .sync-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 0.5rem 0 0;
+            border: 1px solid rgba(0, 0, 0, 0.12);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .sync-table th,
+        .sync-table td {
+            padding: 1rem 1.25rem;
+            text-align: right;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+        }
+
+        .sync-table th {
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            background: #e8ecf4;
+            border-bottom: 2px solid rgba(0, 0, 0, 0.15);
+        }
+
+        .sync-table td {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            background: #fff;
+        }
+
+        .sync-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .sync-table tbody tr:hover td {
+            background: #f0f4fa;
+            transition: var(--transition);
+        }
+
+        /* Network Graph — glass + border-radius */
+        .graph-section {
+            margin-top: 2rem;
+            padding: 1.75rem 2rem;
+            margin-bottom: 2rem;
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 24px;
+            box-shadow: var(--glass-shadow);
+        }
+
+        .graph-section h2 {
+            text-align: center;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .graph-wrapper {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .graph-container {
+            position: relative;
+            height: 480px;
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border-radius: 20px;
+            padding: 1.5rem;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.8);
+        }
+
+        .node {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            background: var(--pastel-yellow);
+            backdrop-filter: var(--glass-blur);
+            border: 2px solid var(--pastel-aqua);
+            color: var(--text-primary);
+            font-size: 11px;
+            font-weight: 600;
+            line-height: 1.3;
+            box-shadow: var(--glass-shadow);
+        }
+
+        .node:hover {
+            transform: scale(1.12);
+            box-shadow: var(--glass-shadow), var(--glow-soft);
+            border-color: var(--secondary);
+            z-index: 20;
+            background: var(--pastel-pink);
+        }
+
+        .node.active {
+            background: var(--pastel-pink);
+            border-color: var(--secondary);
+            box-shadow: var(--glow-soft);
+        }
+
+        .link {
+            position: absolute;
+            height: 2px;
+            transform-origin: 0 50%;
+            z-index: 5;
+            background: linear-gradient(90deg, 
+                transparent, 
+                var(--pastel-aqua), 
+                transparent);
+            opacity: 0.6;
+            transition: var(--transition);
+        }
+
+        .link.active {
+            opacity: 1;
+            height: 3px;
+            background: linear-gradient(90deg, 
+                transparent, 
+                var(--secondary), 
+                var(--primary),
+                transparent);
+            box-shadow: 0 0 12px rgba(17, 157, 164, 0.4);
+        }
+
+        /* Граф Аббас Мирза (демо) — повышенная специфичность и читаемость */
+        .graph-section .graph-placeholder {
+            text-align: center;
+            color: #1a2535;
+            padding: 2rem;
+            font-size: 1.05rem;
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+        }
+        .graph-section .graph-abbas-wrap .graph-subtitle {
+            text-align: center;
+            color: #2d3a4a;
+            margin-bottom: 1.25rem;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+        }
+        .graph-section .graph-abbas-wrap .legend {
+            display: flex;
+            justify-content: center;
+            gap: 1.25rem;
+            margin-bottom: 1.25rem;
+            flex-wrap: wrap;
+        }
+        .graph-section .graph-abbas-wrap .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            font-size: 0.95rem;
+            color: #1a2535;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+        }
+        .graph-section .graph-abbas-wrap .legend-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+        }
+        .graph-section .graph-abbas-wrap .dot-center { background: #119DA4; }
+        .graph-section .graph-abbas-wrap .dot-event { background: #FFC857; }
+        .graph-section .graph-abbas-wrap .dot-treaty { background: #19647E; }
+        .graph-section .graph-abbas-wrap .dot-person { background: #6ECEDA; }
+        .graph-section .graph-canvas-abbas {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            min-height: 500px;
+            background: #f0f4f8;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .graph-section .graph-canvas-abbas .node {
+            position: absolute;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.9rem;
+            line-height: 1.25;
+            padding: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            z-index: 10;
+            background: #119DA4;
+            border: none;
+            backdrop-filter: none;
+            font-family: 'Inter', sans-serif;
+        }
+        .graph-section .graph-canvas-abbas .node.node-center {
+            width: 130px;
+            height: 130px;
+            background: #119DA4;
+            font-size: 1.05rem;
+            z-index: 20;
+            color: #fff;
+        }
+        .graph-section .graph-canvas-abbas .node.node-event {
+            width: 100px;
+            height: 100px;
+            background: #FFC857;
+            color: #1a2535;
+        }
+        .graph-section .graph-canvas-abbas .node.node-treaty {
+            width: 100px;
+            height: 100px;
+            background: #19647E;
+            color: #fff;
+        }
+        .graph-section .graph-canvas-abbas .node.node-person {
+            width: 90px;
+            height: 90px;
+            background: #6ECEDA;
+            color: #1a2535;
+        }
+        .graph-section .graph-canvas-abbas .node:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+            z-index: 30;
+        }
+        .graph-section .graph-canvas-abbas .node.active {
+            transform: scale(1.15);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            z-index: 40;
+            border: 4px solid #FFC857;
+        }
+        .graph-section .graph-canvas-abbas .connection {
+            position: absolute;
+            height: 3px;
+            transform-origin: 0 50%;
+            z-index: 1;
+            pointer-events: none;
+        }
+        .graph-section .graph-canvas-abbas .connection .dashed-line {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(90deg, #94a3b8 0, #94a3b8 6px, transparent 6px, transparent 12px);
+            opacity: 0.6;
+        }
+        .graph-section .graph-canvas-abbas .connection .solid-line {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 0;
+            height: 100%;
+            background: linear-gradient(90deg, #119DA4, #FFC857);
+            border-radius: 2px;
+            transition: width 0.8s ease-out;
+            box-shadow: 0 0 8px rgba(17, 157, 164, 0.5);
+        }
+        .graph-section .graph-canvas-abbas .connection.active .solid-line {
+            width: 100%;
+        }
+        .graph-section .graph-canvas-abbas .tooltip {
+            position: absolute;
+            background: #ffffff;
+            padding: 16px;
+            border-radius: 10px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+            max-width: 280px;
+            display: none;
+            z-index: 100;
+            border-right: 4px solid #119DA4;
+            font-family: 'Inter', sans-serif;
+        }
+        .graph-section .graph-canvas-abbas .tooltip h3 {
+            color: #1a2535;
+            margin-bottom: 8px;
+            font-size: 1.15rem;
+            font-weight: 600;
+        }
+        .graph-section .graph-canvas-abbas .tooltip .date {
+            color: #19647E;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+        .graph-section .graph-canvas-abbas .tooltip .desc {
+            color: #2d3a4a;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        /* Media Grid — glass + border-radius на странице детали */
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .media-item {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 16px;
+            padding: 1.25rem;
+            text-align: center;
+            aspect-ratio: 16/10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+        }
+
+        .media-item:hover {
+            background: rgba(255, 255, 255, 0.85);
+            border-color: var(--pastel-aqua);
+            transform: translateY(-3px);
+            color: var(--text-primary);
+            box-shadow: var(--glass-shadow), var(--glow-soft);
+        }
+
+        .media-item span {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Медиа-слайдер — glass + border-radius */
+        .media-slider {
+            position: relative;
+            margin-top: 1rem;
+            border-radius: 20px;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: var(--glass-shadow);
+        }
+        .media-slider-track {
+            display: flex;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .media-slide {
+            flex: 0 0 100%;
+            min-width: 0;
+            padding: 1rem;
+            box-sizing: border-box;
+        }
+        .media-slide img {
+            width: 100%;
+            max-height: 420px;
+            object-fit: contain;
+            border-radius: 12px;
+            background: rgba(0,0,0,0.04);
+            display: block;
+        }
+        .media-slide .video-wrap {
+            border-radius: 12px;
+            overflow: hidden;
+            background: #000;
+        }
+        .media-slide .video-wrap video {
+            width: 100%;
+            display: block;
+        }
+        .media-slide-caption {
+            margin-top: 0.5rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-align: center;
+        }
+        .media-slider-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 44px;
+            height: 44px;
+            border: none;
+            border-radius: 50%;
+            background: var(--glass-bg);
+            color: var(--text-primary);
+            font-size: 1.25rem;
+            cursor: pointer;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--glass-shadow);
+            transition: var(--transition-fast);
+        }
+        .media-slider-nav:hover {
+            background: var(--pastel-aqua);
+            color: var(--text-primary);
+            transform: translateY(-50%) scale(1.08);
+        }
+        .media-slider-nav.prev { left: 0.75rem; }
+        .media-slider-nav.next { right: 0.75rem; }
+        .media-slider-dots {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 1rem;
+        }
+        .media-slider-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            border: 2px solid var(--accent-primary);
+            background: transparent;
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+        .media-slider-dot:hover {
+            background: var(--pastel-aqua);
+        }
+        .media-slider-dot.active {
+            background: var(--accent-primary);
+            transform: scale(1.2);
+        }
+        @media (max-width: 600px) {
+            .media-slider-nav { width: 36px; height: 36px; font-size: 1rem; }
+            .media-slider-nav.prev { left: 0.5rem; }
+            .media-slider-nav.next { right: 0.5rem; }
+        }
+
+        /* Info Panel — glassmorphism + border-radius */
+        .info-panel {
+            position: fixed;
+            top: 120px;
+            left: 24px;
+            width: 300px;
+            padding: 1.5rem 1.25rem;
+            z-index: 1000;
+            display: none;
+            animation: slideInRight 0.3s ease;
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: 20px;
+            box-shadow: var(--glass-shadow);
+        }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(-15px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .info-panel h3 {
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .info-panel .date {
+            color: var(--text-secondary);
+            font-weight: 500;
+            margin-bottom: 0.75rem;
+            font-size: 0.85rem;
+        }
+
+        .info-panel p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .detail-content {
+                grid-template-columns: 1fr;
+            }
+
+            .graph-container {
+                height: 400px;
+            }
+
+            .node {
+                width: 85px;
+                height: 85px;
+                font-size: 10px;
+            }
+
+            .info-panel {
+                width: calc(100% - 48px);
+                left: 24px;
+                right: 24px;
+                top: auto;
+                bottom: 24px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 1.5rem;
+            }
+
+            .dict-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline-item {
+                min-width: 150px;
+                padding: 0.75rem;
+            }
+
+            .detail-title {
+                font-size: 1.6rem;
+            }
+        }
+
+        /* Decorative elements */
+        .decorative-glow {
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(181, 242, 234, 0.4) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: -1;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .decorative-glow:nth-child(1) {
+            top: 10%;
+            right: 10%;
+            animation-delay: 0s;
+        }
+
+        .decorative-glow:nth-child(2) {
+            bottom: 15%;
+            left: 5%;
+            animation-delay: -4s;
+            background: radial-gradient(circle, rgba(253, 238, 217, 0.5) 0%, transparent 70%);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(20px, -20px) scale(1.05); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Декоративные элементы фона -->
+    <div class="decorative-glow"></div>
+    <div class="decorative-glow"></div>
+
+    <header>
+        <div class="header-icon" aria-hidden="true">
+            <span></span>
+            <span></span>
+        </div>
+        <div>
+            <h1>Русско-персидский лингвострановедческий исторический словарь</h1>
+            <p>От основания Киевской Руси до распада Советского Союза</p>
+        </div>
+    </header>
+
+    <!-- Список: поиск → алфавит → хронология → карточки (как на скриншоте) -->
+    <div id="listView">
+        <section class="search-section">
+            <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="searchInput" placeholder="Поиск по словарю (например: Аббас Мирза, Бояр...)">
+            </div>
+            <div class="filter-nav" id="filterNav">
+                <!-- Generated by JS -->
+            </div>
+        </section>
+
+        <section class="chronology-section">
+            <h2>⏳ Хронологическое соответствие династий Ирана и России</h2>
+            <div class="chronology-grid" id="chronologyGrid">
+                <!-- Generated by JS -->
+            </div>
+        </section>
+
+        <!-- Горизонтальная лента периодов (скрыта, можно показать при необходимости) -->
+        <section class="timeline-strip-wrap" style="display: none;">
+            <div class="timeline-label">⏳ Хронология династий</div>
+            <div class="timeline-scroll">
+                <div class="timeline" id="timeline"></div>
+            </div>
+        </section>
+
+        <main class="dict-container">
+            <div class="dict-grid" id="dictGrid">
+                <!-- Cards generated by JS -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Detail Page -->
+    <article class="detail-page" id="detailPage">
+        <button class="back-btn" onclick="showGrid()">
+            ← Назад к списку
+        </button>
+
+        <div class="detail-header">
+            <div class="detail-title-row">
+                <h1 class="detail-title" id="detailTitle"></h1>
+                <button type="button" class="speak-btn" id="detailSpeakBtn" title="Произнести" aria-label="Произнести">🔊</button>
+            </div>
+            <div class="detail-subtitle" id="detailSubtitle"></div>
+            <div class="detail-dates" id="detailDates"></div>
+        </div>
+
+        <div class="detail-content">
+            <div class="detail-section">
+                <h2>📖 Определение</h2>
+                <p id="detailDefinition"></p>
+            </div>
+            <div class="detail-section">
+                <h2>🏛️ Исторический контекст</h2>
+                <p id="detailHistory"></p>
+            </div>
+        </div>
+
+        <div class="detail-section sync-section" style="margin-bottom: 2rem;">
+            <h2>⚖️ Основные даты и синхронизация правителей</h2>
+            <div class="life-reign-grid" id="detailLifeReign"></div>
+            <table class="sync-table" id="syncTable">
+                <!-- Generated by JS -->
+            </table>
+        </div>
+
+        <!-- Media Section — сначала -->
+        <div class="detail-section">
+            <h2>📚 Медиа и источники</h2>
+            <div class="media-grid" id="mediaGrid">
+                <!-- Generated by JS -->
+            </div>
+        </div>
+
+        <!-- Network Graph — демо только для Аббас Мирза -->
+        <section class="graph-section">
+            <h2>🕸️ Сеть исторических связей</h2>
+            <div id="graphPlaceholder" class="graph-placeholder" style="display:none;">
+                Демо графа доступно только для статьи «Аббас Мирза». Откройте эту статью, чтобы увидеть сеть связей.
+            </div>
+            <div id="graphAbbasWrap" class="graph-abbas-wrap" style="display:none;">
+                <p class="graph-subtitle">Наследный принц Каджаров, главнокомандующий в русско-персидских войнах</p>
+                <div class="legend">
+                    <div class="legend-item"><span class="legend-dot dot-center"></span> Аббас Мирза</div>
+                    <div class="legend-item"><span class="legend-dot dot-event"></span> Событие</div>
+                    <div class="legend-item"><span class="legend-dot dot-treaty"></span> Договор</div>
+                    <div class="legend-item"><span class="legend-dot dot-person"></span> Личность</div>
+                </div>
+                <div class="graph-canvas-abbas" id="abbasGraphCanvas">
+                    <div class="tooltip" id="abbasTooltip"></div>
+                </div>
+            </div>
+        </section>
+    </article>
+
+    <!-- Info Panel for Graph -->
+    <aside class="info-panel" id="infoPanel">
+        <h3 id="infoTitle"></h3>
+        <div class="date" id="infoDate"></div>
+        <p id="infoDesc"></p>
+    </aside>
+
+    <script>
+        // Данные таймлайна
+        const timelineData = [
+            { period: "862–1584", iran: "Саманиды, Сельджуки", russia: "Рюриковичи", active: false },
+            { period: "1584–1721", iran: "Сефевиды", russia: "Рюриковичи, Романовы", active: false },
+            { period: "1721–1917", iran: "Афшариды, Зенды, Каджары", russia: "Романовы", active: true },
+            { period: "1917–1991", iran: "Пехлеви, Исламская Республика", russia: "СССР", active: false }
+        ];
+
+        // Данные словаря
+        const dictionaryData = [
+            {
+                id: 1,
+                ru: "Аббас Мирза",
+                fa: "عباس میرزا",
+                dates: "1789–1833",
+                short: "Наследный принц Ирана, главнокомандующий в русско-персидских войнах",
+                definition: "عباس میرزا فرزند فتحعلی شاه قاجارو فرمانده ی سپاه ایران در جنگ های ده ساله ی ایران و روسیه است.",
+                history: "فتحعلی شاه در سال دوم سلطنت خود یعنی در سال 1178 ش. عباس میرزا را که در آن زمان ده ساله بود، ولیعهد خود کرد و نایب السلطنه لقب داد. شهرت نام وی به علت مجاهدت های او در جنگ های ایران و روسیه است. در اواخر سال 1803 م. (1182ش.) روس ها به ایروان حمله کردند و عباس میرزا نایب السلطنه که در آن زمان فرمانروای آذربایجان بود، به منظور مقابله با روس ها راهی ایروان شد. عباس میرزای شانزده ساله به مدت ده سال در برابر نیرو های روس مقاومت کرد. در طول این ده سال روس ها چندین سردار عوض کردند و به پشتیبانی لشکرخود فرستادند. ازجمله ی آنها می توان به سیسیانُف* و یِرملُف* اشاره کرد و همچنین نبردهایی از جمله نبرد اصلاندوز، نبرد آچمزین، نبرد خانشین بین ایران و روسیه درگرفت و عهدنامه هایی ازجمله گنجه*، رشت*، گلستان*، ترکمانچای* امضا شد . اما ضعف حکومت مرکزی و نیروهای نظامی باعث شدکه نهایتا این جنگ¬ها با امضای عهدنامه گلستان* به اتمام برسند. عباس میزرا قبل از مرگ پدر درگذشت و به سلطنت نرسید و پسرش محمد میرزا جانشین وی شد.",
+                lifeReign: {
+                    life: {
+                        title: "دوران زندگی",
+                        birth: "تولد: 5 شهریور 1168 (26 آگوست 1789)",
+                        death: "درگذشت: 3 آبان 1212 (4 نوامبر 1833)"
+                    },
+                    reign: {
+                        title: "دوران حکومت",
+                        start: "شروع: 29 اسفند 1177 (20 مارس 1799)",
+                        end: "پایان: 3 آبان 1212 (4 نوامبر 1833)",
+                        note: "به عنوان نائب السلطنه و حاکم آذربایجان"
+                    },
+                    contemporaries: {
+                        title: "هم عصران حکومت",
+                        rulers: ["تزار الکساندر اول", "فتحعلی شاه قاجار"]
+                    }
+                },
+                syncTable: [
+                    { iran: "Фатх Али-шах Каджар", russia: "Александр I", years: "1801–1825" },
+                    { iran: "Аббас Мирза", russia: "Николай I", years: "1825–1833" }
+                ],
+                connections: [
+                    { id: 'abbas', label: 'Аббас\nМирза', x: 150, y: 150, date: '1789–1833', desc: 'Наследный принц Каджаров' },
+                    { id: 'griboedov', label: 'Грибоедов', x: 400, y: 100, date: '1795–1829', desc: 'Русский дипломат в Тегеране' },
+                    { id: 'treaty_gul', label: 'Гюлистанский\nмир', x: 650, y: 200, date: '1813', desc: 'Завершение первой войны' },
+                    { id: 'treaty_turk', label: 'Туркманчайский\nмир', x: 650, y: 350, date: '1828', desc: 'Завершение второй войны' },
+                    { id: 'fathali', label: 'Фатх Али-шах', x: 150, y: 350, date: '1772–1834', desc: 'Шах Ирана' }
+                ],
+                links: [
+                    { from: 'abbas', to: 'griboedov' },
+                    { from: 'abbas', to: 'fathali' },
+                    { from: 'abbas', to: 'treaty_gul' },
+                    { from: 'abbas', to: 'treaty_turk' },
+                    { from: 'griboedov', to: 'treaty_turk' }
+                ],
+                media: ['🖼️ Портрет', '🎬 Документальный фильм', '📜 Исторический документ']
+            },
+            {
+                id: 2,
+                ru: "Александр I",
+                fa: "الکساندر یکم",
+                dates: "1777–1825",
+                short: "Император Всероссийский в эпоху русско-персидских войн",
+                definition: "Александр I Павлович — император России с 1801 по 1825 год. Сын Павла I. Проводил активную внешнюю политику на Кавказе и в Персии.",
+                history: "В его правление Россия присоединила Грузию (1801). Начались русско-персидские войны. Александр I уделял особое внимание южным границам. При нём были подписаны ключевые договоры с Ираном.",
+                syncTable: [
+                    { iran: "Фатх Али-шах", russia: "Александр I", years: "1801–1825" }
+                ],
+                connections: [
+                    { id: 'alex', label: 'Александр\nI', x: 150, y: 200, date: '1777–1825', desc: 'Император России' },
+                    { id: 'napoleon', label: 'Наполеон', x: 400, y: 100, date: '1769–1821', desc: 'Император Франции' },
+                    { id: 'georgia', label: 'Присоединение\nГрузии', x: 650, y: 300, date: '1801', desc: 'Вхождение в состав России' }
+                ],
+                links: [
+                    { from: 'alex', to: 'napoleon' },
+                    { from: 'alex', to: 'georgia' }
+                ],
+                media: ['🎨 Парадный портрет', '🎵 Музыка эпохи']
+            },
+            {
+                id: 3,
+                ru: "Боярин",
+                fa: "بویار",
+                dates: "",
+                short: "Представитель высшей аристократии в Древней Руси и Московском государстве",
+                definition: "Боярин — член старшей дружины князя, позднее представитель высшей аристократии. Владел вотчинами, участвовал в Боярской думе. В персидских источниках часто переводится как «замин дар бозорг».",
+                history: "Бояре обладали значительной политической властью, участвовали в избрании царя. Их влияние уменьшилось при Иване Грозном и окончательно упразднено Петром I в начале XVIII века.",
+                syncTable: [
+                    { iran: "Сефевиды", russia: "Рюриковичи", years: "XVI–XVII вв." }
+                ],
+                connections: [
+                    { id: 'boyar', label: 'Боярин', x: 200, y: 250, date: 'X–XVII вв.', desc: 'Высшая аристократия' },
+                    { id: 'duma', label: 'Боярская\nдума', x: 450, y: 150, date: 'XV–1711', desc: 'Высший совет' },
+                    { id: 'tsar', label: 'Царь', x: 450, y: 350, date: '1547–1917', desc: 'Монарх России' }
+                ],
+                links: [
+                    { from: 'boyar', to: 'duma' },
+                    { from: 'boyar', to: 'tsar' }
+                ],
+                media: ['🖼️ Икона', '📜 Грамота', '🏰 Кремль']
+            },
+            { id: 4, ru: "Вельможа", fa: "امیر، رئیس", dates: "", short: "Знатный сановник, высший чин в русском и персидском обществе", definition: "Вельможа — знатный и влиятельный сановник. В персидских источниках часто передаётся как «амир» или «раис».", history: "В России вельможами называли высших чиновников и аристократов при дворе. В Иране аналогичную роль играли эмиры и кедхуда.", syncTable: [{ iran: "Каджары", russia: "Романовы", years: "XIX в." }], connections: [{ id: 'v1', label: 'Вельможа', x: 200, y: 200, date: 'X–XIX вв.', desc: 'Знатный сановник' }], links: [], media: ['📜 Документ'] },
+            { id: 5, ru: "Грибоедов", fa: "گریبوئدوف", dates: "1795–1829", short: "Русский дипломат и писатель, убит в Тегеране", definition: "Александр Сергеевич Грибоедов — русский дипломат, автор комедии «Горе от ума». Погиб при разгроме русской миссии в Тегеране в 1829 году.", history: "Грибоедов участвовал в подготовке Туркманчайского договора. Назначен полномочным министром в Персию. Трагическая гибель в Тегеране обострила русско-персидские отношения.", syncTable: [{ iran: "Фатх Али-шах", russia: "Николай I", years: "1826–1829" }], connections: [{ id: 'g1', label: 'Грибоедов', x: 200, y: 200, date: '1795–1829', desc: 'Дипломат в Тегеране' }, { id: 'g2', label: 'Туркманчай', x: 450, y: 200, date: '1828', desc: 'Договор' }], links: [{ from: 'g1', to: 'g2' }], media: ['🖼️ Портрет', '📜 Договор'] },
+            { id: 6, ru: "Гюлистанский мир", fa: "عهدنامه گلستان", dates: "1813", short: "Договор между Россией и Ираном, завершивший первую русско-персидскую войну", definition: "Гюлистанский мирный договор 1813 года закрепил переход к России части Закавказья (Дагестан, Грузия, Абхазия и др.).", history: "Подписан после поражения иранских войск. Иран признал вхождение Грузии и Северного Азербайджана в состав России. Важный этап в истории русско-персидских отношений.", syncTable: [{ iran: "Фатх Али-шах", russia: "Александр I", years: "1813" }], connections: [{ id: 'gl1', label: 'Гюлистан', x: 200, y: 250, date: '1813', desc: 'Мирный договор' }, { id: 'gl2', label: 'Аббас Мирза', x: 450, y: 150, date: '', desc: 'Сторона Ирана' }], links: [{ from: 'gl1', to: 'gl2' }], media: ['📜 Договор'] },
+            { id: 7, ru: "Дворянин", fa: "اشراف، نجیب‌زاده", dates: "", short: "Представитель привилегированного сословия в России и Иране", definition: "Дворянин — член дворянского сословия, обладавший землёй и особыми правами. В персидском контексте — ашраф, нагиб-заде.", history: "Русское дворянство оформилось в XVIII веке. В Иране аристократия (ханы, эмиры) играла сходную роль при дворе шаха.", syncTable: [{ iran: "Каджары", russia: "Романовы", years: "XIX в." }], connections: [{ id: 'd1', label: 'Дворянин', x: 200, y: 200, date: '', desc: 'Сословие' }], links: [], media: ['📜 Грамота'] },
+            { id: 8, ru: "Екатерина II", fa: "کاترین دوم", dates: "1729–1796", short: "Императрица Всероссийская, эпоха экспансии на юг", definition: "Екатерина II Великая — императрица России с 1762 по 1796 год. При ней усилилось влияние России в Причерноморье и на Кавказе.", history: "В её правление Россия вела войны с Османской империей, закрепляла позиции в Крыму и Грузии. Заложены предпосылки для последующих русско-персидских конфликтов.", syncTable: [{ iran: "Зенды, ранние Каджары", russia: "Екатерина II", years: "1762–1796" }], connections: [{ id: 'e1', label: 'Екатерина II', x: 200, y: 200, date: '1729–1796', desc: 'Императрица' }], links: [], media: ['🖼️ Портрет'] },
+            { id: 9, ru: "Жалованная грамота", fa: "فرمان، منشور", dates: "", short: "Официальный документ о пожаловании прав, званий или земель", definition: "Жалованная грамота — царский или императорский акт о даровании привилегий. В персидской традиции — ферман, маншур.", history: "В России жалованные грамоты дворянству и городам издавались с XVIII века. В Иране шахские ферманы регулировали назначения и земельные отношения.", syncTable: [{ iran: "Сефевиды, Каджары", russia: "Романовы", years: "XVI–XIX вв." }], connections: [{ id: 'zh1', label: 'Грамота', x: 200, y: 200, date: '', desc: 'Документ' }], links: [], media: ['📜 Документ'] },
+            { id: 10, ru: "Император", fa: "امپراتور، قیصر", dates: "", short: "Титул верховного правителя России; в персидских текстах — кейсар", definition: "Император — титул российских монархов с 1721 года. В персидских источниках часто «кейсар-е Русия» (цезарь России).", history: "Пётр I принял императорский титул после Северной войны. В дипломатической переписке с Ираном русские цари именовались императорами.", syncTable: [{ iran: "Шах Ирана", russia: "Император", years: "1721–1917" }], connections: [{ id: 'i1', label: 'Император', x: 200, y: 200, date: '1721–1917', desc: 'Титул' }], links: [], media: ['🖼️ Символ'] },
+            { id: 11, ru: "Каджар", fa: "قاجار", dates: "1796–1925", short: "Династия шахов Ирана, правление во время русско-персидских войн", definition: "Каджары — тюркская династия, правившая Ираном с конца XVIII до начала XX века. Основатель — Ага Мухаммад-хан.", history: "При Каджарах Иран потерял Закавказье в войнах с Россией. Фатх Али-шах, Мухаммад-шах, Насир ад-Дин-шах — ключевые правители эпохи.", syncTable: [{ iran: "Каджары", russia: "Романовы", years: "1796–1917" }], connections: [{ id: 'k1', label: 'Каджары', x: 150, y: 200, date: '1796–1925', desc: 'Династия' }, { id: 'k2', label: 'Романовы', x: 450, y: 200, date: '1613–1917', desc: 'Династия' }], links: [{ from: 'k1', to: 'k2' }], media: ['🖼️ Герб', '📜 Хроника'] },
+            { id: 12, ru: "Туркманчайский мир", fa: "عهدنامه ترکمانچای", dates: "1828", short: "Договор 1828 года, завершивший вторую русско-персидскую войну", definition: "Туркманчайский договор закрепил переход к России Эриванского и Нахичеванского ханств, контрибуцию и преимущества для русской торговли.", history: "Подписан после поражения Ирана. Убийство Грибоедова в Тегеране (1829) произошло вскоре после вступления договора в силу.", syncTable: [{ iran: "Фатх Али-шах", russia: "Николай I", years: "1828" }], connections: [{ id: 't1', label: 'Туркманчай', x: 200, y: 200, date: '1828', desc: 'Мирный договор' }, { id: 't2', label: 'Грибоедов', x: 450, y: 200, date: '1829', desc: 'Миссия в Тегеране' }], links: [{ from: 't1', to: 't2' }], media: ['📜 Договор'] },
+            { id: 13, ru: "Николай I", fa: "نیکلای یکم", dates: "1796–1855", short: "Император России в период после Туркманчайского мира", definition: "Николай I Павлович — император Всероссийский с 1825 по 1855 год. При нём завершилась вторая русско-персидская война и был подписан Туркманчайский договор.", history: "В правление Николая I Россия укрепила позиции в Закавказье. Гибель Грибоедова в Тегеране вызвала дипломатический кризис.", syncTable: [{ iran: "Фатх Али-шах, Мухаммад-шах", russia: "Николай I", years: "1825–1855" }], connections: [{ id: 'n1', label: 'Николай I', x: 200, y: 200, date: '1796–1855', desc: 'Император' }], links: [], media: ['🖼️ Портрет'] },
+            { id: 14, ru: "Фатх Али-шах", fa: "فتحعلی شاه", dates: "1772–1834", short: "Второй шах династии Каджаров, противник России в войнах", definition: "Фатх Али-шах — шах Ирана с 1797 по 1834 год. При нём произошли русско-персидские войны и подписание договоров в Гюлистане и Туркманчае.", history: "Правление Фатх Али-шаха совпало с экспансией России на Кавказе. Наследный принц Аббас Мирза командовал иранскими войсками в войнах с Россией.", syncTable: [{ iran: "Фатх Али-шах", russia: "Александр I, Николай I", years: "1797–1834" }], connections: [{ id: 'f1', label: 'Фатх Али-шах', x: 150, y: 250, date: '1772–1834', desc: 'Шах Ирана' }, { id: 'f2', label: 'Аббас Мирза', x: 400, y: 150, date: '1789–1833', desc: 'Наследник' }], links: [{ from: 'f1', to: 'f2' }], media: ['🖼️ Портрет'] },
+            { id: 15, ru: "Пётр I", fa: "پتر کبیر", dates: "1672–1725", short: "Первый император России, реформы и южная политика", definition: "Пётр I Великий — царь и первый император России. Провёл масштабные реформы. Интересовался связями с Востоком и Каспием.", history: "При Петре I Россия вела Персидский поход (1722–1723), заняла прикаспийские территории. Отношения с Сефевидским Ираном и преемниками отразились в договорах.", syncTable: [{ iran: "Сефевиды, Афшариды", russia: "Пётр I", years: "1682–1725" }], connections: [{ id: 'p1', label: 'Пётр I', x: 200, y: 200, date: '1672–1725', desc: 'Император' }], links: [], media: ['🖼️ Портрет'] },
+            { id: 16, ru: "Посольство", fa: "سفارت، هیئت نمایندگی", dates: "", short: "Дипломатическая миссия; русские посольства в Иран и наоборот", definition: "Посольство — постоянная или временная дипломатическая миссия. Русские посольства в Иран и персидские в Россию фиксировались в летописях и ферманах.", history: "Обмен посольствами между Москвой и Ираном известен с XVI–XVII веков. В XIX веке русская миссия в Тегеране (в т.ч. Грибоедов) играла ключевую роль.", syncTable: [{ iran: "Каджары", russia: "Романовы", years: "XIX в." }], connections: [{ id: 'po1', label: 'Посольство', x: 200, y: 200, date: '', desc: 'Дипломатия' }], links: [], media: ['📜 Документ'] },
+            { id: 17, ru: "Романовы", fa: "رومانوف", dates: "1613–1917", short: "Царская и императорская династия России", definition: "Романовы — династия русских царей и императоров с 1613 по 1917 год. При Романовых Россия расширилась на Кавказ и Среднюю Азию.", history: "Отношения с Ираном при Романовых включали войны, договоры (Гюлистан, Туркманчай) и дипломатические миссии. Падение династии в 1917 изменило формат связей.", syncTable: [{ iran: "Сефевиды, Афшариды, Зенды, Каджары", russia: "Романовы", years: "1613–1917" }], connections: [{ id: 'r1', label: 'Романовы', x: 200, y: 200, date: '1613–1917', desc: 'Династия' }], links: [], media: ['🖼️ Герб'] },
+            { id: 18, ru: "Сефевиды", fa: "صفویان", dates: "1501–1736", short: "Династия шахов Ирана, эпоха контактов с Московским царством", definition: "Сефевиды — династия, объединившая Иран под властью шаха. Столицы — Тебриз, Казвин, Исфахан. Контакты с Россией через посольства и торговлю.", history: "При Сефевидах установились регулярные связи с Москвой. Падение династии и походы Надир-шаха совпали с усилением России в регионе.", syncTable: [{ iran: "Сефевиды", russia: "Рюриковичи, Романовы", years: "XVI–XVIII вв." }], connections: [{ id: 's1', label: 'Сефевиды', x: 200, y: 200, date: '1501–1736', desc: 'Династия' }], links: [], media: ['🖼️ Миниатюра'] },
+            { id: 19, ru: "Указ", fa: "فرمان، حکم", dates: "", short: "Повеление государя; в персидском — ферман, хукм", definition: "Указ — законодательный или административный акт верховной власти. В персидской традиции — шахский ферман или хукм.", history: "Русские указы и персидские ферманы регулировали назначения, земельные дела, торговлю и дипломатию между двумя странами.", syncTable: [{ iran: "Шах", russia: "Царь/Император", years: "XVI–XIX вв." }], connections: [{ id: 'u1', label: 'Указ', x: 200, y: 200, date: '', desc: 'Акт власти' }], links: [], media: ['📜 Документ'] },
+            { id: 20, ru: "Хан", fa: "خان", dates: "", short: "Титул правителя у тюрков и в Иране; на Кавказе — местные ханы", definition: "Хан — титул правителя у тюркских народов и в Иране. На Кавказе эриванский, нахичеванский и другие ханы подчинялись шаху или переходили под власть России.", history: "После Гюлистана и Туркманчая многие ханства Закавказья вошли в состав России. Титул «хан» встречается в русских и персидских документах.", syncTable: [{ iran: "Ханства Кавказа", russia: "Российская империя", years: "XIX в." }], connections: [{ id: 'h1', label: 'Хан', x: 200, y: 200, date: '', desc: 'Титул' }], links: [], media: ['📜 Документ'] },
+            { id: 21, ru: "Царь", fa: "تزار، پادشاه", dates: "", short: "Титул монарха России до 1721 года; в персидских текстах — тазар", definition: "Царь — титул русских монархов с 1547 года. В персидских источниках «тазар-е Русия». После 1721 года использовался наравне с «император».", history: "В переписке с иранским двором русские государи именовались царями или императорами. Титул отражал равный статус с шахом.", syncTable: [{ iran: "Шах", russia: "Царь", years: "XVI–XVIII вв." }], connections: [{ id: 'c1', label: 'Царь', x: 200, y: 200, date: '', desc: 'Титул' }], links: [], media: ['🖼️ Символ'] },
+            { id: 22, ru: "Шах", fa: "شاه", dates: "", short: "Титул верховного правителя Ирана", definition: "Шах — титул монарха Ирана. «Шахиншах» — царь царей. В русских текстах «шах персидский», «шах иранский».", history: "Титул шаха носили правители Сефевидов, Афшаридов, Зендов, Каджаров. В дипломатии русский император и персидский шах считались равными.", syncTable: [{ iran: "Шах", russia: "Император", years: "XVI–XIX вв." }], connections: [{ id: 'sh1', label: 'Шах', x: 200, y: 200, date: '', desc: 'Титул' }], links: [], media: ['🖼️ Корона'] },
+            { id: 23, ru: "Ага Мухаммад-хан", fa: "آقا محمدخان قاجار", dates: "1742–1797", short: "Основатель династии Каджаров, завоеватель Закавказья", definition: "Ага Мухаммад-хан Каджар — основатель династии Каджаров, объединил Иран и совершил походы в Закавказье. Коронован шахом в 1796 году.", history: "Захватил Тбилиси, вёл войны с Россией и местными ханствами. Убит в 1797 году. Его преемник — Фатх Али-шах.", syncTable: [{ iran: "Ага Мухаммад-хан", russia: "Екатерина II, Павел I", years: "1796–1797" }], connections: [{ id: 'am1', label: 'Ага Мухаммад', x: 200, y: 200, date: '1742–1797', desc: 'Основатель Каджаров' }], links: [], media: ['🖼️ Портрет'] },
+            { id: 24, ru: "Мухаммад-шах", fa: "محمد شاه قاجار", dates: "1808–1848", short: "Третий шах династии Каджаров, правил после Фатх Али-шаха", definition: "Мухаммад-шах Каджар — шах Ирана с 1834 по 1848 год. Сын Аббас Мирзы. При нём продолжилось влияние России и Великобритании в Иране.", history: "Вступил на престол после смерти Фатх Али-шаха. Период правления отмечен внутренними смутами и давлением великих держав.", syncTable: [{ iran: "Мухаммад-шах", russia: "Николай I", years: "1834–1848" }], connections: [{ id: 'ms1', label: 'Мухаммад-шах', x: 200, y: 200, date: '1808–1848', desc: 'Шах Ирана' }], links: [], media: ['🖼️ Портрет'] },
+            { id: 25, ru: "Война", fa: "جنگ", dates: "", short: "Вооружённый конфликт; русско-персидские войны XIX века", definition: "Война — вооружённый конфликт между государствами. Русско-персидские войны (1804–1813, 1826–1828) привели к утрате Ираном Закавказья.", history: "Первая и вторая русско-персидские войны завершились Гюлистанским и Туркманчайским договорами. Командовал иранскими войсками Аббас Мирза.", syncTable: [{ iran: "Каджары", russia: "Романовы", years: "1804–1828" }], connections: [{ id: 'v1', label: 'Война', x: 200, y: 200, date: '1804–1828', desc: 'Русско-персидские войны' }], links: [], media: ['📜 Карта'] },
+            { id: 26, ru: "Грузия", fa: "گرجستان", dates: "", short: "Исторический регион Закавказья; переход под власть России", definition: "Грузия — регион Закавказья. С 1801 года Восточная Грузия вошла в состав России. В персидских источниках — Гурджистан.", history: "Иран и Россия долго соперничали за Грузию. После смерти царя Ираклия II и аннексии Россией грузинские земли окончательно отошли от Ирана.", syncTable: [{ iran: "Потеря Грузии", russia: "Присоединение Грузии", years: "1801" }], connections: [{ id: 'gr1', label: 'Грузия', x: 200, y: 200, date: '1801', desc: 'Присоединение к России' }], links: [], media: ['📜 Карта'] },
+            { id: 27, ru: "Династия", fa: "سلسله، دودمان", dates: "", short: "Ряд правителей из одного рода; династии России и Ирана", definition: "Династия — последовательность монархов из одного рода. В словаре сопоставляются династии: Рюриковичи, Романовы (Россия); Сефевиды, Каджары (Иран).", history: "Синхронизация династий помогает соотносить события русской и иранской истории в переводах и исследованиях.", syncTable: [{ iran: "Сефевиды–Каджары", russia: "Рюриковичи–Романовы", years: "XVI–XIX вв." }], connections: [{ id: 'd2', label: 'Династия', x: 200, y: 200, date: '', desc: 'Правящий род' }], links: [], media: ['📜 Генеалогия'] },
+            { id: 28, ru: "Земский собор", fa: "مجلس زمین", dates: "XVI–XVII вв.", short: "Сословно-представительный орган в Московском царстве", definition: "Земский собор — собрание представителей сословий в России XVI–XVII веков. Избирал царя, решал важные вопросы. В персидских текстах может передаваться как «маджлис».", history: "Соборы созывались для избрания царя (например, Михаила Романова) и принятия законов. Аналог в Иране — советы при шахе (маджлис).", syncTable: [{ iran: "Сефевиды", russia: "Романовы", years: "XVII в." }], connections: [{ id: 'z1', label: 'Земский собор', x: 200, y: 200, date: 'XVI–XVII вв.', desc: 'Собрание сословий' }], links: [], media: ['📜 Летопись'] },
+            { id: 29, ru: "Исфахан", fa: "اصفهان", dates: "", short: "Столица Ирана при Сефевидах, центр культуры и торговли", definition: "Исфахан — город в центральном Иране, при Сефевидах столица государства. В русских источниках встречается как «Испагань».", history: "При шахе Аббасе I Исфахан стал одной из красивейших столиц. Посольства и купцы из России посещали Исфахан.", syncTable: [{ iran: "Сефевиды", russia: "Романовы", years: "XVI–XVIII вв." }], connections: [{ id: 'is1', label: 'Исфахан', x: 200, y: 200, date: '', desc: 'Столица Сефевидов' }], links: [], media: ['🖼️ Миниатюра'] },
+            { id: 30, ru: "Кремль", fa: "کرملین", dates: "", short: "Резиденция русских государей в Москве; символ власти", definition: "Кремль — крепость и резиденция в Москве, центр власти русских царей и императоров. В персидских текстах — Кремлин.", history: "Посольства из Ирана прибывали в Москву и бывали в Кремле. Упоминания Кремля встречаются в персидских хрониках о России.", syncTable: [{ iran: "Шах Ирана", russia: "Царь в Кремле", years: "XVI–XVII вв." }], connections: [{ id: 'kr1', label: 'Кремль', x: 200, y: 200, date: '', desc: 'Резиденция' }], links: [], media: ['🖼️ Кремль'] },
+            { id: 31, ru: "Летопись", fa: "تاریخ، وقایع‌نامه", dates: "", short: "Хроника событий; русские летописи и персидские тарихи", definition: "Летопись — погодная запись событий в Древней Руси и России. В Иране аналоги — тарих, вакаи-наме (исторические хроники).", history: "Летописи и персидские хроники — основные источники для сопоставления русской и иранской истории в словаре.", syncTable: [{ iran: "Хроники", russia: "Летописи", years: "X–XIX вв." }], connections: [{ id: 'l1', label: 'Летопись', x: 200, y: 200, date: '', desc: 'Хроника' }], links: [], media: ['📜 Рукопись'] },
+            { id: 32, ru: "Надир-шах", fa: "نادر شاه", dates: "1688–1747", short: "Полководец и шах Ирана, завоеватель; современник России XVIII в.", definition: "Надир-шах Афшар — полководец, шах Ирана с 1736 по 1747 год. Вёл войны с Османской империей и Индией. Современник Анны Иоанновны и Елизаветы Петровны.", history: "После падения Сефевидов Надир объединил Иран. Его походы и отношения с Россией (вывод русских войск из прикаспийских земель) отражены в источниках.", syncTable: [{ iran: "Надир-шах", russia: "Анна Иоанновна, Елизавета", years: "1736–1747" }], connections: [{ id: 'nd1', label: 'Надир-шах', x: 200, y: 200, date: '1688–1747', desc: 'Шах Ирана' }], links: [], media: ['🖼️ Портрет'] },
+            { id: 33, ru: "Ополчение", fa: "سپاه مردمی، لشکر", dates: "", short: "Народное войско; ополчение в России и военные формирования в Иране", definition: "Ополчение — войско, собранное из населения. В России — земское ополчение. В персидских текстах — лашкар, sipah.", history: "В русско-персидских войнах с обеих сторон участвовали регулярные и иррегулярные формирования. Термины ополчения встречаются в документах.", syncTable: [{ iran: "Каджары", russia: "Российская империя", years: "XIX в." }], connections: [{ id: 'o1', label: 'Ополчение', x: 200, y: 200, date: '', desc: 'Войско' }], links: [], media: ['📜 Документ'] },
+            { id: 34, ru: "Павел I", fa: "پاول یکم", dates: "1754–1801", short: "Император России, краткое правление на рубеже XVIII–XIX вв.", definition: "Павел I — император России с 1796 по 1801 год. Его правление совпало с концом эпохи Зендов и утверждением Каджаров в Иране.", history: "При Павле I Россия вела активную политику. Отношения с Ираном (Ага Мухаммад-хан, Фатх Али-шах) продолжали развиваться.", syncTable: [{ iran: "Фатх Али-шах", russia: "Павел I", years: "1796–1801" }], connections: [{ id: 'pv1', label: 'Павел I', x: 200, y: 200, date: '1754–1801', desc: 'Император' }], links: [], media: ['🖼️ Портрет'] },
+            { id: 35, ru: "Рюриковичи", fa: "روریکوویچ", dates: "862–1598", short: "Первая династия русских князей и царей", definition: "Рюриковичи — династия, правившая Русью с IX по конец XVI века. В персидских источниках эпоха Рюриковичей реже упоминается, чем Романовы.", history: "Прямые контакты Руси с Ираном при Рюриковичах были ограничены. Сопоставление династий важно для хронологии словаря.", syncTable: [{ iran: "Саманиды, Сельджуки, Сефевиды", russia: "Рюриковичи", years: "X–XVI вв." }], connections: [{ id: 'ry1', label: 'Рюриковичи', x: 200, y: 200, date: '862–1598', desc: 'Династия' }], links: [], media: ['📜 Летопись'] },
+            { id: 36, ru: "Стольник", fa: "مأمور دربار", dates: "", short: "Придворный чин в России; в персидских текстах — придворный", definition: "Стольник — придворный чин в Московском государстве, служил за столом государя. В персидском контексте передаётся как придворный (мамур-е дарбар).", history: "Стольники участвовали в приёмах послов. При сопоставлении русских и персидских чинов стольник относится к среднему рангу.", syncTable: [{ iran: "Сефевиды", russia: "Романовы", years: "XVII в." }], connections: [{ id: 'st1', label: 'Стольник', x: 200, y: 200, date: '', desc: 'Чин' }], links: [], media: ['📜 Разряд'] },
+            { id: 37, ru: "Тегеран", fa: "تهران", dates: "", short: "Столица Ирана с эпохи Каджаров; место русской миссии", definition: "Тегеран — столица Ирана с конца XVIII века. Здесь находилась русская дипломатическая миссия; в 1829 году здесь погиб Грибоедов.", history: "При Каджарах Тегеран стал политическим центром. Русско-персидские договоры и инциденты (убийство Грибоедова) связаны с Тегераном.", syncTable: [{ iran: "Каджары", russia: "Миссия в Тегеране", years: "XIX в." }], connections: [{ id: 'te1', label: 'Тегеран', x: 200, y: 200, date: '', desc: 'Столица' }, { id: 'te2', label: 'Грибоедов', x: 450, y: 200, date: '1829', desc: 'Гибель' }], links: [{ from: 'te1', to: 'te2' }], media: ['🖼️ Город'] },
+            { id: 38, ru: "Уложение", fa: "قانوننامه", dates: "", short: "Свод законов; Соборное уложение 1649 года и персидские кодексы", definition: "Уложение — свод законов. В России — Соборное уложение 1649 года. В персидской традиции — канун-наме, своды законов при шахе.", history: "Сравнение правовых терминов России и Ирана важно для перевода исторических документов и лингвострановедения.", syncTable: [{ iran: "Сефевиды", russia: "Романовы", years: "XVII в." }], connections: [{ id: 'ul1', label: 'Уложение', x: 200, y: 200, date: '', desc: 'Законы' }], links: [], media: ['📜 Книга'] },
+            { id: 39, ru: "Ферман", fa: "فرمان", dates: "", short: "Шахский указ в Иране; аналог царского указа", definition: "Ферман — указ шаха в Иране, имевший силу закона. В русских переводах персидских документов — «ферман», «указ шаха».", history: "Ферманы регулировали назначения, земельные пожалования, торговлю. В дипломатической переписке русские цари и персидские шахи обменивались грамотами и ферманами.", syncTable: [{ iran: "Шах", russia: "Царь", years: "XVI–XIX вв." }], connections: [{ id: 'fe1', label: 'Ферман', x: 200, y: 200, date: '', desc: 'Указ шаха' }], links: [], media: ['📜 Документ'] },
+            { id: 40, ru: "Царство", fa: "پادشاهی، مملکت", dates: "", short: "Государство во главе с царём; Русское царство, царства в Иране", definition: "Царство — монархическое государство. «Русское царство» — название государства до принятия титула императора. В персидском — падашахи, мамлакат.", history: "Термин использовался в титулатуре и переписке между Россией и Ираном. После 1721 года чаще «империя».", syncTable: [{ iran: "Государство шаха", russia: "Русское царство", years: "XVI–XVIII вв." }], connections: [{ id: 'ts1', label: 'Царство', x: 200, y: 200, date: '', desc: 'Государство' }], links: [], media: ['📜 Карта'] },
+            { id: 41, ru: "Чин", fa: "رتبه، درجه", dates: "", short: "Служебный ранг в России; табель о рангах и персидские ранги", definition: "Чин — служебный ранг в Российской империи (Табель о рангах). В персидских источниках — ратбе, дарадже. Важен для перевода документов о посольствах.", history: "Сопоставление чинов русских послов и персидских сановников встречается в отчётах миссий и переписке.", syncTable: [{ iran: "Двор шаха", russia: "Двор императора", years: "XIX в." }], connections: [{ id: 'ch1', label: 'Чин', x: 200, y: 200, date: '', desc: 'Ранг' }], links: [], media: ['📜 Табель'] },
+            { id: 42, ru: "Эривань", fa: "ایروان", dates: "", short: "Город и ханство в Закавказье; перешло к России по Туркманчаю", definition: "Эривань (Ереван) — город и бывшее ханство в Закавказье. По Туркманчайскому договору 1828 года отошло к России.", history: "Эриванское ханство подчинялось Ирану. После второй русско-персидской войны вошло в состав Российской империи. В персидских источниках — Ираван.", syncTable: [{ iran: "Потеря Эривани", russia: "Присоединение", years: "1828" }], connections: [{ id: 'er1', label: 'Эривань', x: 200, y: 200, date: '1828', desc: 'Ханство' }], links: [], media: ['📜 Карта'] },
+            { id: 43, ru: "Юрт", fa: "یورت، اردو", dates: "", short: "Кочевье, ставка; в тюркской и персидской традиции", definition: "Юрт — кочевье, ставка кочевников. В персидских текстах о тюрках и монголах — йурт, урду. Встречается в контексте описания войск и походов.", history: "Термин использовался в описаниях кавказских и иранских походов, где участвовали кочевые и оседлые формирования.", syncTable: [{ iran: "Каджары, тюрки", russia: "Казаки, описание Востока", years: "XIX в." }], connections: [{ id: 'yu1', label: 'Юрт', x: 200, y: 200, date: '', desc: 'Ставка' }], links: [], media: ['📜 Текст'] },
+            { id: 44, ru: "Ясак", fa: "خراج، باج", dates: "", short: "Налог с покорённых народов в России; аналог — харадж в Иране", definition: "Ясак — натуральный или денежный налог с народов Сибири и Поволжья. В персидской традиции похожий смысл — харадж, бадж (подать).", history: "Термины налогообложения в многонациональных империях России и Ирана помогают при переводе хозяйственных документов.", syncTable: [{ iran: "Шахская казна", russia: "Царская казна", years: "XVI–XIX вв." }], connections: [{ id: 'ya1', label: 'Ясак', x: 200, y: 200, date: '', desc: 'Налог' }], links: [], media: ['📜 Документ'] },
+            { id: 45, ru: "Александр II", fa: "الکساندر دوم", dates: "1818–1881", short: "Император России, эпоха реформ и среднеазиатской политики", definition: "Александр II Николаевич — император с 1855 по 1881 год. При нём Россия расширялась в Средней Азии; отношения с Ираном регулировались договорами.", history: "В правление Александра II продолжалось соперничество России и Великобритании за влияние в Иране. Установлены границы и торговые правила.", syncTable: [{ iran: "Насир ад-Дин-шах", russia: "Александр II", years: "1855–1881" }], connections: [{ id: 'a2', label: 'Александр II', x: 200, y: 200, date: '1818–1881', desc: 'Император' }], links: [], media: ['🖼️ Портрет'] },
+            { id: 46, ru: "Насир ад-Дин-шах", fa: "ناصرالدین شاه", dates: "1831–1896", short: "Четвёртый шах Каджаров, долгое правление, визит в Россию", definition: "Насир ад-Дин-шах — шах Ирана с 1848 по 1896 год. Совершил поездки в Европу, в том числе в Россию. Убит в 1896 году.", history: "При нём Иран испытывал давление России и Англии. Проводились реформы (танзимат). Упоминания о России в персидских хрониках этого периода многочисленны.", syncTable: [{ iran: "Насир ад-Дин-шах", russia: "Николай I, Александр II, Александр III", years: "1848–1896" }], connections: [{ id: 'na1', label: 'Насир ад-Дин', x: 200, y: 200, date: '1831–1896', desc: 'Шах Ирана' }], links: [], media: ['🖼️ Портрет'] },
+            { id: 47, ru: "Боярская дума", fa: "دربار بویارها", dates: "XV–1711", short: "Высший совет при великом князе и царе в России", definition: "Боярская дума — совещательный орган при московском государе. В персидских текстах может передаваться как «совет бояр», «дарбар-е боярха».", history: "Дума участвовала в решении важных вопросов, в том числе внешней политики. Упразднена Петром I при создании Сената.", syncTable: [{ iran: "Сефевиды", russia: "Рюриковичи, ранние Романовы", years: "XV–XVII вв." }], connections: [{ id: 'bd1', label: 'Боярская дума', x: 200, y: 200, date: 'XV–1711', desc: 'Совет' }], links: [], media: ['📜 Летопись'] },
+            { id: 48, ru: "Вотчина", fa: "ملک hereditary", dates: "", short: "Родовое землевладение в России; аналог в Иране — земельные пожалования", definition: "Вотчина — наследственное землевладение бояр и дворян в России. В Иране — тиюль, союргал (пожалования за службу).", history: "Сравнение земельных прав в России и Иране важно для перевода грамот и ферманов о пожалованиях.", syncTable: [{ iran: "Тиюль", russia: "Вотчина", years: "XVI–XVIII вв." }], connections: [{ id: 'vo1', label: 'Вотчина', x: 200, y: 200, date: '', desc: 'Земля' }], links: [], media: ['📜 Грамота'] },
+            { id: 49, ru: "Генерал", fa: "ژنرال، سردار", dates: "", short: "Воинское звание; русские генералы в войнах с Ираном", definition: "Генерал — высшее воинское звание в русской армии. В персидских источниках о русско-персидских войнах — сардар, дженерал.", history: "Генералы Цицианов, Ермолов, Паскевич известны по войнам с Ираном. Их имена встречаются в персидских хрониках.", syncTable: [{ iran: "Аббас Мирза", russia: "Генералы", years: "1804–1828" }], connections: [{ id: 'ge1', label: 'Генерал', x: 200, y: 200, date: '', desc: 'Звание' }], links: [], media: ['🖼️ Портрет'] },
+            { id: 50, ru: "Дружина", fa: "سپاه، گارد", dates: "", short: "Княжеское войско в Древней Руси; в персидском — sipah, gard", definition: "Дружина — войско князя в Древней Руси. В персидских текстах о Руси и войне — сипах, гард. Бояре выходили из старшей дружины.", history: "Термин встречается при описании древнерусского устройства в сравнительном контексте с восточными государствами.", syncTable: [{ iran: "Гвардия шаха", russia: "Дружина", years: "X–XVII вв." }], connections: [{ id: 'dr1', label: 'Дружина', x: 200, y: 200, date: '', desc: 'Войско' }], links: [], media: ['📜 Летопись'] }
+        ];
+
+        let currentDetail = null;
+        let currentFilterLetter = 'all';
+        let searchTerm = '';
+
+        // Произношение слова (Web Speech API)
+        function speakWord(text) {
+            if (!text || typeof text !== 'string') return;
+            speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(text.trim());
+            u.lang = 'ru-RU';
+            u.rate = 0.9;
+            speechSynthesis.speak(u);
+        }
+
+        // Слова со звёздочкой на странице Аббас Мирза: персидский термин -> id статьи (или null = главная)
+        var abbasStarLinks = {
+            'گلستان': 6,      // Гюлистанский мир
+            'ترکمانچای': 12,  // Туркманчайский мир
+            'سیسیانُف': null,
+            'یِرملُف': null,
+            'گنجه': null,
+            'رشت': null
+        };
+        function escapeHtml(s) {
+            if (!s) return '';
+            return String(s)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+        function linkifyAbbasText(text) {
+            if (!text || typeof text !== 'string') return '';
+            var escaped = escapeHtml(text);
+            return escaped.replace(/([^\s*]+)\*/g, function(match, word) {
+                var id = abbasStarLinks[word];
+                var href = id != null ? 'new5index.html?article=' + id : 'new5index.html';
+                return '<a class="dict-link" href="' + href + '" target="_blank" rel="noopener">' + word + '</a>';
+            });
+        }
+
+        // Инициализация
+        document.addEventListener('DOMContentLoaded', function() {
+            renderTimeline();
+            renderChronologyGrid();
+            renderFilterButtons();
+            applyFilters();
+            setupSearch();
+            var detailSpeakBtn = document.getElementById('detailSpeakBtn');
+            if (detailSpeakBtn) {
+                detailSpeakBtn.addEventListener('click', function() {
+                    var titleEl = document.getElementById('detailTitle');
+                    if (titleEl && titleEl.textContent) speakWord(titleEl.textContent);
+                });
+            }
+            var params = new URLSearchParams(window.location.search);
+            var articleId = params.get('article');
+            if (articleId) {
+                var id = parseInt(articleId, 10);
+                if (id && dictionaryData.some(function(d) { return d.id === id; })) {
+                    showDetail(id);
+                }
+            }
+        });
+
+        function renderTimeline() {
+            const container = document.getElementById('timeline');
+            container.innerHTML = timelineData.map(item => `
+                <div class="timeline-item" data-period="${item.period}">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-period">${item.period}</div>
+                    <div class="timeline-iran">${item.iran}</div>
+                    <div class="timeline-russia">${item.russia}</div>
+                </div>
+            `).join('');
+        }
+
+        function renderChronologyGrid() {
+            const grid = document.getElementById('chronologyGrid');
+            if (!grid) return;
+            grid.innerHTML = timelineData.map(row => `
+                <div class="chronology-block">
+                    <h3>${row.period}</h3>
+                    <p><strong>Иран:</strong> ${row.iran}</p>
+                    <p><strong>Россия:</strong> ${row.russia}</p>
+                </div>
+            `).join('');
+        }
+
+        function renderFilterButtons() {
+            const nav = document.getElementById('filterNav');
+            if (!nav) return;
+            const letters = 'АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЭЮЯ'.split('');
+            nav.innerHTML = `
+                <button type="button" class="filter-btn active" data-letter="all">Все</button>
+                ${letters.map(l => `<button type="button" class="filter-btn" data-letter="${l}">${l}</button>`).join('')}
+            `;
+            nav.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const letter = btn.dataset.letter;
+                    nav.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    filterByLetter(letter);
+                });
+            });
+        }
+
+        function renderCards(data) {
+            const grid = document.getElementById('dictGrid');
+            grid.innerHTML = data.map(item => `
+                <div class="dict-card" onclick="showDetail(${item.id})">
+                    <div class="card-header">
+                        <div class="card-title-row">
+                            <span class="card-ru">${item.ru}</span>
+                            <button type="button" class="speak-btn" title="Произнести" aria-label="Произнести" onclick="event.stopPropagation(); speakWord(${JSON.stringify(item.ru)})">🔊</button>
+                        </div>
+                        <div class="card-fa">${item.fa}</div>
+                        ${item.dates ? `<div class="card-dates">📅 ${item.dates}</div>` : ''}
+                    </div>
+                    <div class="card-preview">${item.short}</div>
+                    <div class="card-action">Подробнее →</div>
+                </div>
+            `).join('');
+        }
+
+        function showDetail(id) {
+            const item = dictionaryData.find(d => d.id === id);
+            if (!item) return;
+
+            currentDetail = item;
+            
+            // Обновление заголовка
+            document.getElementById('detailTitle').textContent = item.ru;
+            document.getElementById('detailSubtitle').textContent = item.fa;
+            document.getElementById('detailDates').textContent = `📅 ${item.dates}`;
+            
+            // Обновление контента (для Аббас Мирза — слова со * превращаем в ссылки)
+            const defEl = document.getElementById('detailDefinition');
+            const histEl = document.getElementById('detailHistory');
+            if (item.id === 1) {
+                defEl.innerHTML = linkifyAbbasText(item.definition);
+                histEl.innerHTML = linkifyAbbasText(item.history);
+            } else {
+                defEl.textContent = item.definition;
+                histEl.textContent = item.history;
+            }
+            defEl.dir = /[\u0600-\u06FF]/.test(item.definition) ? 'rtl' : 'ltr';
+            defEl.style.textAlign = defEl.dir === 'rtl' ? 'right' : '';
+            histEl.dir = /[\u0600-\u06FF]/.test(item.history) ? 'rtl' : 'ltr';
+            histEl.style.textAlign = histEl.dir === 'rtl' ? 'right' : '';
+            
+            // Основные даты (Life, Reign, Contemporaries) — внутри секции с таблицей
+            const lifeReignBlock = document.getElementById('detailLifeReign');
+            if (item.lifeReign) {
+                const r = item.lifeReign;
+                let html = '';
+                if (r.life) {
+                    html += `<div class="life-reign-card"><div class="card-label">Life</div><div class="card-content"><span class="line">${r.life.birth}</span><span class="line">${r.life.death}</span></div></div>`;
+                }
+                if (r.reign) {
+                    let reignContent = `<span class="line">${r.reign.start}</span><span class="line">${r.reign.end}</span>`;
+                    if (r.reign.note) reignContent += `<span class="line">${r.reign.note}</span>`;
+                    html += `<div class="life-reign-card"><div class="card-label">Reign</div><div class="card-content">${reignContent}</div></div>`;
+                }
+                if (r.contemporaries && r.contemporaries.rulers && r.contemporaries.rulers.length) {
+                    html += `<div class="life-reign-card"><div class="card-label">Contemporaries</div><div class="card-content">${r.contemporaries.rulers.map(x => `<span class="line">${x}</span>`).join('')}</div></div>`;
+                }
+                lifeReignBlock.innerHTML = html;
+            } else {
+                lifeReignBlock.innerHTML = '';
+            }
+            
+            // Обновление таблицы синхронизации
+            const table = document.getElementById('syncTable');
+            table.innerHTML = `
+                <tr>
+                    <th>Период</th>
+                    <th>Правитель Ирана</th>
+                    <th>Правитель России</th>
+                </tr>
+                ${item.syncTable.map(row => `
+                    <tr>
+                        <td>${row.years}</td>
+                        <td>${row.iran}</td>
+                        <td>${row.russia}</td>
+                    </tr>
+                `).join('')}
+            `;
+            
+            // Граф связей: демо только для Аббас Мирза
+            if (item.id === 1) {
+                document.getElementById('graphPlaceholder').style.display = 'none';
+                document.getElementById('graphAbbasWrap').style.display = 'block';
+                // Отложить построение графа до перерасчёта layout (иначе offsetWidth/Height = 0 и узлы уезжают в -65px)
+                requestAnimationFrame(function() {
+                    requestAnimationFrame(createAbbasGraph);
+                });
+            } else {
+                document.getElementById('graphPlaceholder').style.display = 'block';
+                document.getElementById('graphAbbasWrap').style.display = 'none';
+            }
+            
+            // Рендер медиа
+            const mediaGrid = document.getElementById('mediaGrid');
+            if (item.id === 1) {
+                // Аббас Мирза: слайдер с портретами и фильмом
+                mediaGrid.innerHTML = `
+                    <div class="media-slider" id="mediaSlider">
+                        <button type="button" class="media-slider-nav prev" aria-label="Предыдущий">‹</button>
+                        <button type="button" class="media-slider-nav next" aria-label="Следующий">›</button>
+                        <div class="media-slider-track" id="mediaSliderTrack">
+                            <div class="media-slide">
+                                <img src="./img/media/1.jpg" alt="Портрет Аббас Мирзы, G. Henz 1833" loading="lazy">
+                                <div class="media-slide-caption">Портрет, G. Henz 1833</div>
+                            </div>
+                            <div class="media-slide">
+                                <img src="./img/media/2.jpg" alt="Портрет Аббас Мирзы, гравюра" loading="lazy">
+                                <div class="media-slide-caption">Портрет, гравюра</div>
+                            </div>
+                            <div class="media-slide">
+                                <img src="./img/media/3.jpg" alt="Аббас Мирза на коне" loading="lazy">
+                                <div class="media-slide-caption">Аббас Мирза на коне, военный поход</div>
+                            </div>
+                            <div class="media-slide">
+                                <img src="./img/media/4.jpg" alt="Портрет в парадном облачении" loading="lazy">
+                                <div class="media-slide-caption">Парадный портрет</div>
+                            </div>
+                            <div class="media-slide">
+                                <div class="video-wrap">
+                                    <video src="./video/1.mp4" controls preload="metadata">
+                                        Ваш браузер не поддерживает воспроизведение видео.
+                                    </video>
+                                </div>
+                                <div class="media-slide-caption">Документальный фильм</div>
+                            </div>
+                        </div>
+                        <div class="media-slider-dots" id="mediaSliderDots"></div>
+                    </div>
+                `;
+                initMediaSlider(5);
+            } else {
+                mediaGrid.innerHTML = item.media.map(m => `
+                    <div class="media-item">
+                        <span>${m.split(' ')[0]}</span>
+                        ${m.split(' ').slice(1).join(' ')}
+                    </div>
+                `).join('');
+            }
+            
+            // Показать страницу деталей (скрываем весь список: таймлайн + поиск + карточки)
+            document.getElementById('listView').style.display = 'none';
+            document.getElementById('detailPage').style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function initMediaSlider(totalSlides) {
+            const track = document.getElementById('mediaSliderTrack');
+            const dotsContainer = document.getElementById('mediaSliderDots');
+            if (!track || !dotsContainer) return;
+            let current = 0;
+            const slider = document.getElementById('mediaSlider');
+            const slides = track.querySelectorAll('.media-slide');
+
+            function pauseAllVideos() {
+                slider.querySelectorAll('video').forEach(v => { v.pause(); });
+            }
+
+            function goTo(index) {
+                current = (index + totalSlides) % totalSlides;
+                track.style.transform = `translateX(-${current * 100}%)`;
+                dotsContainer.querySelectorAll('.media-slider-dot').forEach((d, i) => {
+                    d.classList.toggle('active', i === current);
+                });
+                pauseAllVideos();
+            }
+
+            for (let i = 0; i < totalSlides; i++) {
+                const dot = document.createElement('button');
+                dot.type = 'button';
+                dot.className = 'media-slider-dot' + (i === 0 ? ' active' : '');
+                dot.setAttribute('aria-label', 'Слайд ' + (i + 1));
+                dot.addEventListener('click', () => goTo(i));
+                dotsContainer.appendChild(dot);
+            }
+
+            slider.querySelector('.media-slider-nav.prev').addEventListener('click', () => goTo(current - 1));
+            slider.querySelector('.media-slider-nav.next').addEventListener('click', () => goTo(current + 1));
+        }
+
+        function renderGraph(item) {
+            const container = document.getElementById('graphContainer');
+            container.innerHTML = '';
+            
+            const nodeRadius = 50;
+            
+            // Рисуем связи (сначала, чтобы были позади узлов)
+            item.links.forEach(link => {
+                const from = item.connections.find(n => n.id === link.from);
+                const to = item.connections.find(n => n.id === link.to);
+                if (!from || !to) return;
+                
+                const fromCx = from.x + nodeRadius;
+                const fromCy = from.y + nodeRadius;
+                const toCx = to.x + nodeRadius;
+                const toCy = to.y + nodeRadius;
+                
+                const dx = toCx - fromCx;
+                const dy = toCy - fromCy;
+                const fullLength = Math.sqrt(dx * dx + dy * dy);
+                if (fullLength < nodeRadius * 2) return;
+                
+                const ux = dx / fullLength;
+                const uy = dy / fullLength;
+                const lineLength = fullLength - nodeRadius * 2;
+                const startX = fromCx + nodeRadius * ux;
+                const startY = fromCy + nodeRadius * uy;
+                const angle = Math.atan2(dy, dx) * 180 / Math.PI;
+                
+                const el = document.createElement('div');
+                el.className = 'link';
+                el.dataset.from = link.from;
+                el.dataset.to = link.to;
+                el.style.width = `${lineLength}px`;
+                el.style.left = `${startX}px`;
+                el.style.top = `${startY}px`;
+                el.style.transform = `rotate(${angle}deg)`;
+                
+                container.appendChild(el);
+            });
+            
+            // Рисуем узлы
+            item.connections.forEach(node => {
+                const el = document.createElement('div');
+                el.className = 'node';
+                el.textContent = node.label;
+                el.style.left = `${node.x}px`;
+                el.style.top = `${node.y}px`;
+                el.dataset.id = node.id;
+                
+                el.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    highlightConnections(node.id, item);
+                    showInfoPanel(node);
+                });
+                
+                container.appendChild(el);
+            });
+        }
+
+        function highlightConnections(nodeId, item) {
+            document.querySelectorAll('.node').forEach(n => n.classList.remove('active'));
+            document.querySelectorAll('.link').forEach(l => l.classList.remove('active'));
+            
+            document.querySelector(`.node[data-id="${nodeId}"]`)?.classList.add('active');
+            
+            item.links.forEach(link => {
+                if (link.from === nodeId || link.to === nodeId) {
+                    document.querySelector(`.link[data-from="${link.from}"][data-to="${link.to}"]`)?.classList.add('active');
+                    document.querySelector(`.node[data-id="${link.from}"]`)?.classList.add('active');
+                    document.querySelector(`.node[data-id="${link.to}"]`)?.classList.add('active');
+                }
+            });
+        }
+
+        function showInfoPanel(node) {
+            const panel = document.getElementById('infoPanel');
+            document.getElementById('infoTitle').textContent = node.label.split('\n')[0];
+            document.getElementById('infoDate').textContent = node.date;
+            document.getElementById('infoDesc').textContent = node.desc;
+            panel.style.display = 'block';
+        }
+
+        // Данные графа Аббас Мирза (из historical-graph.html)
+        var abbasGraphData = {
+            center: { id: 'abbas', label: 'Аббас\nМирза', x: 50, y: 50, type: 'center',
+                date: '1789-1833', desc: 'Наследный принц Каджаров, главнокомандующий иранской армией в русско-персидских войнах' },
+            nodes: [
+                { id: 'war1', label: 'Война\n1804-1813', x: 15, y: 20, type: 'event',
+                    date: '1804-1813', desc: 'Первая русско-персидская война' },
+                { id: 'war2', label: 'Война\n1826-1828', x: 75, y: 15, type: 'event',
+                    date: '1826-1828', desc: 'Вторая русско-персидская война' },
+                { id: 'gulistan', label: 'Гюлистан-\nский', x: 20, y: 75, type: 'treaty',
+                    date: '1813', desc: 'Иран уступил России Дагестан, Грузию, Карабах' },
+                { id: 'turkman', label: 'Туркман-\nчайский', x: 80, y: 70, type: 'treaty',
+                    date: '1828', desc: 'Иран уступил Эривань и Нахичевань' },
+                { id: 'fathali', label: 'Фатх-Али\nШах', x: 10, y: 50, type: 'person',
+                    date: '1772-1834', desc: 'Шах Каджар, отец Аббас Мирзы' },
+                { id: 'sisianov', label: 'Сисианов', x: 85, y: 40, type: 'person',
+                    date: '1754-1806', desc: 'Русский генерал, противник в войне' }
+            ],
+            links: [
+                ['abbas', 'war1'], ['abbas', 'war2'], ['abbas', 'gulistan'],
+                ['abbas', 'turkman'], ['abbas', 'fathali'], ['abbas', 'sisianov'],
+                ['war1', 'gulistan'], ['war2', 'turkman']
+            ]
+        };
+
+        function createAbbasGraph() {
+            var canvas = document.getElementById('abbasGraphCanvas');
+            var tooltip = document.getElementById('abbasTooltip');
+            if (!canvas || !tooltip) return;
+            var w = canvas.offsetWidth, h = canvas.offsetHeight;
+            if (w === 0 || h === 0) {
+                requestAnimationFrame(createAbbasGraph);
+                return;
+            }
+            canvas.innerHTML = '';
+            var tooltipEl = document.createElement('div');
+            tooltipEl.className = 'tooltip';
+            tooltipEl.id = 'abbasTooltip';
+            var data = abbasGraphData;
+            var connections = [];
+
+            data.links.forEach(function(link) {
+                var from = link[0] === data.center.id ? data.center : data.nodes.find(function(n) { return n.id === link[0]; });
+                var to = link[1] === data.center.id ? data.center : data.nodes.find(function(n) { return n.id === link[1]; });
+                if (!from || !to) return;
+                var conn = document.createElement('div');
+                conn.className = 'connection';
+                conn.dataset.from = link[0];
+                conn.dataset.to = link[1];
+                var dx = (to.x - from.x) * canvas.offsetWidth / 100;
+                var dy = (to.y - from.y) * canvas.offsetHeight / 100;
+                var length = Math.sqrt(dx * dx + dy * dy);
+                var angle = Math.atan2(dy, dx) * 180 / Math.PI;
+                conn.style.width = length + 'px';
+                conn.style.left = (from.x * canvas.offsetWidth / 100) + 'px';
+                conn.style.top = (from.y * canvas.offsetHeight / 100) + 'px';
+                conn.style.transform = 'rotate(' + angle + 'deg)';
+                var dashed = document.createElement('div');
+                dashed.className = 'dashed-line';
+                conn.appendChild(dashed);
+                var solid = document.createElement('div');
+                solid.className = 'solid-line';
+                conn.appendChild(solid);
+                canvas.appendChild(conn);
+                connections.push(conn);
+            });
+
+            var centerEl = document.createElement('div');
+            centerEl.className = 'node node-center';
+            centerEl.textContent = data.center.label;
+            centerEl.style.left = (data.center.x * canvas.offsetWidth / 100 - 65) + 'px';
+            centerEl.style.top = (data.center.y * canvas.offsetHeight / 100 - 65) + 'px';
+            centerEl.dataset.id = data.center.id;
+            centerEl.addEventListener('click', function() { activateAbbasConnections(data.center.id, connections, centerEl); });
+            centerEl.addEventListener('mouseenter', function(e) { showAbbasTooltip(e, data.center, tooltipEl); });
+            centerEl.addEventListener('mouseleave', function() { hideAbbasTooltip(tooltipEl); });
+            canvas.appendChild(centerEl);
+
+            data.nodes.forEach(function(node) {
+                var el = document.createElement('div');
+                el.className = 'node node-' + node.type;
+                el.textContent = node.label;
+                el.dataset.id = node.id;
+                var size = node.type === 'person' ? 45 : 50;
+                el.style.left = (node.x * canvas.offsetWidth / 100 - size / 2) + 'px';
+                el.style.top = (node.y * canvas.offsetHeight / 100 - size / 2) + 'px';
+                el.addEventListener('click', function() { activateAbbasConnections(node.id, connections, el); });
+                el.addEventListener('mouseenter', function(e) { showAbbasTooltip(e, node, tooltipEl); });
+                el.addEventListener('mouseleave', function() { hideAbbasTooltip(tooltipEl); });
+                canvas.appendChild(el);
+            });
+
+            canvas.appendChild(tooltipEl);
+
+            function activateAbbasConnections(nodeId, allConnections, clickedElement) {
+                canvas.querySelectorAll('.node').forEach(function(n) { n.classList.remove('active'); });
+                allConnections.forEach(function(conn) { conn.classList.remove('active'); });
+                clickedElement.classList.add('active');
+                var connectedLines = allConnections.filter(function(conn) {
+                    return conn.dataset.from === nodeId || conn.dataset.to === nodeId;
+                });
+                connectedLines.forEach(function(conn, index) {
+                    setTimeout(function() { conn.classList.add('active'); }, index * 150);
+                });
+            }
+
+            function showAbbasTooltip(e, node, tip) {
+                tip.innerHTML = '<h3>' + node.label.replace('\n', ' ') + '</h3><div class="date">' + node.date + '</div><div class="desc">' + node.desc + '</div>';
+                tip.style.display = 'block';
+                tip.style.left = (e.pageX + 15) + 'px';
+                tip.style.top = (e.pageY - 10) + 'px';
+            }
+
+            function hideAbbasTooltip(tip) {
+                tip.style.display = 'none';
+            }
+        }
+
+        function showGrid() {
+            document.getElementById('detailPage').style.display = 'none';
+            document.getElementById('listView').style.display = 'block';
+            document.getElementById('infoPanel').style.display = 'none';
+            currentDetail = null;
+        }
+
+        function getFilteredData() {
+            let list = dictionaryData;
+            if (currentFilterLetter !== 'all') {
+                list = list.filter(item => item.ru.toUpperCase().startsWith(currentFilterLetter));
+            }
+            if (searchTerm) {
+                const q = searchTerm.toLowerCase();
+                list = list.filter(item =>
+                    item.ru.toLowerCase().includes(q) ||
+                    (item.fa && item.fa.includes(q)) ||
+                    (item.short && item.short.toLowerCase().includes(q)) ||
+                    (item.definition && item.definition.toLowerCase().includes(q)) ||
+                    (item.history && item.history.toLowerCase().includes(q))
+                );
+            }
+            return list;
+        }
+
+        function applyFilters() {
+            renderCards(getFilteredData());
+        }
+
+        function filterByLetter(letter) {
+            currentFilterLetter = letter;
+            applyFilters();
+        }
+
+        function setupSearch() {
+            const input = document.getElementById('searchInput');
+            input.addEventListener('input', (e) => {
+                searchTerm = e.target.value.trim();
+                applyFilters();
+            });
+        }
+
+        function filterByPeriod(period) {
+            document.querySelectorAll('.timeline-item').forEach((item, idx) => {
+                item.classList.toggle('active', timelineData[idx].period === period);
+            });
+        }
+
+        // Закрытие панели при клике вне
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.node') && !e.target.closest('.info-panel')) {
+                document.getElementById('infoPanel').style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

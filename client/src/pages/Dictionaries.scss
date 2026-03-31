@@ -1,0 +1,254 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap");
+
+/* ============================================
+   Dictionaries — Soft Minimalism + Material Design 3
+   EdTech 2025-2026 Standard
+   ============================================ */
+
+.dictionaries-m3 {
+  --color-dictionaries: #bee9dd;
+  --color-dictionaries-light: #e8f7f3;
+  --color-dictionaries-dark: #7db8a8;
+  --color-tests: #ffefae;
+  --color-games: #ffd0e3;
+  --color-courses: #cdd6f6;
+  --color-articles: #ffd4b4;
+  --color-text-primary: #1a1a1a;
+  --color-text-secondary: #5f6368;
+  --color-background: #f8f9fa;
+  --color-surface: #ffffff;
+  --color-border: rgba(0, 0, 0, 0.08);
+
+  font-family: "Manrope", sans-serif;
+  background: var(--color-background);
+  min-height: calc(100vh - 200px);
+  overflow-x: hidden;
+  color: var(--color-text-primary);
+}
+
+.dictionaries-m3__container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+/* Hero Section */
+.dictionaries-m3__hero {
+  background: var(--color-dictionaries);
+  border-radius: 16px;
+  padding: 48px 24px;
+  margin-bottom: 2rem;
+}
+
+.dictionaries-m3__hero-title {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin: 0 0 0.5rem;
+  letter-spacing: -0.02em;
+}
+
+.dictionaries-m3__hero-subtitle {
+  font-size: 1rem;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  margin: 0;
+  max-width: 600px;
+}
+
+/* Search Section */
+.dictionaries-m3__search-section {
+  margin-bottom: 2rem;
+}
+
+/* Dictionary Cards Grid */
+.dictionaries-m3__cards-section {
+  margin-bottom: 2rem;
+}
+
+.dictionaries-m3__cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+@media (max-width: 1024px) {
+  .dictionaries-m3__cards-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .dictionaries-m3__cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Quick Actions */
+.dictionaries-m3__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.dictionaries-m3__action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 10px 20px;
+  font-family: "Manrope", sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-text-primary);
+    outline-offset: 2px;
+  }
+
+  &--active {
+    border-color: var(--color-dictionaries-dark);
+    background: var(--color-dictionaries-light);
+  }
+}
+
+.dictionaries-m3__history-wrap {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.dictionaries-m3__history-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 10;
+  min-width: min(320px, 90vw);
+  max-width: 100%;
+  padding: 12px 14px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+.dictionaries-m3__history-empty {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+.dictionaries-m3__history-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.dictionaries-m3__history-chip {
+  font-family: "Manrope", sans-serif;
+  font-size: 0.875rem;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: var(--color-dictionaries-light);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  transition: background 0.15s ease;
+
+  &:hover {
+    background: var(--color-dictionaries);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-text-primary);
+    outline-offset: 2px;
+  }
+}
+
+/* Words Section */
+.dictionaries-m3__words-section {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  animation: dictionaries-fade-in 0.2s ease;
+}
+
+@keyframes dictionaries-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.dictionaries-m3__section-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin: 0 0 1.5rem;
+}
+
+.dictionaries-m3__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .dictionaries-m3__container {
+    padding: 1.5rem 1rem 3rem;
+  }
+
+  .dictionaries-m3__hero {
+    padding: 32px 20px;
+  }
+
+  .dictionaries-m3__hero-title {
+    font-size: 1.5rem;
+  }
+
+  .dictionaries-m3__words-section {
+    padding: 16px;
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .dictionaries-m3__actions {
+    flex-direction: column;
+  }
+
+  .dictionaries-m3__action-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

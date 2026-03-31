@@ -2,7 +2,7 @@
 
 ## Обзор
 
-Основной проект использует **MySQL** (база `visualdic`, порт 3307).  
+Основной проект использует **MySQL** (база `Lexoverse`, порт 3307).  
 PHP Laravel проект может использовать **MySQL** или **SQLite**.
 
 ---
@@ -13,10 +13,10 @@ PHP Laravel проект может использовать **MySQL** или **
 
 ```bash
 cd "D:\4 course\pythonProject"
-mysql -u root -P 3307 -h 127.0.0.1 visualdic < server/database/init-tests.sql
+mysql -u root -P 3307 -h 127.0.0.1 Lexoverse < server/database/init-tests.sql
 ```
 
-Скрипт `init-tests.sql` добавляет в visualdic:
+Скрипт `init-tests.sql` добавляет в Lexoverse:
 - **grammer_categories** — категории грамматики (Существительные, Прилагательные и т.д.)
 - **grammer_questions** — вопросы с вариантами ответов
 - **grammer_answers** — история ответов пользователей
@@ -37,7 +37,7 @@ mysql -u root -P 3307 -h 127.0.0.1 visualdic < server/database/init-tests.sql
 
 1. **Настройте конфигурацию** в `migrate-from-php.js`:
    - `SOURCE.config` — параметры БД PHP проекта (host, port, database, user, password)
-   - `TARGET` — параметры основной БД (уже настроены под visualdic)
+   - `TARGET` — параметры основной БД (уже настроены под Lexoverse)
 
 2. **Убедитесь, что в PHP проекте есть таблицы:**
    - `users` (display_name, email, password, role)
@@ -50,7 +50,7 @@ mysql -u root -P 3307 -h 127.0.0.1 visualdic < server/database/init-tests.sql
    ```
 
 4. **Маппинг ролей:** В PHP: `role = 1` → admin, `role = 2` → user.  
-   Скрипт сопоставляет их с таблицей `roles` в visualdic.
+   Скрипт сопоставляет их с таблицей `roles` в Lexoverse.
 
 ---
 
@@ -96,7 +96,7 @@ SELECT display_name, email, password, role, 1 FROM ...;
 
 Импорт:
 ```bash
-mysql -u root -P 3307 -h 127.0.0.1 visualdic < import-to-mysql.sql
+mysql -u root -P 3307 -h 127.0.0.1 Lexoverse < import-to-mysql.sql
 ```
 
 ---
@@ -107,7 +107,7 @@ mysql -u root -P 3307 -h 127.0.0.1 visualdic < import-to-mysql.sql
    - Таблица `users` → CSV или SQL
    - Таблица `user_questions` → CSV или SQL
 
-2. **Импорт в visualdic:**
+2. **Импорт в Lexoverse:**
    - Убедитесь, что в `users` есть колонка `avatar` (значение по умолчанию 1)
    - Переименуйте `user_questions` в `questions` при импорте
    - Проверьте, что `role` соответствует таблице `roles` (id 1 = admin, 2 = user)
@@ -116,7 +116,7 @@ mysql -u root -P 3307 -h 127.0.0.1 visualdic < import-to-mysql.sql
 
 ## Структура таблиц
 
-### Основной проект (visualdic)
+### Основной проект (Lexoverse)
 
 **users:** id, display_name, email, password, role, avatar  
 **questions:** id, comment, parent_id, user_id  

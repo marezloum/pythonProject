@@ -1,14 +1,17 @@
 import { useState } from "react";
 import FilterComponent from "../components/FilterComponent";
 import SearchComponent from "../components/SearchComponent";
-import "./Home.scss"; // Import the SASS styles
+import "./VisualDictionary.scss"; // Import the SASS styles
 import { Link } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { RootState } from "../store/store";
 import Carousel from "../components/Carousel";
 
-function Home() {
+const CATEGORIES_TO_SHOW = 6;
+
+function VisualDictionary() {
   const [showSearch, setShowSearch] = useState(true);
+  const [showAllCategories, setShowAllCategories] = useState(false);
 
   const allCategories = useSelector(
     (state: RootState) => state.categories.allCategories
@@ -31,7 +34,7 @@ function Home() {
     setShowSearch(false);
   };
   return (
-    <main>
+    <main className="home-page">
       <div className="container home">
         <div className="hero">
           <div className="search_area-wrapper">
@@ -56,154 +59,16 @@ function Home() {
           <div className="categories-regular">
             {allCategories && allCategories.length > 0 && (
               <>
-                <div className="row">
-                  <div
-                    className="card"
-                    key={`regular-category-${allCategories[0].id}`}
-                  >
+                <div className="categories-regular__grid">
+                  {(showAllCategories
+                    ? allCategories
+                    : allCategories.slice(0, CATEGORIES_TO_SHOW)
+                  ).map((category) => (
                     <Link
+                      key={category.id}
                       to="/category"
-                      state={{
-                        categoryId: allCategories[0].id,
-                      }}
-                    >
-                      <img
-                        src={
-                          allCategories[0].image
-                            ? "/img/" + allCategories[0].image
-                            : "/img/regular-category-placeholder.png"
-                        }
-                        alt={allCategories[0].name}
-                      />
-                      <span>{allCategories[0].name}</span>
-                    </Link>
-                  </div>
-                  <div className="double-card">
-                    <div
-                      className="card"
-                      key={`regular-category-${allCategories[1].id}`}
-                    >
-                      <Link
-                        to="/category"
-                        state={{
-                          categoryId: allCategories[1].id,
-                        }}
-                      >
-                        <img
-                          src={
-                            allCategories[1].image
-                              ? "/img/" + allCategories[1].image
-                              : "/img/regular-category-placeholder.png"
-                          }
-                          alt={allCategories[1].name}
-                        />
-                        <span>{allCategories[1].name}</span>
-                      </Link>
-                    </div>
-                    <div
-                      className="card"
-                      key={`regular-category-${allCategories[2].id}`}
-                    >
-                      <Link
-                        to="/category"
-                        state={{
-                          categoryId: allCategories[2].id,
-                        }}
-                      >
-                        <img
-                          src={
-                            allCategories[2].image
-                              ? "/img/" + allCategories[2].image
-                              : "/img/regular-category-placeholder.png"
-                          }
-                          alt={allCategories[2].name}
-                        />
-                        <span>{allCategories[2].name}</span>
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-                <div className="row">
-                  <div className="double-card">
-                    <div
-                      className="card"
-                      key={`regular-category-${allCategories[3].id}`}
-                    >
-                      <Link
-                        to="/category111"
-                        state={{
-                          categoryId: allCategories[3].id,
-                        }}
-                      >
-                        <img
-                          src={
-                            allCategories[3].image
-                              ? "/img/" + allCategories[3].image
-                              : "/img/regular-category-placeholder.png"
-                          }
-                          alt={allCategories[3].name}
-                        />
-                        <span>{allCategories[3].name}</span>
-                      </Link>
-                    </div>
-                    <div
-                      className="card"
-                      key={`regular-category-${allCategories[4].id}`}
-                    >
-                      <Link
-                        to="/category"
-                        state={{
-                          categoryId: allCategories[4].id,
-                        }}
-                      >
-                        <img
-                          src={
-                            allCategories[4].image
-                              ? "/img/" + allCategories[4].image
-                              : "/img/regular-category-placeholder.png"
-                          }
-                          alt={allCategories[4].name}
-                        />
-                        <span>{allCategories[4].name}</span>
-                      </Link>
-                    </div>
-                  </div>
-                  <div
-                    className="card"
-                    key={`regular-category-${allCategories[5].id}`}
-                  >
-                    <Link
-                      to="/category"
-                      state={{
-                        categoryId: allCategories[5].id,
-                      }}
-                    >
-                      <img
-                        src={
-                          allCategories[5].image
-                            ? "/img/" + allCategories[5].image
-                            : "/img/regular-category-placeholder.png"
-                        }
-                        alt={allCategories[5].name}
-                      />
-                      <span>{allCategories[5].name}</span>
-                    </Link>
-                  </div>
-                </div>
-              </>
-            )}
-
-            {/* {allCategories &&
-              allCategories.length > 0 &&
-              allCategories
-                .filter((_, index) => index < 4)
-                .map((category) => (
-                  <div className="card" key={`regular-category-${category.id}`}>
-                    <Link
-                      to="/category"
-                      state={{
-                        categoryId: category.id,
-                      }}
+                      state={{ categoryId: category.id }}
+                      className="categories-regular__card"
                     >
                       <img
                         src={
@@ -215,8 +80,22 @@ function Home() {
                       />
                       <span>{category.name}</span>
                     </Link>
-                  </div>
-                ))} */}
+                  ))}
+                </div>
+                {allCategories.length > CATEGORIES_TO_SHOW && (
+                  <button
+                    type="button"
+                    className="categories-regular__show-more"
+                    onClick={() => setShowAllCategories(!showAllCategories)}
+                    aria-expanded={showAllCategories}
+                  >
+                    {showAllCategories
+                      ? "Свернуть"
+                      : `Смотреть остальные (${allCategories.length - CATEGORIES_TO_SHOW})`}
+                  </button>
+                )}
+              </>
+            )}
           </div>
 
           {allClickableDictionaries && allClickableDictionaries.length > 0 && (
@@ -301,4 +180,4 @@ function Home() {
   );
 }
 
-export default Home;
+export default VisualDictionary;

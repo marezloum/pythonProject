@@ -5,12 +5,28 @@ import { faMoon, faSun } from "@fortawesome/free-solid-svg-icons";
 
 const VerticalMenu: React.FC = () => {
   const [theme, setTheme] = useState<"light" | "dark">(
-    localStorage.getItem("theme") === "dark" ? "dark" : "light"
+    (() => {
+      try {
+        if (typeof window === "undefined") return "light";
+        const saved = window.localStorage.getItem("theme");
+        if (saved === "dark" || saved === "light") return saved;
+        const prefersDark =
+          window.matchMedia &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches;
+        return prefersDark ? "dark" : "light";
+      } catch {
+        return "light";
+      }
+    })()
   );
 
   useEffect(() => {
     document.body.classList.toggle("dark-theme", theme === "dark");
-    localStorage.setItem("theme", theme);
+    try {
+      localStorage.setItem("theme", theme);
+    } catch {
+      // ignore
+    }
   }, [theme]);
 
   const handleThemeToggle = () => {

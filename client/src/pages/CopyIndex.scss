@@ -1,0 +1,310 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap");
+
+// Neo-morphism: нейтральный фон, drop + inner shadow
+.copy-index-page {
+  font-family: "Manrope", sans-serif;
+  background: #e4ebf5;
+  min-height: calc(100vh - 200px);
+  overflow-x: hidden;
+
+  --copy-dark: #333333;
+  --copy-bg: #e4ebf5;
+  --copy-mint: #bee9dd;
+  --copy-pink: #ffd0e3;
+  --copy-shadow-out: 6px 6px 12px #b8c4d4, -6px -6px 12px #fff;
+  --copy-shadow-in: inset 4px 4px 8px #b8c4d4, inset -4px -4px 8px #fff;
+  --copy-shadow-hover-out: 8px 8px 16px #b8c4d4, -8px -8px 16px #fff;
+  --copy-radius: 24px;
+  --copy-radius-sm: 16px;
+}
+
+.copy-index-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+.copy-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3rem;
+  margin-bottom: 4rem;
+  flex-wrap: wrap;
+}
+
+.copy-hero-content {
+  flex: 1;
+  min-width: 320px;
+  max-width: 560px;
+}
+
+.copy-hero-title {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 700;
+  color: var(--copy-dark);
+  line-height: 1.25;
+  margin-bottom: 1rem;
+}
+
+.copy-hero-subtitle {
+  font-size: 1rem;
+  color: #666;
+  line-height: 1.65;
+  margin-bottom: 2rem;
+}
+
+.copy-hero-buttons {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 2rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: box-shadow 0.25s, transform 0.2s, background 0.2s;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.copy-btn-primary {
+  background: var(--copy-mint);
+  color: var(--copy-dark);
+  box-shadow: var(--copy-shadow-out);
+
+  &:hover {
+    box-shadow: var(--copy-shadow-in);
+    transform: translateY(1px);
+  }
+}
+
+.copy-btn-secondary {
+  background: var(--copy-bg);
+  color: var(--copy-dark);
+  box-shadow: var(--copy-shadow-out);
+
+  &:hover {
+    box-shadow: var(--copy-shadow-in);
+    transform: translateY(1px);
+  }
+}
+
+.copy-btn-arrow {
+  font-size: 1.1em;
+}
+
+.copy-hero-visual {
+  flex: 0 0 auto;
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+}
+
+.copy-hero-visual-glow {
+  display: none;
+}
+
+.copy-hero-visual-frame {
+  position: relative;
+  z-index: 1;
+  border-radius: var(--copy-radius);
+  overflow: hidden;
+  background: var(--copy-mint);
+  padding: 2rem;
+  box-shadow: var(--copy-shadow-out);
+
+  img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+}
+
+.copy-cards-section {
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.copy-cards {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.copy-cards-row1 {
+  grid-template-columns: 2fr 1fr;
+  gap: 1.5rem;
+}
+
+.copy-cards-row2 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.copy-card-large {
+  min-height: 260px;
+}
+
+.copy-card {
+  position: relative;
+  padding: 2rem;
+  border-radius: var(--copy-radius);
+  text-decoration: none;
+  color: var(--copy-dark);
+  overflow: hidden;
+  transition: transform 0.25s, box-shadow 0.25s;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+
+  &:hover {
+    box-shadow: var(--copy-shadow-in);
+    transform: translateY(2px);
+  }
+}
+
+// Row 1: мятный (словари), жёлтый (тесты)
+.copy-card-mint {
+  background: #BEE9DD;
+  box-shadow: var(--copy-shadow-out);
+}
+
+.copy-card-yellow {
+  background: #FFEFAE;
+  box-shadow: var(--copy-shadow-out);
+}
+
+// Row 2: лавандовый, розовый, персиковый
+.copy-card-lavender {
+  background: #CDD6F6;
+  box-shadow: var(--copy-shadow-out);
+}
+
+.copy-card-purple {
+  background: #FFD0E3;
+  box-shadow: var(--copy-shadow-out);
+}
+
+.copy-card-peach {
+  background: #FFD4B4;
+  box-shadow: var(--copy-shadow-out);
+}
+
+.copy-card-mint .copy-card-icon {
+  background: #BEE9DD;
+}
+
+.copy-card-yellow .copy-card-icon {
+  background: #FFEFAE;
+}
+
+.copy-card-lavender .copy-card-icon {
+  background: #CDD6F6;
+}
+
+.copy-card-purple .copy-card-icon {
+  background: #FFD0E3;
+}
+
+.copy-card-peach .copy-card-icon {
+  background: #FFD4B4;
+}
+
+.copy-card-icon {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--copy-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  color: var(--copy-dark);
+  box-shadow: var(--copy-shadow-in);
+}
+
+.copy-card-icon-p {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.copy-card-icon-game {
+  font-size: 1.5rem;
+}
+
+.copy-card-icon-book {
+  font-size: 1.25rem;
+}
+
+.copy-card-decor {
+  position: absolute;
+  bottom: 1rem;
+  right: 1rem;
+  font-size: 2rem;
+  opacity: 0.5;
+}
+
+.copy-card-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: var(--copy-dark);
+  z-index: 1;
+}
+
+.copy-card-text {
+  font-size: 0.9rem;
+  color: #444;
+  line-height: 1.5;
+  flex: 1;
+  z-index: 1;
+}
+
+.copy-card-cta {
+  font-size: 0.85rem;
+  color: #4a5c6c;
+  margin-top: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  z-index: 1;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .copy-hero {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .copy-hero-content {
+    max-width: 100%;
+  }
+
+  .copy-hero-buttons {
+    justify-content: center;
+  }
+
+  .copy-hero-visual {
+    max-width: 100%;
+  }
+
+  .copy-cards-row1 {
+    grid-template-columns: 1fr;
+  }
+
+  .copy-cards-row2 {
+    grid-template-columns: 1fr;
+  }
+}

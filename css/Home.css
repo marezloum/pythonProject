@@ -1,471 +1,437 @@
-@keyframes onePulse {
-  0% {
-    box-shadow: 0px 0px 0px 0px rgba(92, 103, 255, 0.3);
-  }
-  50% {
-    box-shadow: 0px 0px 0px 12px rgba(92, 103, 255, 0.1);
-  }
-  100% {
-    box-shadow: 0px 0px 0px 4px rgba(92, 103, 255, 0.3);
-  }
-}
-@keyframes fadeInItem {
-  100% {
-    transform: translatex(0px);
-    opacity: 1;
-  }
-}
-.daily-word {
-  color: black;
-  position: relative;
-}
-.daily-word.active .more-button-list {
-  opacity: 1;
-  transform: scale(1);
-}
-.daily-word.active .more-button-list-item {
-  animation: fadeInItem 0.6s 0.2s forwards;
-}
-.daily-word.active .more-button-list-item:nth-child(2) {
-  animation-delay: 0.4s;
-}
-.daily-word.active .more-button-list-item:nth-child(3) {
-  animation-delay: 0.6s;
-}
-.daily-word.active .more-button-list-item:nth-child(4) {
-  animation-delay: 0.8s;
-}
-.daily-word.active .more-button {
-  animation: onePulse 0.6s forwards linear;
-}
-.daily-word.active .menu-icon-wrapper {
-  transform: rotate(-45deg);
-}
-.daily-word.active .menu-icon-line.first {
-  transform: rotate(-90deg) translateX(1px);
-}
-.daily-word.active .menu-icon-line.last {
-  transform: rotate(-90deg) translateX(-1px);
-}
-.daily-word .more-button {
-  cursor: pointer;
-  width: 100px;
-  height: 30px;
-  display: flex;
-  border-radius: 4px;
-  align-items: center;
-  background-color: #f0763e;
-  justify-content: center;
-  box-shadow: 0px 0px 0px 4px rgba(92, 103, 255, 0.3);
-  border: none;
-  cursor: pointer;
-  transition: 0.2s ease-in;
-  color: #fff;
-  position: relative;
-  z-index: 2;
-}
-.daily-word .more-button-list {
-  background-color: #fff;
-  border-radius: 8px;
-  list-style-type: none;
-  box-shadow: 0px 0px 4px 4px rgba(150, 157, 249, 0.16);
-  padding: 2px;
-  position: absolute;
-  left: 100px;
-  bottom: 0;
-  opacity: 0;
-  transform: scale(0);
-  transform-origin: bottom left;
-  transition: all 0.3s ease 0.1s;
-}
-.daily-word .more-button-list .wordList {
-  width: 100%;
-  color: white;
-  min-width: 300px;
-  background: #043c5f;
-  border-radius: 8px;
-  border: 2px solid #1195ad;
-  padding: 10px;
-}
-.daily-word .more-button-list .wordList ul {
-  list-style: none;
-  max-height: 200px;
-  overflow-y: auto;
-}
-.daily-word .more-button-list .wordList ul li {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-}
-.daily-word .more-button-list .wordList ul li > span {
-  text-overflow: ellipsis;
-  overflow: hidden;
-  white-space: nowrap;
-  line-height: 24px;
-  font-size: 14px;
-}
-.daily-word .more-button-list .wordList ul li > span.likes {
-  position: relative;
-  width: 24px;
-  height: 24px;
-}
-.daily-word .more-button-list .wordList ul li > span.likes svg {
-  color: #f0763e;
-  position: absolute;
-  font-size: 24px;
-  z-index: 1;
-}
-.daily-word .more-button-list .wordList ul li > span.likes span {
-  position: absolute;
-  top: 0px;
-  left: 9px;
-  color: white;
-  z-index: 2;
-  font-size: 12px;
-}
-.daily-word .more-button-list .wordList ul li > span.translate {
-  width: 35%;
-  padding: 0 10px;
-  min-width: 150px;
-}
-.daily-word .more-button-list .wordList ul li a {
-  width: 15%;
-  padding: 0 10px;
-  min-width: 100px;
-  font-size: 14px;
-}
-.daily-word .more-button-list .wordList ul li a.title {
-  color: white;
+@charset "UTF-8";
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap");
+/* ============================================
+   Home — Soft Minimalism + Material Design 3
+   EdTech 2025-2026 Standard
+   Визуальные словари: лексико-иллюстративный,
+   ономасиологический, ассоциативно-визуальный
+   ============================================ */
+.home-page {
+  --color-dictionaries: #bee9dd;
+  --color-tests: #ffefae;
+  --color-games: #ffd0e3;
+  --color-courses: #cdd6f6;
+  --color-articles: #ffd4b4;
+  --color-text-primary: #1a1a1a;
+  --color-text-secondary: #5f6368;
+  --color-background: #ffffff;
+  --color-surface: #ffffff;
+  --color-border: rgba(0, 0, 0, 0.06);
+  --shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  font-family: "Manrope", sans-serif;
+  background: var(--color-background);
+  min-height: calc(100vh - 200px);
+  color: var(--color-text-primary);
 }
 
-.home .hero {
-  width: 100%;
-  height: 100%;
-  color: white;
-  margin-bottom: 40px;
+.home-page .home,
+.home-page .container.home {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
 }
-.home .hero .search_area-wrapper {
-  width: 100%;
-  min-height: 220px;
-  padding-bottom: 40px;
-  background-color: #043c5f;
-  position: relative;
+
+/* ========== HERO: Search & Filter ========== */
+.home-page .home .hero {
+  margin-bottom: 2.5rem;
 }
-.home .hero .search_area-wrapper > img {
-  width: 100%;
+
+.home-page .home .search_area-wrapper {
+  background: rgba(190, 233, 221, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.5rem 1.5rem;
+  box-shadow: var(--shadow-soft);
 }
-.home .hero .search_area-wrapper .search_area {
-  width: 100%;
-  padding-top: 60px;
-}
-.home .hero .search_area-wrapper .search_area .selectors {
+.home-page .home .search_area-wrapper .selectors {
   display: flex;
-  align-items: center;
+  gap: 0.75rem;
   justify-content: center;
-  gap: 40px;
-  margin-bottom: 20px;
+  margin-bottom: 1rem;
 }
-.home .hero .search_area-wrapper .search_area .selectors > span {
+.home-page .home .search_area-wrapper .selectors > span {
+  padding: 10px 20px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--color-text-primary);
   cursor: pointer;
-  width: 100px;
-  height: 30px;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.home-page .home .search_area-wrapper .selectors > span:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+.home-page .home .search_area-wrapper .selectors > span:focus-visible {
+  outline: 2px solid var(--color-text-primary);
+  outline-offset: 2px;
+}
+
+/* ========== SECTION: Лексико-иллюстративный словарь (dictionaries) ========== */
+.home-page .categories_wrapper > h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin-bottom: 0.5rem;
+}
+.home-page .categories_wrapper > p {
+  font-size: 1rem;
+  color: var(--color-text-secondary);
+  margin-bottom: 1.5rem;
+  line-height: 1.5;
+}
+
+.home-page .categories-regular {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  margin-bottom: 2.5rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.home-page .categories-regular__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.home-page .categories-regular__card {
+  min-height: 180px;
+  background: var(--color-dictionaries);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
   display: flex;
-  border-radius: 4px;
-  align-items: center;
-  background-color: #f0763e;
-  justify-content: center;
-}
-.home .categories_wrapper {
-  width: 100%;
-}
-.home .categories_wrapper > h2 {
-  text-align: center;
-  margin-bottom: 16px;
-}
-.home .categories_wrapper > p {
-  text-align: center;
-  max-width: 410px;
-  margin: 0 auto 20px;
-}
-.home .categories_wrapper .categories-regular {
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: end;
-  padding: 20px;
-  padding-bottom: 30px;
-  flex-wrap: wrap;
-  background: #cfe6e4;
-  border: 1px solid #64b8c4;
-  margin: 0 20px;
-  margin-bottom: 70px;
-  border-radius: 30px;
-}
-.home .categories_wrapper .categories-regular .row {
-  display: flex;
-  min-width: 300px;
-  gap: 20px;
-  width: 50%;
-  flex-wrap: wrap;
-  justify-content: space-around;
-}
-.home .categories_wrapper .categories-regular .row > .card {
-  background: white;
-  max-width: 270px;
-  min-width: 250px;
-  width: 50%;
-  height: 190px;
-  border: 3px solid #002d49;
-  border-radius: 12px;
-  z-index: 1;
-  padding: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
   flex-direction: column;
-  text-align: center;
-}
-.home .categories_wrapper .categories-regular .row > .card a {
-  height: 100%;
   text-decoration: none;
+  color: var(--color-text-primary);
 }
-.home .categories_wrapper .categories-regular .row > .card img {
+.home-page .categories-regular__card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+.home-page .categories-regular__card:focus-visible {
+  outline: 2px solid var(--color-text-primary);
+  outline-offset: 2px;
+}
+.home-page .categories-regular__card img {
   width: 100%;
+  height: 120px;
   -o-object-fit: cover;
      object-fit: cover;
-  height: calc(100% - 26px);
-  border-radius: 12px;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
 }
-.home .categories_wrapper .categories-regular .row > .card span {
+.home-page .categories-regular__card span {
+  margin-top: 0.75rem;
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+.home-page .categories-regular__show-more {
   display: block;
-  color: black;
-  font-weight: 500;
-  font-size: 20px;
-  line-height: 26px;
-}
-.home .categories_wrapper .categories-regular .row .double-card {
-  max-width: 230px;
-  min-width: 250px;
-  width: 50%;
-  height: 190px;
-  border-radius: 12px;
-  z-index: 1;
-  padding: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-direction: column;
-}
-.home .categories_wrapper .categories-regular .row .double-card > .card {
-  background: #043c5f;
   width: 100%;
-  height: 45%;
-  border-radius: 12px;
-  padding: 7px;
+  max-width: 320px;
+  margin: 1.5rem auto 0;
+  padding: 12px 24px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  cursor: pointer;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.home-page .categories-regular__show-more:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+.home-page .categories-regular__show-more:focus-visible {
+  outline: 2px solid var(--color-text-primary);
+  outline-offset: 2px;
+}
+
+/* ========== SECTION: Ономасиологический словарь (tests/visual) ========== */
+.home-page .clickable-dictionaries {
+  margin-bottom: 2.5rem;
+}
+
+.home-page .clickable-dictionaries > .card {
+  background: var(--color-articles);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.5rem 2rem;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  flex-direction: column;
-}
-.home .categories_wrapper .categories-regular .row .double-card > .card a {
-  text-decoration: none;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.home .categories_wrapper .categories-regular .row .double-card > .card img {
-  width: 50%;
-  border-radius: 4px;
-}
-.home .categories_wrapper .categories-regular .row .double-card > .card svg {
-  color: #f0763e;
-  margin-right: 2px;
-}
-.home .categories_wrapper .categories-regular .row .double-card > .card span {
-  display: flex;
-  color: white;
-  font-weight: 500;
-  font-size: 12px;
-}
-.home .categories_wrapper .category-visual {
-  position: relative;
-  display: flex;
-  background: #f9f2e6;
-  border: 1px solid #64b8c4;
-  justify-content: center;
-  gap: 30px;
-  align-items: end;
-  padding: 40px;
+  gap: 2rem;
   flex-wrap: wrap;
-  margin: 0 20px;
-  border-radius: 10px;
-  margin-bottom: 40px;
 }
-.home .categories_wrapper .category-visual h2 {
-  text-align: center;
-  font-size: 26px;
+.home-page .clickable-dictionaries > .card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+.home-page .clickable-dictionaries > .card > img {
   width: 100%;
-}
-.home .categories_wrapper .category-visual p {
-  text-align: center;
-  font-size: 20px;
-}
-.home .categories_wrapper .category-visual > .card {
-  width: 40%;
-  max-width: 600px;
-  height: 307px;
-  border: 3px solid #002d49;
-  border-radius: 20px;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-direction: column;
-  text-align: center;
-}
-.home .categories_wrapper .category-visual > .card img {
-  width: 100%;
-  height: 100%;
+  max-width: 300px;
+  max-height: 200px;
+  height: auto;
   -o-object-fit: cover;
      object-fit: cover;
-  border-radius: 20px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+  flex-shrink: 0;
 }
-.home .categories_wrapper .clickable-dictionaries {
-  position: relative;
-  display: flex;
-  justify-content: center;
-  gap: 30px;
-  align-items: end;
-  flex-wrap: wrap;
-  min-height: 300px;
+.home-page .clickable-dictionaries > .card > div {
+  flex: 1;
+  min-width: 240px;
 }
-.home .categories_wrapper .clickable-dictionaries > .card {
-  position: relative;
-  display: flex;
-  height: 100%;
-  gap: 30px;
-  justify-content: center;
-  align-items: center;
-  padding: 30px;
-  padding-bottom: 30px;
-  flex-wrap: wrap;
-  background: #f9f2e6;
-  border: 1px solid #64b8c4;
-  margin: 0 140px;
-  margin-bottom: 70px;
-  border-radius: 12px;
+.home-page .clickable-dictionaries > .card > div h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin-bottom: 0.5rem;
 }
-.home .categories_wrapper .clickable-dictionaries > .card img {
-  height: 220px;
-  border-radius: 20px;
+.home-page .clickable-dictionaries > .card > div p {
+  font-size: 0.9375rem;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+  margin-bottom: 1.25rem;
 }
-.home .categories_wrapper .clickable-dictionaries > .card > div {
-  display: flex;
-  height: 100%;
-  width: 60%;
-  gap: 20px;
-  flex-direction: column;
-  justify-content: start;
-  align-items: start;
-  padding: 0 20px;
-  max-width: 500px;
-}
-.home .categories_wrapper .clickable-dictionaries > .card > div a {
-  text-decoration: none;
+.home-page .clickable-dictionaries > .card > div a button {
+  padding: 10px 24px;
+  background: var(--color-text-primary);
+  color: var(--color-surface);
+  border: none;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.9375rem;
   cursor: pointer;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
-.home .categories_wrapper .clickable-dictionaries > .card > div a button {
-  width: 130px;
-  height: 40px;
-  background: #f0763e;
-  color: white;
-  border-radius: 8px;
-  font-size: 16px;
-  line-height: 16px;
-  cursor: pointer;
+.home-page .clickable-dictionaries > .card > div a button:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
 }
-.home .categories_wrapper .clickable-dictionaries > .card > div h2 {
-  display: block;
-  color: black;
-  width: 100%;
-  font-size: 20px;
-  line-height: 26px;
-  text-align: left;
+.home-page .clickable-dictionaries > .card > div a button:focus-visible {
+  outline: 2px solid var(--color-text-primary);
+  outline-offset: 2px;
 }
-.home .categories_wrapper .clickable-dictionaries > .card > div p {
-  color: black;
-  text-align: left;
-  width: 80%;
-  margin-bottom: 30px;
+
+/* ========== SECTION: Ассоциативно-визуальный словарь (tests/visual) ========== */
+.home-page .category-visual {
+  background: var(--color-tests);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 2rem;
+  margin-bottom: 2.5rem;
+  box-shadow: var(--shadow-soft);
 }
-.home .team-section {
-  margin-top: 40px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin-bottom: 40px;
+.home-page .category-visual > h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin-bottom: 0.5rem;
 }
-.home .team-section__img {
+.home-page .category-visual > p {
+  font-size: 0.9375rem;
+  color: var(--color-text-secondary);
+  margin-bottom: 1.5rem;
+  line-height: 1.5;
+}
+.home-page .category-visual {
+  /* Carousel (carousel-m3) — стили заданы в Carousel.scss */
+}
+
+/* ========== SECTION: О нас ========== */
+.home-page .team-section {
+  margin-top: 2.5rem;
+  margin-bottom: 2rem;
+}
+
+.home-page .team-section__img {
   max-width: 400px;
   width: 100%;
-}
-.home .team-section__content {
-  background: #7fd1d1;
-  border-radius: 16px;
-  padding: 32px 24px;
-  max-width: 800px;
-  width: 100%;
-  box-sizing: border-box;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-}
-.home .team-section__content h2 {
-  text-align: center;
-  font-size: 2.5rem;
-  font-style: italic;
-  margin: 0 0 16px 0;
-}
-.home .team-section__content p {
-  font-style: italic;
-  font-size: 1.1rem;
-  margin: 0;
-  font-weight: 600;
-  text-align: justify;
+  height: auto;
+  -o-object-fit: cover;
+     object-fit: cover;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-soft);
 }
 
+.home-page .team-section__content {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 2rem;
+  margin-top: 1.5rem;
+  box-shadow: var(--shadow-soft);
+}
+.home-page .team-section__content h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin-bottom: 1rem;
+  text-align: center;
+}
+.home-page .team-section__content p {
+  font-size: 1rem;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ========== SearchComponent & FilterComponent overrides ========== */
+.home-page .search_area .search_filter .search-component.show {
+  display: block;
+}
+.home-page .search_area .search_filter .search-component input {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-primary);
+  padding: 10px 14px;
+  font-size: 1rem;
+  width: 100%;
+  max-width: 400px;
+}
+.home-page .search_area .search_filter .search-component input::-moz-placeholder {
+  color: var(--color-text-secondary);
+}
+.home-page .search_area .search_filter .search-component input::placeholder {
+  color: var(--color-text-secondary);
+}
+.home-page .search_area .search_filter .search-component input:focus {
+  outline: none;
+  border-color: rgba(0, 0, 0, 0.2);
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.08);
+}
+.home-page .search_area .search_filter .search-component .wordList {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-hover);
+  margin-top: 0.5rem;
+}
+
+.home-page .search_area .search_filter .filter.show {
+  display: flex;
+}
+.home-page .search_area .search_filter .filter {
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+.home-page .search_area .search_filter .filter .row.first .search-bar > input {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-primary);
+}
+.home-page .search_area .search_filter .filter .row.first .search-bar > button {
+  background: var(--color-dictionaries);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+.home-page .search_area .search_filter .filter .row.second .alphabet-label {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-primary);
+  border-radius: var(--radius-sm);
+}
+.home-page .search_area .search_filter .filter .row.second .alphabet-label.selected {
+  background: var(--color-dictionaries);
+}
+.home-page .search_area .search_filter .filter .row.third .styled-select {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-primary);
+  border-radius: var(--radius-sm);
+}
+.home-page .search_area .search_filter .filter .wordList {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+/* Daily word popover (if used) */
+.daily-word .more-button {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-soft);
+}
+
+.daily-word .more-button-list {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-hover);
+}
+
+/* ========== Responsive ========== */
 @media (max-width: 768px) {
-  .home .hero .search_area-wrapper .search_area .search_filter .filter .row.first .search-bar {
-    width: 100%;
-    margin-bottom: 10px;
+  .home-page .home,
+  .home-page .container.home {
+    padding: 1.5rem 1rem 3rem;
   }
-  .home .hero .search_area-wrapper .search_area .search_filter .filter .row.first .search-bar > button {
-    width: 60px;
+  .home-page .categories-regular__grid {
+    grid-template-columns: 1fr;
   }
-  .home .hero .search_area-wrapper .search_area .search_filter .filter .row.first .filters {
-    width: 100%;
+  .home-page .categories-regular__card {
+    min-height: 160px;
+  }
+  .home-page .categories-regular__card img {
+    height: 100px;
+  }
+  .home-page .categories-regular__show-more {
+    margin-top: 1rem;
+    padding: 14px 20px;
+    min-height: 48px; /* A11y: удобная область нажатия на мобильном */
   }
 }
-@media (max-width: 1165px) {
-  .home .categories_wrapper .clickable-dictionaries > .card {
+@media (min-width: 769px) and (max-width: 1024px) {
+  .home-page .categories-regular__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1024px) {
+  .home-page .clickable-dictionaries > .card {
     flex-direction: column;
+    text-align: center;
+  }
+  .home-page .clickable-dictionaries > .card > img {
+    max-width: 100%;
+  }
+  .home-page .clickable-dictionaries > .card > div {
     align-items: center;
   }
-  .home .categories_wrapper .clickable-dictionaries > .card img {
-    width: 70%;
-    margin-bottom: 24px;
-  }
-  .home .categories_wrapper .clickable-dictionaries > .card > div {
-    width: 70%;
-    padding: 0;
-  }
-  .home .categories_wrapper .clickable-dictionaries > .card > div h2 {
+  .home-page .clickable-dictionaries > .card > div h2 {
     text-align: center;
   }
-  .home .categories_wrapper .clickable-dictionaries > .card > div p {
-    width: 100%;
+  .home-page .clickable-dictionaries > .card > div p {
     text-align: center;
-    margin: 0;
   }
-  .home .categories_wrapper .clickable-dictionaries > .card > div a {
-    margin: 0 auto;
+  .home-page .clickable-dictionaries > .card > div a {
+    justify-content: center;
   }
 }

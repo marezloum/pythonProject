@@ -1,0 +1,22 @@
+.speak-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: #f0f7fa;
+  color: #119da4;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+.speak-btn:hover {
+  background: #119da4;
+  color: #fff;
+  transform: scale(1.05);
+}
+.speak-btn:active {
+  transform: scale(0.98);
+}

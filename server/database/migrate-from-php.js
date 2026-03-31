@@ -28,7 +28,7 @@ const TARGET = {
   port: 3307,
   user: "root",
   password: "",
-  database: "visualdic",
+  database: "Lexoverse",
 };
 
 // Если PHP использует SQLite, установите: npm install better-sqlite3
@@ -112,7 +112,7 @@ async function migrate() {
     }
 
     if (sourceQuestions.length > 0) {
-      // Таблица questions должна существовать в visualdic
+      // Таблица questions должна существовать в Lexoverse
 
       const questionIdMap = {};
 

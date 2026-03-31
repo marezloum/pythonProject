@@ -1,0 +1,187 @@
+/* Общие стили форм админки — Soft Minimalism + M3 (как tests-m3 / newIndexMinimalist) */
+
+.addword-form-modern {
+  --color-text-primary: #1a1a1a;
+  --color-text-secondary: #5f6368;
+  --color-surface: #ffffff;
+  --color-border: rgba(0, 0, 0, 0.08);
+  --color-dictionaries: #bee9dd;
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --radius-card: 16px;
+  --radius-btn: 12px;
+  --radius-input: 10px;
+
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 2rem 1.75rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.addword-form-modern__flex {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem 1.5rem;
+  justify-content: space-between;
+}
+
+.addword-form-modern__row {
+  display: flex;
+  align-items: stretch;
+  min-height: 48px;
+  width: 48%;
+  margin-bottom: 0;
+  flex-wrap: nowrap;
+}
+
+.addword-form-modern__label {
+  background: var(--color-dictionaries);
+  color: var(--color-text-primary);
+  border-radius: var(--radius-input) 0 0 var(--radius-input);
+  padding: 0 12px;
+  min-width: 130px;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  justify-content: center;
+  text-align: right;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  margin: 0;
+  border: 1px solid var(--color-border);
+  border-right: none;
+  font-family: "Manrope", system-ui, sans-serif;
+}
+
+.addword-form-modern__input,
+.addword-form-modern__select {
+  flex: 1;
+  padding: 0 14px;
+  border-radius: 0 var(--radius-input) var(--radius-input) 0;
+  border: 1px solid var(--color-border);
+  font-size: 0.9375rem;
+  background: #f8f9fa;
+  min-height: 48px;
+  box-sizing: border-box;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  color: var(--color-text-primary);
+  font-family: "Manrope", system-ui, sans-serif;
+
+  &:focus {
+    border-color: rgba(0, 0, 0, 0.2);
+    box-shadow: 0 0 0 2px rgba(26, 26, 26, 0.08);
+  }
+}
+
+.addword-form-modern__input[type="file"] {
+  padding: 10px 12px;
+  background: var(--color-surface);
+  font-size: 0.875rem;
+  min-height: 48px;
+  width: 100%;
+}
+
+.addword-form-modern__row--button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 0.5rem;
+  width: 100% !important;
+}
+
+.addword-form-modern__button {
+  background: var(--color-dictionaries);
+  color: var(--color-text-primary);
+  border-radius: var(--radius-btn);
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 12px 28px;
+  min-width: 200px;
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--color-border);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  margin: 0;
+  font-family: "Manrope", system-ui, sans-serif;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-text-primary);
+    outline-offset: 2px;
+  }
+}
+
+@media (max-width: 900px) {
+  .addword-form-modern {
+    padding: 1.25rem 1rem;
+  }
+
+  .addword-form-modern__flex {
+    gap: 1rem;
+  }
+
+  .addword-form-modern__label {
+    min-width: 110px;
+    padding: 0 10px;
+    font-size: 0.875rem;
+    min-height: 44px;
+  }
+
+  .addword-form-modern__input,
+  .addword-form-modern__select {
+    font-size: 0.875rem;
+    min-height: 44px;
+    padding: 0 10px;
+  }
+
+  .addword-form-modern__input[type="file"] {
+    min-height: 44px;
+    padding: 8px 10px;
+  }
+
+  .addword-form-modern__row {
+    width: 100%;
+  }
+}
+
+@media (max-width: 700px) {
+  .addword-form-modern__flex {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .addword-form-modern__row {
+    flex-direction: column;
+    width: 100%;
+    min-height: auto;
+  }
+
+  .addword-form-modern__label {
+    border-radius: var(--radius-input) var(--radius-input) 0 0;
+    border: 1px solid var(--color-border);
+    border-bottom: none;
+    text-align: left;
+    justify-content: flex-start;
+    width: 100%;
+    min-height: auto;
+    padding: 10px 12px;
+  }
+
+  .addword-form-modern__input,
+  .addword-form-modern__select {
+    border-radius: 0 0 var(--radius-input) var(--radius-input);
+    border-top: none;
+    width: 100%;
+  }
+
+  .addword-form-modern__input[type="file"] {
+    border-radius: 0 0 var(--radius-input) var(--radius-input);
+  }
+}

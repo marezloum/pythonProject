@@ -1,14 +1,43 @@
 -- ============================================================
--- Импорт таблиц тестов из php_second_project в visualdic
--- Запуск: mysql -u root -P 3307 -h 127.0.0.1 visualdic < server/database/init-tests.sql
+-- Импорт таблиц тестов из php_second_project в Lexoverse
+-- Запуск: mysql -u root -P 3307 -h 127.0.0.1 Lexoverse < server/database/init-tests.sql
 -- ============================================================
 
 SET NAMES utf8mb4;
 SET FOREIGN_KEY_CHECKS = 0;
 
 -- --------------------------------------------------------
--- 0. Пользователи из проекта тестов (для связи с grammer_answers, reading_answers)
--- Добавляются только если id 2 и 3 свободны. role 1 = admin в visualdic.
+-- 0. Базовые таблицы (требуются для тестов и приложения)
+-- --------------------------------------------------------
+CREATE TABLE IF NOT EXISTS roles (
+  id int NOT NULL AUTO_INCREMENT,
+  name varchar(50) NOT NULL,
+  PRIMARY KEY (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+INSERT IGNORE INTO roles (id, name) VALUES (1, 'admin'), (2, 'user');
+
+CREATE TABLE IF NOT EXISTS avatars (
+  id int NOT NULL AUTO_INCREMENT,
+  url varchar(500) DEFAULT NULL,
+  PRIMARY KEY (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+INSERT IGNORE INTO avatars (id, url) VALUES (1, '/default-avatar.png');
+
+CREATE TABLE IF NOT EXISTS users (
+  id int NOT NULL AUTO_INCREMENT,
+  display_name varchar(255) NOT NULL,
+  email varchar(255) NOT NULL,
+  password varchar(255) NOT NULL,
+  role int NOT NULL DEFAULT 2,
+  avatar int DEFAULT 1,
+  PRIMARY KEY (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+-- Пользователи из проекта тестов (для связи с grammer_answers, reading_answers)
+-- Добавляются только если id 2 и 3 свободны. role 1 = admin в Lexoverse.
 -- --------------------------------------------------------
 INSERT IGNORE INTO users (id, display_name, email, password, role, avatar) VALUES
 (2, 'mina', 'marezloum@gmail.com', '$2y$12$X8PAWevv/gtlKSW6TkJlRe954WvADyIdIeRV9coQTJ8PqKogx/LI2', 1, 1),

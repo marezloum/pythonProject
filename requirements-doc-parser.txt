@@ -1,0 +1,5 @@
+# Зависимости для парсера doc_to_json_parser.py
+python-docx>=1.0.0
+
+# Для автоматической конвертации .doc в .docx на Windows (обязательно при .doc)
+pywin32>=305

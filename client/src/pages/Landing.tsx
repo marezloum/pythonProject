@@ -1,8 +1,11 @@
 import { useRef, useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import axios from "axios";
+import { useCookies } from "react-cookie";
 import { RootState } from "../store/store";
+import { clearUser } from "../store/userSlice";
+import { clearAuthToken } from "../auth/authToken";
 import { useAuthModal } from "../context/AuthModalContext";
 import "./Landing.scss";
 
@@ -19,11 +22,19 @@ type FeaturedArticle = {
 const CARD_GAP = 16;
 
 function Landing() {
+  const dispatch = useDispatch();
+  const [, , removeCookie] = useCookies<"userId", CookieValues>(["userId"]);
   const { id: userId } = useSelector((state: RootState) => state.user);
   const authModal = useAuthModal();
 
+  const handleLogout = () => {
+    clearAuthToken();
+    removeCookie("userId");
+    dispatch(clearUser());
+  };
+
   useEffect(() => {
-    document.title = "Русский язык — курсы, словари, игры и тесты";
+    document.title = "Lexoverse — курсы, словари, игры и тесты";
   }, []);
 
   const carouselRef = useRef<HTMLDivElement>(null);
@@ -97,6 +108,11 @@ function Landing() {
               {!userId && authModal && (
                 <button type="button" className="btn btn-login" onClick={() => authModal.openAuthModal(true)}>
                   Войти
+                </button>
+              )}
+              {userId && (
+                <button type="button" className="btn btn-login" onClick={handleLogout}>
+                  Выйти
                 </button>
               )}
             </div>

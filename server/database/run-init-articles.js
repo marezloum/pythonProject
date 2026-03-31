@@ -1,5 +1,5 @@
 /**
- * Импорт таблиц статей в visualdic без mysql CLI.
+ * Импорт таблиц статей в Lexoverse без mysql CLI.
  * Запуск: node database/run-init-articles.js (из папки server)
  */
 
@@ -12,7 +12,7 @@ const config = {
   port: 3307,
   user: "root",
   password: "",
-  database: "visualdic",
+  database: "Lexoverse",
   multipleStatements: true,
 };
 
@@ -22,7 +22,7 @@ async function run() {
 
   try {
     const conn = await mysql.createConnection(config);
-    console.log("Подключено к visualdic...");
+    console.log("Подключено к Lexoverse...");
     await conn.query(sql);
     await conn.end();
     console.log("Таблицы статей успешно созданы.");

@@ -1,7 +1,7 @@
 -- ============================================================
 -- Тематические словари: аэрокосмический и исторический
--- База: visualdic (MySQL)
--- Запуск: mysql -u root -P 3307 visualdic < server/database/init-thematic-dictionaries.sql
+-- База: Lexoverse (MySQL)
+-- Запуск: mysql -u root -P 3307 Lexoverse < server/database/init-thematic-dictionaries.sql
 -- ============================================================
 
 -- ==================== 1. АЭРОКОСМИЧЕСКИЙ СЛОВАРЬ ====================
