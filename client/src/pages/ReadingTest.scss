@@ -11,38 +11,88 @@
   }
 
   .reading-text-list {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.25rem;
     margin-bottom: 1.5rem;
 
     .text-card {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 1rem 1.5rem;
+      flex-direction: column;
+      align-items: stretch;
+      padding: 0;
+      overflow: hidden;
       background: #fff;
       border: 2px solid #eee;
-      border-radius: 12px;
+      border-radius: 14px;
       cursor: pointer;
       text-align: left;
-      transition: all 0.2s;
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 
       &:hover {
         border-color: #119da4;
-        background: #f0fafb;
+        box-shadow: 0 8px 20px rgba(17, 157, 164, 0.15);
+        transform: translateY(-2px);
+      }
+
+      &:focus-visible {
+        outline: 2px solid #119da4;
+        outline-offset: 2px;
+      }
+
+      .text-card-image-wrap {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        background: linear-gradient(145deg, #e8f4f5 0%, #f5f9fa 100%);
+        overflow: hidden;
+      }
+
+      .text-card-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .text-card-image-placeholder {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(145deg, #e0f2f4 0%, #eef5f6 100%);
+      }
+
+      .text-card-image-placeholder-icon {
+        width: 48px;
+        height: 48px;
+        opacity: 0.35;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23119da4'%3E%3Cpath d='M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z'/%3E%3C/svg%3E")
+          center / contain no-repeat;
+      }
+
+      .text-card-body {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        padding: 1rem 1rem 1.1rem;
       }
 
       .text-title {
         font-weight: 600;
         color: #1f2041;
+        font-size: 0.98rem;
+        line-height: 1.35;
       }
 
       .text-level {
-        font-size: 0.85rem;
+        align-self: flex-start;
+        font-size: 0.8rem;
         color: #119da4;
         background: #e0f7fa;
-        padding: 0.25rem 0.5rem;
+        padding: 0.25rem 0.55rem;
         border-radius: 6px;
       }
     }
@@ -61,6 +111,65 @@
       margin-bottom: 1rem;
       line-height: 1.7;
       color: #333;
+    }
+  }
+
+  .reading-interactive {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #eee;
+
+    .reading-interactive-title {
+      font-size: 1.05rem;
+      color: #1f2041;
+      margin-bottom: 0.75rem;
+      font-weight: 600;
+    }
+
+    .reading-interactive-passage {
+      line-height: 1.9;
+      color: #333;
+      font-size: 1rem;
+    }
+
+    .reading-interactive-chunk {
+      display: inline;
+    }
+
+    select.reading-interactive-blank {
+      display: inline-block;
+      vertical-align: baseline;
+      margin: 0 0.15rem;
+      padding: 0.2rem 0.5rem;
+      max-width: min(220px, 100%);
+      font-size: 0.95rem;
+      font-family: inherit;
+      color: #1f2041;
+      background: #f7f7f7;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+
+      &:hover:not(:disabled) {
+        border-color: #119da4;
+        background: #f0fafb;
+      }
+
+      &:disabled {
+        cursor: default;
+        opacity: 1;
+      }
+
+      &.correct {
+        border-color: #2e7d32;
+        background: #e8f5e9;
+      }
+
+      &.wrong {
+        border-color: #c62828;
+        background: #ffebee;
+      }
     }
   }
 
@@ -126,6 +235,13 @@
         background: #f0fafb;
       }
 
+      &.selected {
+        border-color: #119da4;
+        background: #d6f4f6;
+        font-weight: 600;
+        box-shadow: inset 0 0 0 1px rgba(17, 157, 164, 0.25);
+      }
+
       &.correct {
         border-color: #2e7d32;
         background: #e8f5e9;
@@ -153,6 +269,67 @@
     background: #fff;
     border-radius: 16px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+
+    /* Круг прогресса — та же геометрия, что на /tests (TestsHub .tests-m3-circle), доля по --reading-pct */
+    .reading-result-circle {
+      --reading-circle-c: 565.48; /* 2πr, r=90 */
+      --reading-track: #e3ecef;
+      --reading-fill: #119da4;
+      position: relative;
+      width: 180px;
+      height: 180px;
+      margin: 0 auto 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .reading-result-circle__svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .reading-result-circle__track {
+      stroke: var(--reading-track);
+    }
+
+    .reading-result-circle__progress {
+      stroke: var(--reading-fill);
+      stroke-dasharray: var(--reading-circle-c);
+      stroke-dashoffset: var(--reading-circle-c);
+      transition: stroke-dashoffset 1.2s cubic-bezier(0.33, 1, 0.68, 1);
+    }
+
+    .reading-result-circle--animated .reading-result-circle__progress {
+      stroke-dashoffset: calc(var(--reading-circle-c) * (1 - var(--reading-pct) / 100));
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reading-result-circle__progress {
+        transition-duration: 0.01ms;
+      }
+    }
+
+    .reading-result-circle__inner {
+      position: relative;
+      z-index: 1;
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      background: #fff;
+      border: 1px solid #eee;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: #1f2041;
+      letter-spacing: -0.02em;
+    }
 
     .result-text {
       font-size: 1.2rem;

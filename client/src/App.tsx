@@ -52,9 +52,9 @@ function App() {
             <VerticalMenu />
             <div className="app-shell__content">
               <Routes>
-                <Route path="/" element={<Landing />} />
+                <Route path="/old-index" element={<Landing />} />
                 <Route path="/copy-index" element={<CopyIndex />} />
-                <Route path="/new-index" element={<NewIndexMinimalist />} />
+                <Route path="/" element={<NewIndexMinimalist />} />
                 <Route path="/dictionaries" element={<Dictionaries />} />
                 <Route path="/courses" element={<Courses />} />
                 <Route path="/courses/cabinet" element={<CourseCabinet />} />

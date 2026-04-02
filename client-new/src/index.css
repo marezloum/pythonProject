@@ -1,0 +1,23 @@
+@import 'tailwindcss';
+
+@source './**/*.{js,ts,jsx,tsx}';
+
+@theme {
+  --font-sans:
+    'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
+    'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+/* Mirrors phpSecondProject/resources/css/app.css (non-Tailwind bits) */
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+textarea {
+  resize: none;
+}
+
+button {
+  cursor: pointer;
+}

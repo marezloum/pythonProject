@@ -424,6 +424,13 @@
           background: #f0fafb;
         }
 
+        &.selected {
+          border-color: #119da4;
+          background: #d6f4f6;
+          font-weight: 600;
+          box-shadow: inset 0 0 0 1px rgba(17, 157, 164, 0.25);
+        }
+
         &.correct {
           border-color: #2e7d32;
           background: #e8f5e9;
